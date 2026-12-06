@@ -11,7 +11,7 @@ body:
           required: true
         - label: I have searched on the [issue tracker](https://github.com/FilebrowserNext/filebrowserNEXT/issues?q=is%3Aissue) for my bug.
           required: true
-        - label: I am running the latest [FileBrowser version](https://github.com/FilebrowserNext/filebrowserNEXT/releases) or have an issue updating.
+        - label: I am running the latest [File Browser Next version](https://github.com/FilebrowserNext/filebrowserNEXT/releases) or have an issue updating.
           required: true
   - type: textarea
     id: version
@@ -19,7 +19,7 @@ body:
       label: Version
       render: Text
       description: |
-        Enter the version of FileBrowser you are using.
+        Enter the version of File Browser Next you are using.
     validations:
       required: true
   - type: textarea

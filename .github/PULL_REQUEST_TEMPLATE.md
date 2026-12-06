@@ -12,4 +12,4 @@ Before submitting your PR, please indicate which issues are either fixed or clos
 
 - [ ] If this PR changes translations, I edited the locale files in [`frontend/src/i18n/`](../frontend/src/i18n/) directly and kept the keys identical across languages.
 - [ ] I am making a PR against the `main` branch.
-- [ ] I am sure File Browser can be successfully built. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+- [ ] I am sure File Browser Next can be successfully built. See [CONTRIBUTING.md](../CONTRIBUTING.md).
