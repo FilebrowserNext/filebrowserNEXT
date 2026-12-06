@@ -299,7 +299,7 @@ func passkeyBeginHandler(w http.ResponseWriter, r *http.Request, d *data) (int, 
 	if err := saveMFA(d, d.user.ID, record); err != nil {
 		return http.StatusInternalServerError, err
 	}
-	return renderJSON(w, r, map[string]any{"transaction": transaction, "publicKey": options})
+	return renderJSON(w, r, map[string]any{"transaction": transaction, "publicKey": options.Response})
 }
 
 func passkeyFinishHandler(_ http.ResponseWriter, r *http.Request, d *data) (int, error) {
@@ -366,7 +366,7 @@ func passkeyLoginBegin(w http.ResponseWriter, r *http.Request, d *data) (int, er
 	if err != nil {
 		return http.StatusInternalServerError, err
 	}
-	return renderJSON(w, r, map[string]any{"transaction": next, "publicKey": options})
+	return renderJSON(w, r, map[string]any{"transaction": next, "publicKey": options.Response})
 }
 
 func completePasskeyLogin(w http.ResponseWriter, r *http.Request, d *data, tokenExpiration time.Duration) (int, error) {
