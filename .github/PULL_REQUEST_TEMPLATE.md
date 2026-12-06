@@ -10,7 +10,6 @@
 
 Before submitting your PR, please indicate which issues are either fixed or closed by this PR. See [GitHub Help: Closing issues using keywords](https://help.github.com/articles/closing-issues-via-commit-messages/).
 
-- [ ] I am aware this project is being **archived on 2026-09-01** and that no further changes will be merged, including bug fixes. See [README](https://github.com/filebrowser/filebrowser/blob/master/README.md)
-- [ ] I am aware that translations MUST be made through [Transifex](https://app.transifex.com/file-browser/file-browser/) and that this PR is NOT a translation update
-- [ ] I am making a PR against the `master` branch.
-- [ ] I am sure File Browser can be successfully built. See [CONTRIBUTING.md](https://github.com/filebrowser/filebrowser/blob/master/CONTRIBUTING.md).
+- [ ] If this PR changes translations, I edited the locale files in [`frontend/src/i18n/`](../frontend/src/i18n/) directly and kept the keys identical across languages.
+- [ ] I am making a PR against the `main` branch.
+- [ ] I am sure File Browser can be successfully built. See [CONTRIBUTING.md](../CONTRIBUTING.md).
