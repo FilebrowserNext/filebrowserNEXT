@@ -109,11 +109,13 @@ Access the web interface at `http://127.0.0.1:8080`.
 
 ### Quick Install (Windows)
 
-Run PowerShell as Administrator:
+Run PowerShell:
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/FilebrowserNext/get/main/get.ps1 | iex
 ```
+
+The installer verifies the download against the `checksums.txt` published with the release. Run as Administrator to install system-wide in `C:\Program Files\File Browser Next\`; as a standard user it installs in `%LOCALAPPDATA%\Programs\File Browser Next\`.
 
 Once installed, launch from any terminal:
 

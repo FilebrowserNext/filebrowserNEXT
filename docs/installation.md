@@ -18,7 +18,7 @@ Or using `wget`:
 wget -qO- https://raw.githubusercontent.com/FilebrowserNext/get/main/get.sh | bash
 ```
 
-Once installed, launch File Browser Next with:
+The script verifies the download against the `checksums.txt` published with the release, and installs in `/usr/local/bin` (or `~/.local/bin` without administrator rights; set `INSTALL_PATH` to choose another directory). Once installed, launch File Browser Next with:
 
 ```sh
 filebrowser -r /path/to/your/files
@@ -26,11 +26,13 @@ filebrowser -r /path/to/your/files
 
 ### Windows (PowerShell)
 
-Run PowerShell as Administrator:
+Run PowerShell:
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/FilebrowserNext/get/main/get.ps1 | iex
 ```
+
+The installer verifies the download against the `checksums.txt` published with the release. Run as Administrator to install system-wide in `C:\Program Files\File Browser Next\`; as a standard user it installs in `%LOCALAPPDATA%\Programs\File Browser Next\`.
 
 Once installed, launch File Browser Next in a new terminal:
 
@@ -311,7 +313,7 @@ http://127.0.0.1:8080
 
 If hosted on a remote server or VPS, replace `127.0.0.1` with your server's public or local IP address (e.g. `http://192.168.1.100:8080` or `http://<your-server-ip>:8080`).
 
-File Browser Next automatically initializes its database upon startup. The default administrator credentials are `admin` / `admin` (or the randomly generated password printed to the console on first launch if configured with random credentials).
+File Browser Next automatically initializes its database upon startup. The administrator account is `admin`. There is no default password: on first launch a random password is generated and printed once in the console output (`User 'admin' initialized with randomly generated password: ...`). Keep it, then change it in the settings. If you run the server in the background, read it in the log file you redirected the output to.
 
 
 Although this is the fastest way to bootstrap an instance, we recommend you to take a look at other possible options, by checking [`config init`](cli/filebrowser-config-init.md) and [`config set`](cli/filebrowser-config-set.md), to make the installation as safe and customized as it can be.
