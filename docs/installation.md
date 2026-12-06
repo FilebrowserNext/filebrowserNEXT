@@ -273,6 +273,12 @@ Start the container in the background:
 docker compose up -d
 ```
 
+On first start the administrator password is generated and printed once in the container logs:
+
+```bash
+docker logs filebrowser 2>&1 | grep password
+```
+
 ### Method 2: Docker Run (Single Command)
 
 You can also launch File Browser Next with a single `docker run` command:
@@ -314,6 +320,31 @@ http://127.0.0.1:8080
 If hosted on a remote server or VPS, replace `127.0.0.1` with your server's public or local IP address (e.g. `http://192.168.1.100:8080` or `http://<your-server-ip>:8080`).
 
 File Browser Next automatically initializes its database upon startup. The administrator account is `admin`. There is no default password: on first launch a random password is generated and printed once in the console output (`User 'admin' initialized with randomly generated password: ...`). Keep it, then change it in the settings. If you run the server in the background, read it in the log file you redirected the output to.
+
+### Recovering a Lost Administrator Password
+
+The generated password is shown only once. If you lost it, set a new one with the command line while the server is stopped.
+
+With the binary (adapt the database path if you use a custom one):
+
+```bash
+filebrowser users update admin --password 'a-new-long-password'
+```
+
+With Docker, stop the container, then run the same command against the same volumes and start the container again:
+
+```bash
+docker stop filebrowser
+docker run --rm \
+  -v /path/to/your/files:/srv \
+  -v /path/to/database:/database \
+  -v /path/to/config:/config \
+  ghcr.io/filebrowsernext/filebrowsernext:latest \
+  users update admin --password 'a-new-long-password'
+docker start filebrowser
+```
+
+The password must respect the minimum length configured for the instance.
 
 
 Although this is the fastest way to bootstrap an instance, we recommend you to take a look at other possible options, by checking [`config init`](cli/filebrowser-config-init.md) and [`config set`](cli/filebrowser-config-set.md), to make the installation as safe and customized as it can be.
