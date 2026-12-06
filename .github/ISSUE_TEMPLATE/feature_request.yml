@@ -1,0 +1,22 @@
+name: Feature Request
+description: Suggest an improvement to File Browser Next.
+labels: [enhancement]
+body:
+  - type: checkboxes
+    attributes:
+      label: Checklist
+      options:
+        - label: This is a feature request, not a bug report or a question.
+          required: true
+        - label: I have searched the existing issues and discussions.
+          required: true
+  - type: textarea
+    attributes:
+      label: What would you like to be able to do?
+      description: Describe the need first, then your idea if you have one.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives
+      description: How do you work around it today?

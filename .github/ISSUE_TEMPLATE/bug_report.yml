@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in FileBrowser.
+description: Report a bug in File Browser Next.
 labels: [bug, 'waiting: triage']
 body:
   - type: checkboxes
@@ -9,9 +9,9 @@ body:
       options:
         - label: This is a bug report, not a question.
           required: true
-        - label: I have searched on the [issue tracker](https://github.com/filebrowser/filebrowser/issues?q=is%3Aissue) for my bug.
+        - label: I have searched on the [issue tracker](https://github.com/FilebrowserNext/filebrowserNEXT/issues?q=is%3Aissue) for my bug.
           required: true
-        - label: I am running the latest [FileBrowser version](https://github.com/filebrowser/filebrowser/releases) or have an issue updating.
+        - label: I am running the latest [FileBrowser version](https://github.com/FilebrowserNext/filebrowserNEXT/releases) or have an issue updating.
           required: true
   - type: textarea
     id: version
