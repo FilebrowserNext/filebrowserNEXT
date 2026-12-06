@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.3-next (2026-12-06)
+
+### Bug Fixes
+
+* **auth:** adding a passkey and signing in with a passkey no longer fail with "Cannot read properties of undefined (reading 'replace')"; the WebAuthn options were wrapped in `publicKey` twice
+* **preview:** PDF files display again in the built-in preview; the framing policy is now `X-Frame-Options: SAMEORIGIN` instead of `DENY`, which still blocks framing by other sites
+
 ## File Browser Next 3.0.2-next (2026-11-23)
 
 ### Features
