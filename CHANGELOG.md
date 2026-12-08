@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.4-next (2026-12-08)
+
+### Bug Fixes
+
+* **auth:** concurrent requests now share a single token renewal instead of failing with `401 Unauthorized`; a request rejected because its token was just renewed, including in another tab, is sent again once
+* **auth:** logging out while a renewal is in progress revokes the new token instead of leaving the session open
+* **upload:** a resumable upload keeps working when the session token is renewed while it runs
+
 ## File Browser Next 3.0.3-next (2026-12-06)
 
 ### Bug Fixes
