@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/stores/auth";
-import { renew, logout } from "@/utils/auth";
+import { renew, logout, parseToken, replacementToken } from "@/utils/auth";
 import { baseURL } from "@/utils/constants";
 import { encodePath } from "@/utils/url";
 
@@ -25,25 +25,45 @@ export async function fetchURL(
   opts.headers = opts.headers || {};
 
   const { headers, ...rest } = opts;
-  let res;
-  try {
-    res = await fetch(`${baseURL}${url}`, {
-      headers: {
-        "X-Auth": authStore.jwt,
-        ...headers,
-      },
-      ...rest,
-    });
-  } catch (e) {
-    // Check if the error is an intentional cancellation
-    if (e instanceof Error && e.name === "AbortError") {
-      throw new StatusError("000 No connection", 0, true);
+  const send = async (token: string) => {
+    try {
+      return await fetch(`${baseURL}${url}`, {
+        headers: {
+          "X-Auth": token,
+          ...headers,
+        },
+        ...rest,
+      });
+    } catch (e) {
+      // Check if the error is an intentional cancellation
+      if (e instanceof Error && e.name === "AbortError") {
+        throw new StatusError("000 No connection", 0, true);
+      }
+      throw new StatusError("000 No connection", 0);
     }
-    throw new StatusError("000 No connection", 0);
+  };
+
+  let token = authStore.jwt;
+  let res = await send(token);
+
+  // The token may have been renewed while the request was on its way. It was
+  // rejected before being handled, so it is safe to send it again.
+  if (auth && res.status === 401) {
+    const replacement = await replacementToken(token);
+    if (replacement) {
+      parseToken(replacement);
+      token = replacement;
+      res = await send(token);
+    }
   }
 
-  if (auth && res.headers.get("X-Renew-Token") === "true") {
-    await renew(authStore.jwt);
+  // Skip the renewal if the token this response refers to is already replaced.
+  if (
+    auth &&
+    res.headers.get("X-Renew-Token") === "true" &&
+    token === authStore.jwt
+  ) {
+    await renew(token);
   }
 
   if (res.status < 200 || res.status > 299) {

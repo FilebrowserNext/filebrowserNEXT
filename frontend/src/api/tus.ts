@@ -2,6 +2,7 @@ import * as tus from "tus-js-client";
 import { baseURL, tusEndpoint, tusSettings, origin } from "@/utils/constants";
 import { useAuthStore } from "@/stores/auth";
 import { removePrefix } from "@/api/utils";
+import { sessionToken } from "@/utils/auth";
 
 const RETRY_BASE_DELAY = 1000;
 const RETRY_MAX_DELAY = 20000;
@@ -22,6 +23,7 @@ export async function upload(
   const resourcePath = `${tusEndpoint}${filePath}?override=${overwrite}`;
 
   const authStore = useAuthStore();
+  const owner = authStore.jwt;
 
   // Exit early because of typescript, tus content can't be a string
   if (content === "") {
@@ -34,8 +36,10 @@ export async function upload(
       retryDelays: computeRetryDelays(tusSettings),
       parallelUploads: 1,
       storeFingerprintForResuming: false,
-      headers: {
-        "X-Auth": authStore.jwt,
+      // Read the token for every request: it can be renewed during an upload,
+      // and the previous one is then revoked.
+      onBeforeRequest: function (req) {
+        req.setHeader("X-Auth", sessionToken(owner));
       },
       onShouldRetry: function (err) {
         const status = err.originalResponse

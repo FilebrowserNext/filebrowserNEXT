@@ -175,7 +175,40 @@ export async function completePasskeyLogin(transaction: string) {
   );
 }
 
-export async function renew(jwt: string) {
+let pendingRenewal: Promise<void> | null = null;
+
+// The server revokes a token as soon as it is renewed, so concurrent callers
+// must share a single renewal.
+export function renew(jwt: string): Promise<void> {
+  pendingRenewal ??= requestRenewal(jwt).finally(() => {
+    pendingRenewal = null;
+  });
+  return pendingRenewal;
+}
+
+// The stored token, which another tab may have renewed, as long as it belongs to
+// the same user as `own`. A request is never sent under a different account.
+export function sessionToken(own: string): string {
+  const stored = localStorage.getItem("jwt");
+  if (!own || !stored || stored === own) return own;
+  return userID(stored) === userID(own) ? stored : own;
+}
+
+// Returns the token that superseded `sent`, once any renewal in flight has
+// settled.
+export async function replacementToken(sent: string): Promise<string | null> {
+  // The caller of renew() reports its failure, only the outcome matters here.
+  await pendingRenewal?.catch(() => undefined);
+
+  const current = sessionToken(sent);
+  return current === sent ? null : current;
+}
+
+function userID(token: string) {
+  return jwtDecode<{ user?: IUser }>(token).user?.id;
+}
+
+async function requestRenewal(jwt: string) {
   const res = await fetch(`${baseURL}/api/renew`, {
     method: "POST",
     headers: {
@@ -187,12 +220,17 @@ export async function renew(jwt: string) {
 
   if (res.status === 200) {
     parseToken(body);
-  } else {
-    throw new StatusError(
-      body || `${res.status} ${res.statusText}`,
-      res.status
-    );
+    return;
   }
+
+  // Another tab renewed this token first: use the one it stored.
+  const current = sessionToken(jwt);
+  if (res.status === 401 && current !== jwt) {
+    parseToken(current);
+    return;
+  }
+
+  throw new StatusError(body || `${res.status} ${res.statusText}`, res.status);
 }
 
 export async function signup(
@@ -220,6 +258,10 @@ export async function signup(
 }
 
 export async function logout(reason?: string) {
+  // A renewal in flight would leave its new token valid and sign the user back
+  // in, so let it finish and revoke that one.
+  await pendingRenewal?.catch(() => undefined);
+
   const token = localStorage.getItem("jwt");
   if (token) {
     try {
