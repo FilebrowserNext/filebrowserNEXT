@@ -1,6 +1,6 @@
 {
   "name": "filebrowser-frontend",
-  "version": "3.0.4-next",
+  "version": "3.0.5-next",
   "private": true,
   "type": "module",
   "engines": {

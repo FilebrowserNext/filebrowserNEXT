@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.5-next (2026-12-09)
+
+### Features
+
+* **settings:** every browser can now choose its own theme in Profile Settings: light, dark, or follow the system. "Follow the system" changes with the system, without reloading the page. Until a choice is made, the theme set by the administrator in Global Settings still applies
+
+### Bug Fixes
+
+* **settings:** in Share Management, a long file path now wraps onto several lines instead of pushing the duration, username and the copy and delete buttons off the screen
+
 ## File Browser Next 3.0.4-next (2026-12-08)
 
 ### Bug Fixes
