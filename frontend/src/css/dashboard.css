@@ -141,6 +141,12 @@ table td.small {
   width: 1em;
 }
 
+/* A long path has no space to break at: let it wrap so the other columns and
+   the action buttons stay on screen. */
+table td.path {
+  overflow-wrap: anywhere;
+}
+
 table tr > *:first-child {
   padding-left: 1em;
 }

@@ -20,7 +20,7 @@
             </tr>
 
             <tr v-for="link in links" :key="link.hash">
-              <td>
+              <td class="path">
                 <a :href="buildLink(link)" target="_blank">{{ link.path }}</a>
               </td>
               <td>
