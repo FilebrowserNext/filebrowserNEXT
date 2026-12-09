@@ -253,7 +253,7 @@ import Themes from "@/components/settings/Themes.vue";
 import UserForm from "@/components/settings/UserForm.vue";
 import { useLayoutStore } from "@/stores/layout";
 import { enableExec } from "@/utils/constants";
-import { getTheme, setTheme } from "@/utils/theme";
+import { setInstanceTheme } from "@/utils/themePreference";
 import Errors from "@/views/Errors.vue";
 import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -362,12 +362,9 @@ const save = async () => {
     .split(" ")
     .filter((s) => s !== "");
 
-  if (newSettings.branding.theme !== getTheme()) {
-    setTheme(newSettings.branding.theme);
-  }
-
   try {
     await api.update(newSettings);
+    setInstanceTheme(newSettings.branding.theme);
     $showSuccess(t("settings.settingsUpdated"));
   } catch (e: any) {
     $showError(e);

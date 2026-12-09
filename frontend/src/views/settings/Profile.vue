@@ -33,6 +33,18 @@
             v-model:locale="locale"
           ></languages>
 
+          <h3>{{ t("settings.themes.title") }}</h3>
+          <select
+            class="input input--block"
+            name="theme"
+            :value="themeChoice"
+            @change="changeTheme"
+          >
+            <option value="system">{{ t("settings.themes.default") }}</option>
+            <option value="light">{{ t("settings.themes.light") }}</option>
+            <option value="dark">{{ t("settings.themes.dark") }}</option>
+          </select>
+
           <h3>{{ t("settings.aceEditorTheme") }}</h3>
           <AceEditorTheme
             class="input input--block"
@@ -204,6 +216,11 @@ import QrcodeVue from "qrcode.vue";
 import { computed, inject, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { authMethod, noAuth } from "@/utils/constants";
+import {
+  getThemeChoice,
+  setThemeChoice,
+  type ThemeChoice,
+} from "@/utils/themePreference";
 
 const layoutStore = useLayoutStore();
 const authStore = useAuthStore();
@@ -222,6 +239,13 @@ const redirectAfterCopyMove = ref<boolean>(false);
 const dateFormat = ref<boolean>(false);
 const locale = ref<string>("");
 const aceEditorTheme = ref<string>("");
+const themeChoice = ref<ThemeChoice>(getThemeChoice());
+
+// A choice of this browser, applied as soon as it is made.
+const changeTheme = (event: Event) => {
+  themeChoice.value = (event.target as HTMLSelectElement).value as ThemeChoice;
+  setThemeChoice(themeChoice.value);
+};
 const mfaPassword = ref<string>("");
 const totpSetup = ref<string>("");
 const totpTransaction = ref<string>("");

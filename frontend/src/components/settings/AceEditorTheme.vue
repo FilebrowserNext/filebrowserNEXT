@@ -12,6 +12,8 @@
 
 <script setup lang="ts">
 import { type SelectHTMLAttributes } from "vue";
+// The extension registers itself on the global `ace`, so the editor goes first.
+import "ace-builds";
 import { themes } from "ace-builds/src-noconflict/ext-themelist";
 
 defineProps<{
