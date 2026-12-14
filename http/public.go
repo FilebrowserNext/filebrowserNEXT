@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"net/url"
 	"path"
-	gopath "path"
 	"path/filepath"
 	"strings"
 
@@ -99,7 +98,7 @@ var withHashFile = func(fn handleFunc) handleFunc {
 		if strings.HasPrefix(d.route, "/api/public/dl") {
 			action = actionDownload
 		}
-		d.track(r, 0, "", action, slashClean(gopath.Join(basePath, filePath)))
+		d.track(r, 0, "", action, slashClean(path.Join(basePath, filePath)))
 
 		d.raw = file
 		return fn(w, r, d)
