@@ -153,6 +153,12 @@ func withUser(fn handleFunc) handleFunc {
 		}
 
 		canonicalizeRequestPath(r)
+		route := d.route
+		if route == "" {
+			route = r.URL.Path
+		}
+		action, target := requestAction(r.Method, route, r.URL.Path)
+		d.track(r, d.user.ID, d.user.Username, action, target)
 		return fn(w, r, d)
 	}
 }

@@ -23,6 +23,19 @@ type MFAStore interface {
 	Delete(userID uint) error
 }
 
+// Favorite is a file or folder a user pinned, relative to their scope.
+type Favorite struct {
+	Path  string `json:"path"`
+	IsDir bool   `json:"isDir"`
+}
+
+// FavoriteStore keeps each user's favorites.
+type FavoriteStore interface {
+	Get(userID uint) ([]Favorite, error)
+	Save(userID uint, favorites []Favorite) error
+	Delete(userID uint) error
+}
+
 // Storage is a storage powered by a Backend which makes the necessary
 // verifications when fetching and saving data to ensure consistency.
 type Storage struct {
@@ -32,4 +45,5 @@ type Storage struct {
 	Settings   *settings.Storage
 	Revocation RevocationStore
 	MFA        MFAStore
+	Favorites  FavoriteStore
 }

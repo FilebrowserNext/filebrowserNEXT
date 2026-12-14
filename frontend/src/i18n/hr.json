@@ -294,7 +294,9 @@
     "totpEnabled": "Aplikacija za autentifikaciju je uključena",
     "addPasskey": "Dodaj pristupni ključ",
     "passkeyAdded": "Pristupni ključ dodan",
-    "passkeysRegistered": "Registrirani pristupni ključevi: {count}"
+    "passkeysRegistered": "Registrirani pristupni ključevi: {count}",
+    "activity": "Aktivnost",
+    "about": "File Browser Next moderna je, aktivno održavana inačica nove generacije: jača sigurnost (opozive JWT sesije, zaštićeno izvršavanje naredbi), moderan dizajn i stalna podrška."
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",
@@ -319,5 +321,26 @@
     "minutes": "Minute",
     "seconds": "Sekunde",
     "unit": "Jedinica vremena"
+  },
+  "activity": {
+    "hint": "Osobe aktivne u zadnjih 5 minuta. Čuva se samo u memoriji.",
+    "ip": "IP adresa",
+    "current": "Trenutna aktivnost",
+    "lastSeen": "Zadnja aktivnost",
+    "anonymous": "Anonimni posjet",
+    "browse": "Pregledava",
+    "download": "Preuzima",
+    "upload": "Prenosi",
+    "edit": "Uređuje",
+    "delete": "Briše",
+    "move": "Premješta ili preimenuje",
+    "search": "Pretražuje",
+    "share": "Dijeli",
+    "idle": "Neaktivan"
+  },
+  "favorites": {
+    "title": "Favoriti",
+    "add": "Dodaj u favorite",
+    "remove": "Ukloni iz favorita"
   }
 }

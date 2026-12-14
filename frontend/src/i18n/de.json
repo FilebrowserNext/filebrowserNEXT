@@ -294,7 +294,9 @@
     "totpEnabled": "Authenticator-App aktiviert",
     "addPasskey": "Passkey hinzufügen",
     "passkeyAdded": "Passkey hinzugefügt",
-    "passkeysRegistered": "{count} Passkey(s) registriert"
+    "passkeysRegistered": "{count} Passkey(s) registriert",
+    "activity": "Aktivität",
+    "about": "File Browser Next ist die moderne, aktiv gepflegte Version der nächsten Generation: mehr Sicherheit (widerrufbare JWT-Sitzungen, gehärtete Befehlsausführung), modernes Design und laufende Betreuung."
   },
   "sidebar": {
     "diskUsed": "{used} von {total} belegt",
@@ -319,5 +321,26 @@
     "minutes": "Minuten",
     "seconds": "Sekunden",
     "unit": "Zeiteinheit"
+  },
+  "activity": {
+    "hint": "In den letzten 5 Minuten aktive Personen. Wird nur im Arbeitsspeicher gehalten.",
+    "ip": "IP-Adresse",
+    "current": "Aktuelle Aktivität",
+    "lastSeen": "Zuletzt gesehen",
+    "anonymous": "Anonymer Besuch",
+    "browse": "Durchsucht Ordner",
+    "download": "Lädt herunter",
+    "upload": "Lädt hoch",
+    "edit": "Bearbeitet",
+    "delete": "Löscht",
+    "move": "Verschiebt oder benennt um",
+    "search": "Sucht",
+    "share": "Teilt",
+    "idle": "Untätig"
+  },
+  "favorites": {
+    "title": "Favoriten",
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen"
   }
 }

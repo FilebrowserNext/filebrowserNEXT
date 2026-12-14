@@ -41,6 +41,24 @@
         <time :datetime="modified">{{ humanTime() }}</time>
       </p>
     </div>
+
+    <button
+      v-if="!readOnly && path"
+      class="star"
+      :class="{ 'star--on': isFavorite }"
+      :title="t(isFavorite ? 'favorites.remove' : 'favorites.add')"
+      :aria-label="t(isFavorite ? 'favorites.remove' : 'favorites.add')"
+      :aria-pressed="isFavorite"
+      @click.stop="toggleFavorite"
+      @dblclick.stop
+      @mousedown.stop
+      @touchstart.stop
+      @keydown.enter.stop
+    >
+      <span class="material-icons">{{
+        isFavorite ? "star" : "star_border"
+      }}</span>
+    </button>
   </div>
 </template>
 
@@ -56,6 +74,8 @@ import { files as api } from "@/api";
 import * as upload from "@/utils/upload";
 import { computed, inject, ref } from "vue";
 import { useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { useFavoritesStore } from "@/stores/favorites";
 
 const touches = ref<number>(0);
 
@@ -67,6 +87,8 @@ const moveThreshold = ref<number>(10);
 
 const $showError = inject<IToastError>("$showError")!;
 const router = useRouter();
+const { t } = useI18n();
+const favoritesStore = useFavoritesStore();
 
 const props = defineProps<{
   name: string;
@@ -105,6 +127,13 @@ const canDrop = computed(() => {
 
   return true;
 });
+
+const isFavorite = computed(
+  () => !!props.path && favoritesStore.has(props.path)
+);
+
+const toggleFavorite = () =>
+  favoritesStore.toggle(props.path!).catch($showError);
 
 const thumbnailUrl = computed(() => {
   const file = {
@@ -409,3 +438,49 @@ const handleTouchMove = (event: TouchEvent) => {
   }
 };
 </script>
+
+<style scoped>
+.star {
+  position: absolute;
+  top: 0.25em;
+  right: 0.25em;
+  background: none;
+  border: 0;
+  padding: 0.25em;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.item:hover .star,
+.star:focus-visible {
+  opacity: 0.6;
+}
+
+.item .star.star--on {
+  color: #f5b301;
+  opacity: 1;
+}
+
+.star span {
+  font-size: 1.25rem;
+}
+
+/* In list view the star sits at the end of the row, with room kept for it. */
+#listing.list .item {
+  padding-right: 3em;
+}
+
+#listing.list .item .star {
+  top: 50%;
+  right: 0.5em;
+  transform: translateY(-50%);
+}
+
+/* No hover on a touch screen: the star has to be visible to be used. */
+@media (hover: none) {
+  .star {
+    opacity: 0.6;
+  }
+}
+</style>

@@ -294,7 +294,9 @@
     "totpEnabled": "인증 앱이 활성화되었습니다",
     "addPasskey": "패스키 추가",
     "passkeyAdded": "패스키가 추가되었습니다",
-    "passkeysRegistered": "등록된 패스키: {count}"
+    "passkeysRegistered": "등록된 패스키: {count}",
+    "activity": "활동",
+    "about": "File Browser Next는 활발히 유지 관리되는 차세대 버전입니다. 강화된 보안(철회 가능한 JWT 세션, 견고해진 명령 실행), 현대적인 디자인, 지속적인 지원을 제공합니다."
   },
   "sidebar": {
     "diskUsed": "{total} 중 {used} 사용",
@@ -319,5 +321,26 @@
     "minutes": "분",
     "seconds": "초",
     "unit": "시간 단위"
+  },
+  "activity": {
+    "hint": "최근 5분 동안 활동한 사용자입니다. 메모리에만 보관됩니다.",
+    "ip": "IP 주소",
+    "current": "현재 활동",
+    "lastSeen": "마지막 접속",
+    "anonymous": "익명 방문자",
+    "browse": "탐색 중",
+    "download": "다운로드 중",
+    "upload": "업로드 중",
+    "edit": "편집 중",
+    "delete": "삭제 중",
+    "move": "이동 또는 이름 변경 중",
+    "search": "검색 중",
+    "share": "공유 중",
+    "idle": "대기 중"
+  },
+  "favorites": {
+    "title": "즐겨찾기",
+    "add": "즐겨찾기에 추가",
+    "remove": "즐겨찾기에서 제거"
   }
 }

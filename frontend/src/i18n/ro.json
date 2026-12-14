@@ -289,7 +289,9 @@
     "totpEnabled": "Aplicație de autentificare activată",
     "addPasskey": "Adaugă o cheie de acces",
     "passkeyAdded": "Cheie de acces adăugată",
-    "passkeysRegistered": "Chei de acces înregistrate: {count}"
+    "passkeysRegistered": "Chei de acces înregistrate: {count}",
+    "activity": "Activitate",
+    "about": "File Browser Next este versiunea modernă, de nouă generație, întreținută activ: securitate întărită (sesiuni JWT revocabile, execuție protejată a comenzilor), design modern și suport continuu."
   },
   "sidebar": {
     "help": "Ajutor",
@@ -313,5 +315,26 @@
     "minutes": "Minute",
     "seconds": "Secunde",
     "unit": "Unitate de timp"
+  },
+  "activity": {
+    "hint": "Persoane active în ultimele 5 minute. Păstrat doar în memorie.",
+    "ip": "Adresă IP",
+    "current": "Activitate curentă",
+    "lastSeen": "Văzut ultima dată",
+    "anonymous": "Vizită anonimă",
+    "browse": "Răsfoiește",
+    "download": "Descarcă",
+    "upload": "Încarcă",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "move": "Mută sau redenumește",
+    "search": "Caută",
+    "share": "Partajează",
+    "idle": "Inactiv"
+  },
+  "favorites": {
+    "title": "Favorite",
+    "add": "Adaugă la favorite",
+    "remove": "Elimină din favorite"
   }
 }

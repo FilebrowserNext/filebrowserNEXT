@@ -289,7 +289,9 @@
     "totpEnabled": "Kimlik doğrulama uygulaması etkin",
     "addPasskey": "Geçiş anahtarı ekle",
     "passkeyAdded": "Geçiş anahtarı eklendi",
-    "passkeysRegistered": "Kayıtlı geçiş anahtarları: {count}"
+    "passkeysRegistered": "Kayıtlı geçiş anahtarları: {count}",
+    "activity": "Etkinlik",
+    "about": "File Browser Next, etkin biçimde geliştirilen modern yeni nesil sürümdür: güçlendirilmiş güvenlik (iptal edilebilir JWT oturumları, sıkılaştırılmış komut çalıştırma), modern tasarım ve sürekli destek."
   },
   "sidebar": {
     "help": "Yardım",
@@ -313,5 +315,26 @@
     "minutes": "Dakika",
     "seconds": "Saniye",
     "unit": "Zaman birimi"
+  },
+  "activity": {
+    "hint": "Son 5 dakikada etkin olan kişiler. Yalnızca bellekte tutulur.",
+    "ip": "IP adresi",
+    "current": "Geçerli etkinlik",
+    "lastSeen": "Son görülme",
+    "anonymous": "Anonim ziyaretçi",
+    "browse": "Göz atıyor",
+    "download": "İndiriyor",
+    "upload": "Yüklüyor",
+    "edit": "Düzenliyor",
+    "delete": "Siliyor",
+    "move": "Taşıyor veya yeniden adlandırıyor",
+    "search": "Arıyor",
+    "share": "Paylaşıyor",
+    "idle": "Boşta"
+  },
+  "favorites": {
+    "title": "Favoriler",
+    "add": "Favorilere ekle",
+    "remove": "Favorilerden kaldır"
   }
 }

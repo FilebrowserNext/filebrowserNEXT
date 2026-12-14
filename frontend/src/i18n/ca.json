@@ -289,7 +289,9 @@
     "totpEnabled": "Aplicació d’autenticació activada",
     "addPasskey": "Afegeix una clau d’accés",
     "passkeyAdded": "Clau d’accés afegida",
-    "passkeysRegistered": "{count} claus d’accés registrades"
+    "passkeysRegistered": "{count} claus d’accés registrades",
+    "activity": "Activitat",
+    "about": "File Browser Next és la versió de nova generació, moderna i amb manteniment actiu: seguretat reforçada (sessions JWT revocables, execució d'ordres protegida), disseny modern i suport continu."
   },
   "sidebar": {
     "help": "Ajuda",
@@ -313,5 +315,26 @@
     "minutes": "Minuts",
     "seconds": "Segons",
     "unit": "Unitat"
+  },
+  "activity": {
+    "hint": "Persones actives en els últims 5 minuts. Només es desa a la memòria.",
+    "ip": "Adreça IP",
+    "current": "Activitat actual",
+    "lastSeen": "Última activitat",
+    "anonymous": "Visita anònima",
+    "browse": "Explorant",
+    "download": "Baixant",
+    "upload": "Pujant",
+    "edit": "Editant",
+    "delete": "Suprimint",
+    "move": "Movent o reanomenant",
+    "search": "Cercant",
+    "share": "Compartint",
+    "idle": "Inactiu"
+  },
+  "favorites": {
+    "title": "Preferits",
+    "add": "Afegeix als preferits",
+    "remove": "Treu dels preferits"
   }
 }

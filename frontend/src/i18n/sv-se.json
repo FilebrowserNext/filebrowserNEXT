@@ -289,7 +289,9 @@
     "totpEnabled": "Autentiseringsapp aktiverad",
     "addPasskey": "Lägg till en passnyckel",
     "passkeyAdded": "Passnyckel tillagd",
-    "passkeysRegistered": "Registrerade passnycklar: {count}"
+    "passkeysRegistered": "Registrerade passnycklar: {count}",
+    "activity": "Aktivitet",
+    "about": "File Browser Next är den moderna, aktivt underhållna nästa generationen: starkare säkerhet (återkallningsbara JWT-sessioner, härdad kommandokörning), modern design och löpande stöd."
   },
   "sidebar": {
     "help": "Hjälp",
@@ -313,5 +315,26 @@
     "minutes": "Minuter",
     "seconds": "Sekunder",
     "unit": "Tidsenhet"
+  },
+  "activity": {
+    "hint": "Personer som varit aktiva de senaste 5 minuterna. Sparas endast i minnet.",
+    "ip": "IP-adress",
+    "current": "Pågående aktivitet",
+    "lastSeen": "Senast sedd",
+    "anonymous": "Anonymt besök",
+    "browse": "Bläddrar",
+    "download": "Laddar ner",
+    "upload": "Laddar upp",
+    "edit": "Redigerar",
+    "delete": "Raderar",
+    "move": "Flyttar eller byter namn",
+    "search": "Söker",
+    "share": "Delar",
+    "idle": "Inaktiv"
+  },
+  "favorites": {
+    "title": "Favoriter",
+    "add": "Lägg till i favoriter",
+    "remove": "Ta bort från favoriter"
   }
 }

@@ -291,7 +291,9 @@
     "totpEnabled": "Autentifikācijas lietotne ir iespējota",
     "addPasskey": "Pievienot piekļuves atslēgu",
     "passkeyAdded": "Piekļuves atslēga pievienota",
-    "passkeysRegistered": "Reģistrētās piekļuves atslēgas: {count}"
+    "passkeysRegistered": "Reģistrētās piekļuves atslēgas: {count}",
+    "activity": "Aktivitāte",
+    "about": "File Browser Next ir moderna, aktīvi uzturēta nākamās paaudzes versija: stiprāka drošība (atsaucamas JWT sesijas, aizsargāta komandu izpilde), mūsdienīgs dizains un pastāvīgs atbalsts."
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",
@@ -316,5 +318,26 @@
     "minutes": "Minūtes",
     "seconds": "Sekundes",
     "unit": "Laika vienība"
+  },
+  "activity": {
+    "hint": "Cilvēki, kas bija aktīvi pēdējās 5 minūtēs. Tiek glabāts tikai atmiņā.",
+    "ip": "IP adrese",
+    "current": "Pašreizējā darbība",
+    "lastSeen": "Pēdējoreiz redzēts",
+    "anonymous": "Anonīms apmeklējums",
+    "browse": "Pārlūko",
+    "download": "Lejupielādē",
+    "upload": "Augšupielādē",
+    "edit": "Rediģē",
+    "delete": "Dzēš",
+    "move": "Pārvieto vai pārdēvē",
+    "search": "Meklē",
+    "share": "Koplieto",
+    "idle": "Dīkstāvē"
+  },
+  "favorites": {
+    "title": "Izlase",
+    "add": "Pievienot izlasei",
+    "remove": "Noņemt no izlases"
   }
 }

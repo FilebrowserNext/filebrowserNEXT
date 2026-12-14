@@ -1,4 +1,5 @@
 import { useAuthStore } from "@/stores/auth";
+import { useFavoritesStore } from "@/stores/favorites";
 import router from "@/router";
 import type { JwtPayload } from "jwt-decode";
 import { jwtDecode } from "jwt-decode";
@@ -280,6 +281,7 @@ export async function logout(reason?: string) {
 
   const authStore = useAuthStore();
   authStore.clearUser();
+  useFavoritesStore().clear();
 
   localStorage.setItem("jwt", "");
   if (noAuth) {

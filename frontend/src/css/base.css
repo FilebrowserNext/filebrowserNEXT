@@ -57,7 +57,9 @@ nav {
   top: 4em;
   left: 0;
   height: calc(100vh - 4em);
-  overflow-y: auto;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider) transparent;
 }
 
 html[dir="rtl"] nav {

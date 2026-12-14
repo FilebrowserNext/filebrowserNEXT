@@ -16,6 +16,8 @@
         <span>{{ $t("sidebar.myFiles") }}</span>
       </button>
 
+      <favorites />
+
       <div v-if="user.perm.create">
         <button
           @click="showHover('newDir')"
@@ -88,7 +90,7 @@
     <div
       class="credits"
       v-if="isFiles && !disableUsedPercentage"
-      style="width: 90%; margin: 2em 2.5em 3em 2.5em"
+      style="margin: 2em 1.5em 3em 1.5em"
     >
       <progress-bar :val="usage.usedPercentage" size="small"></progress-bar>
       <br />
@@ -134,6 +136,7 @@ import {
 } from "@/utils/constants";
 import { files as api } from "@/api";
 import ProgressBar from "@/components/ProgressBar.vue";
+import Favorites from "@/components/Favorites.vue";
 import prettyBytes from "pretty-bytes";
 
 const USAGE_DEFAULT = { used: "0 B", total: "0 B", usedPercentage: 0 };
@@ -146,6 +149,7 @@ export default {
   },
   components: {
     ProgressBar,
+    Favorites,
   },
   inject: ["$showError"],
   computed: {

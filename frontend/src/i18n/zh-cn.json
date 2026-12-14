@@ -294,7 +294,9 @@
     "totpEnabled": "身份验证器应用已启用",
     "addPasskey": "添加通行密钥",
     "passkeyAdded": "通行密钥已添加",
-    "passkeysRegistered": "已注册通行密钥：{count}"
+    "passkeysRegistered": "已注册通行密钥：{count}",
+    "activity": "活动",
+    "about": "File Browser Next 是积极维护的新一代版本：安全性更强（可撤销的 JWT 会话、加固的命令执行）、现代化设计和持续支持。"
   },
   "sidebar": {
     "diskUsed": "已使用 {used} / 总容量 {total}",
@@ -319,5 +321,26 @@
     "minutes": "分钟",
     "seconds": "秒",
     "unit": "时间单位"
+  },
+  "activity": {
+    "hint": "最近 5 分钟内活跃的用户。仅保存在内存中。",
+    "ip": "IP 地址",
+    "current": "当前操作",
+    "lastSeen": "最后活动",
+    "anonymous": "匿名访客",
+    "browse": "浏览中",
+    "download": "下载中",
+    "upload": "上传中",
+    "edit": "编辑中",
+    "delete": "删除中",
+    "move": "移动或重命名中",
+    "search": "搜索中",
+    "share": "分享中",
+    "idle": "空闲"
+  },
+  "favorites": {
+    "title": "收藏夹",
+    "add": "添加到收藏夹",
+    "remove": "从收藏夹移除"
   }
 }

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	gopath "path"
 	"path/filepath"
 	"strings"
 
@@ -94,6 +95,12 @@ var withHashFile = func(fn handleFunc) handleFunc {
 			file.Name = name
 		}
 
+		action := actionBrowse
+		if strings.HasPrefix(d.route, "/api/public/dl") {
+			action = actionDownload
+		}
+		d.track(r, 0, "", action, slashClean(gopath.Join(basePath, filePath)))
+
 		d.raw = file
 		return fn(w, r, d)
 	}
@@ -169,7 +176,6 @@ func authenticateShareRequest(r *http.Request, l *share.Link) (int, error) {
 
 	return 0, nil
 }
-
 
 func healthHandler(w http.ResponseWriter, _ *http.Request) {
 	w.WriteHeader(http.StatusOK)

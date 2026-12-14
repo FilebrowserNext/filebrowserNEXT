@@ -310,7 +310,9 @@
     "userUpdated": "User updated!",
     "username": "Username",
     "users": "Users",
-    "currentPassword": "Your Current Password"
+    "currentPassword": "Your Current Password",
+    "activity": "Activity",
+    "about": "File Browser Next is the modern, actively maintained next-generation release, with stronger security (revocable JWT sessions, hardened command execution), a modern design and ongoing support."
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",
@@ -335,5 +337,26 @@
     "minutes": "Minutes",
     "seconds": "Seconds",
     "unit": "Time Unit"
+  },
+  "activity": {
+    "hint": "People active in the last 5 minutes. Kept in memory only.",
+    "ip": "IP address",
+    "current": "Current activity",
+    "lastSeen": "Last seen",
+    "anonymous": "Anonymous visitor",
+    "browse": "Browsing",
+    "download": "Downloading",
+    "upload": "Uploading",
+    "edit": "Editing",
+    "delete": "Deleting",
+    "move": "Moving or renaming",
+    "search": "Searching",
+    "share": "Sharing",
+    "idle": "Idle"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
   }
 }

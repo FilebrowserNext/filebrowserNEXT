@@ -20,6 +20,11 @@
               {{ t("settings.globalSettings") }}
             </li></router-link
           >
+          <router-link to="/settings/activity" v-if="user?.perm.admin"
+            ><li :class="{ active: $route.path === '/settings/activity' }">
+              {{ t("settings.activity") }}
+            </li></router-link
+          >
           <router-link to="/settings/users" v-if="user?.perm.admin"
             ><li
               :class="{
@@ -40,9 +45,7 @@
       </div>
 
       <div class="card-content">
-        <p>
-          File Browser Next is the modern, actively maintained next-generation release featuring enhanced security (revocable JWT sessions, hardened runner &amp; command execution), a modern design, and ongoing support.
-        </p>
+        <p>{{ t("settings.about") }}</p>
       </div>
     </div>
 

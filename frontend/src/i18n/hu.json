@@ -289,7 +289,9 @@
     "totpEnabled": "Hitelesítő alkalmazás engedélyezve",
     "addPasskey": "Jelszókulcs hozzáadása",
     "passkeyAdded": "Jelszókulcs hozzáadva",
-    "passkeysRegistered": "Regisztrált jelszókulcsok: {count}"
+    "passkeysRegistered": "Regisztrált jelszókulcsok: {count}",
+    "activity": "Tevékenység",
+    "about": "A File Browser Next a modern, aktívan karbantartott, új generációs kiadás: erősebb biztonság (visszavonható JWT-munkamenetek, megerősített parancsvégrehajtás), modern megjelenés és folyamatos támogatás."
   },
   "sidebar": {
     "help": "Súgó",
@@ -313,5 +315,26 @@
     "minutes": "Perc",
     "seconds": "Másodperc",
     "unit": "Időegység"
+  },
+  "activity": {
+    "hint": "Az elmúlt 5 percben aktív személyek. Csak a memóriában tárolódik.",
+    "ip": "IP-cím",
+    "current": "Jelenlegi tevékenység",
+    "lastSeen": "Utoljára látva",
+    "anonymous": "Névtelen látogatás",
+    "browse": "Böngész",
+    "download": "Letölt",
+    "upload": "Feltölt",
+    "edit": "Szerkeszt",
+    "delete": "Töröl",
+    "move": "Áthelyez vagy átnevez",
+    "search": "Keres",
+    "share": "Megoszt",
+    "idle": "Tétlen"
+  },
+  "favorites": {
+    "title": "Kedvencek",
+    "add": "Hozzáadás a kedvencekhez",
+    "remove": "Eltávolítás a kedvencekből"
   }
 }

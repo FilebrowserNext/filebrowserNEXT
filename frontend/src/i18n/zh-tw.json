@@ -289,7 +289,9 @@
     "totpEnabled": "驗證器應用程式已啟用",
     "addPasskey": "新增通行金鑰",
     "passkeyAdded": "通行金鑰已新增",
-    "passkeysRegistered": "已註冊通行金鑰：{count}"
+    "passkeysRegistered": "已註冊通行金鑰：{count}",
+    "activity": "活動",
+    "about": "File Browser Next 是積極維護的新一代版本：安全性更強（可撤銷的 JWT 工作階段、強化的指令執行）、現代化設計與持續支援。"
   },
   "sidebar": {
     "help": "幫助",
@@ -313,5 +315,26 @@
     "minutes": "分鐘",
     "seconds": "秒",
     "unit": "時間單位"
+  },
+  "activity": {
+    "hint": "最近 5 分鐘內活躍的使用者。僅保存在記憶體中。",
+    "ip": "IP 位址",
+    "current": "目前操作",
+    "lastSeen": "最後活動",
+    "anonymous": "匿名訪客",
+    "browse": "瀏覽中",
+    "download": "下載中",
+    "upload": "上傳中",
+    "edit": "編輯中",
+    "delete": "刪除中",
+    "move": "移動或重新命名中",
+    "search": "搜尋中",
+    "share": "分享中",
+    "idle": "閒置"
+  },
+  "favorites": {
+    "title": "我的最愛",
+    "add": "加入我的最愛",
+    "remove": "從我的最愛移除"
   }
 }

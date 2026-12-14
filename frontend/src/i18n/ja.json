@@ -289,7 +289,9 @@
     "totpEnabled": "認証アプリを有効化しました",
     "addPasskey": "パスキーを追加",
     "passkeyAdded": "パスキーを追加しました",
-    "passkeysRegistered": "登録済みパスキー: {count}"
+    "passkeysRegistered": "登録済みパスキー: {count}",
+    "activity": "アクティビティ",
+    "about": "File Browser Nextは、活発にメンテナンスされている次世代版です。強化されたセキュリティ（失効可能なJWTセッション、堅牢化されたコマンド実行）、モダンなデザイン、継続的なサポートを備えています。"
   },
   "sidebar": {
     "help": "ヘルプ",
@@ -313,5 +315,26 @@
     "minutes": "分",
     "seconds": "秒",
     "unit": "時間の単位"
+  },
+  "activity": {
+    "hint": "過去5分間に利用した人。メモリにのみ保持されます。",
+    "ip": "IPアドレス",
+    "current": "現在の操作",
+    "lastSeen": "最終アクセス",
+    "anonymous": "匿名の訪問者",
+    "browse": "閲覧中",
+    "download": "ダウンロード中",
+    "upload": "アップロード中",
+    "edit": "編集中",
+    "delete": "削除中",
+    "move": "移動または名前変更中",
+    "search": "検索中",
+    "share": "共有中",
+    "idle": "待機中"
+  },
+  "favorites": {
+    "title": "お気に入り",
+    "add": "お気に入りに追加",
+    "remove": "お気に入りから削除"
   }
 }

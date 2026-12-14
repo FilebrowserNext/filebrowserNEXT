@@ -289,7 +289,9 @@
     "totpEnabled": "Ověřovací aplikace je zapnutá",
     "addPasskey": "Přidat přístupový klíč",
     "passkeyAdded": "Přístupový klíč přidán",
-    "passkeysRegistered": "Registrované přístupové klíče: {count}"
+    "passkeysRegistered": "Registrované přístupové klíče: {count}",
+    "activity": "Aktivita",
+    "about": "File Browser Next je moderní, aktivně udržovaná verze nové generace: silnější zabezpečení (odvolatelné relace JWT, zpevněné spouštění příkazů), moderní vzhled a průběžná podpora."
   },
   "sidebar": {
     "help": "Nápověda",
@@ -313,5 +315,26 @@
     "minutes": "Minuty",
     "seconds": "Sekundy",
     "unit": "Časová jednotka"
+  },
+  "activity": {
+    "hint": "Lidé aktivní za posledních 5 minut. Uchovává se pouze v paměti.",
+    "ip": "IP adresa",
+    "current": "Aktuální činnost",
+    "lastSeen": "Naposledy viděn",
+    "anonymous": "Anonymní návštěva",
+    "browse": "Prochází",
+    "download": "Stahuje",
+    "upload": "Nahrává",
+    "edit": "Upravuje",
+    "delete": "Maže",
+    "move": "Přesouvá nebo přejmenovává",
+    "search": "Hledá",
+    "share": "Sdílí",
+    "idle": "Nečinný"
+  },
+  "favorites": {
+    "title": "Oblíbené",
+    "add": "Přidat do oblíbených",
+    "remove": "Odebrat z oblíbených"
   }
 }

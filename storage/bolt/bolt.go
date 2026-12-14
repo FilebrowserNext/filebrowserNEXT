@@ -31,5 +31,6 @@ func NewStorage(db *storm.DB) (*storage.Storage, error) {
 		Settings:   settingsStore,
 		Revocation: revocationStore,
 		MFA:        mfaStore,
+		Favorites:  favoriteBackend{db: db},
 	}, nil
 }

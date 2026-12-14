@@ -289,7 +289,9 @@
     "totpEnabled": "Auðkenningarforrit virkt",
     "addPasskey": "Bæta við aðgangslykli",
     "passkeyAdded": "Aðgangslykli bætt við",
-    "passkeysRegistered": "Skráðir aðgangslyklar: {count}"
+    "passkeysRegistered": "Skráðir aðgangslyklar: {count}",
+    "activity": "Virkni",
+    "about": "File Browser Next er nútímaleg næstu kynslóðar útgáfa í virku viðhaldi: aukið öryggi (afturkallanlegar JWT-setur, hert keyrsla skipana), nútímaleg hönnun og viðvarandi stuðningur."
   },
   "sidebar": {
     "help": "Hjálp",
@@ -313,5 +315,26 @@
     "minutes": "Mínútur",
     "seconds": "Sekúndur",
     "unit": "Tímastilling"
+  },
+  "activity": {
+    "hint": "Fólk sem var virkt síðustu 5 mínútur. Aðeins geymt í minni.",
+    "ip": "IP-vistfang",
+    "current": "Núverandi virkni",
+    "lastSeen": "Síðast séð",
+    "anonymous": "Nafnlaus heimsókn",
+    "browse": "Vafrar",
+    "download": "Sækir",
+    "upload": "Hleður upp",
+    "edit": "Breytir",
+    "delete": "Eyðir",
+    "move": "Færir eða endurnefnir",
+    "search": "Leitar",
+    "share": "Deilir",
+    "idle": "Óvirkt"
+  },
+  "favorites": {
+    "title": "Eftirlæti",
+    "add": "Bæta í eftirlæti",
+    "remove": "Fjarlægja úr eftirlæti"
   }
 }

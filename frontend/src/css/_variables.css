@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --blue: #6366f1;
   --dark-blue: #4f46e5;
   --primary: #6366f1;
@@ -52,6 +53,8 @@
 }
 
 :root.dark {
+  /* Native scrollbars and form controls follow the theme. */
+  color-scheme: dark;
   --blue: #818cf8;
   --dark-blue: #6366f1;
   --primary: #818cf8;

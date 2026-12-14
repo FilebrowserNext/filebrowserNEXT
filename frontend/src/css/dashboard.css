@@ -71,6 +71,8 @@ html[dir="rtl"] .dashboard #nav .wrapper {
 .dashboard #nav ul {
   list-style: none;
   display: flex;
+  /* Wrap rather than hide the last tabs behind a sideways scroll. */
+  flex-wrap: wrap;
   color: var(--action);
   font-weight: 500;
   padding: 0;
@@ -82,7 +84,7 @@ html[dir="rtl"] .dashboard #nav .wrapper {
 
 .dashboard #nav ul li {
   position: relative;
-  padding: 1.5em 2em;
+  padding: 1.2em 1.5em;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: 0.1s ease-in-out all;

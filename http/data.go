@@ -31,6 +31,10 @@ type data struct {
 	// original scope — are still matched against the real path instead of the
 	// rebased one. Empty for regular requests.
 	checkerPrefix string
+
+	// meter feeds the admin activity panel. route is the handler's prefix.
+	meter *requestMeter
+	route string
 }
 
 // Check implements rules.Checker.
@@ -96,11 +100,17 @@ func handle(fn handleFunc, prefix string, store *storage.Storage, server *settin
 			return
 		}
 
+		meter := newRequestMeter(w, r)
+		defer meter.done()
+		w = meter
+
 		status, err := fn(w, r, &data{
 			Runner:   &runner.Runner{Enabled: server.EnableExec, Settings: settings},
 			store:    store,
 			settings: settings,
 			server:   server,
+			meter:    meter,
+			route:    prefix,
 		})
 
 		if status >= 400 || err != nil {

@@ -10,6 +10,7 @@ import Settings from "@/views/Settings.vue";
 import GlobalSettings from "@/views/settings/Global.vue";
 import ProfileSettings from "@/views/settings/Profile.vue";
 import Shares from "@/views/settings/Shares.vue";
+import Activity from "@/views/settings/Activity.vue";
 import Errors from "@/views/Errors.vue";
 import { useAuthStore } from "@/stores/auth";
 import { baseURL, name } from "@/utils/constants";
@@ -25,6 +26,7 @@ const titles = {
   ProfileSettings: "settings.profileSettings",
   Shares: "settings.shareManagement",
   GlobalSettings: "settings.globalSettings",
+  Activity: "settings.activity",
   Users: "settings.users",
   User: "settings.user",
   Forbidden: "errors.forbidden",
@@ -92,6 +94,14 @@ const routes = [
             path: "global",
             name: "GlobalSettings",
             component: GlobalSettings,
+            meta: {
+              requiresAdmin: true,
+            },
+          },
+          {
+            path: "activity",
+            name: "Activity",
+            component: Activity,
             meta: {
               requiresAdmin: true,
             },

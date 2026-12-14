@@ -310,7 +310,9 @@
     "totpEnabled": "Application d’authentification activée",
     "addPasskey": "Ajouter une clé d’accès",
     "passkeyAdded": "Clé d’accès ajoutée",
-    "passkeysRegistered": "{count} clés d’accès enregistrées"
+    "passkeysRegistered": "{count} clés d’accès enregistrées",
+    "activity": "Activité",
+    "about": "File Browser Next est la nouvelle génération, moderne et activement maintenue : sécurité renforcée (sessions JWT révocables, exécution de commandes durcie), design moderne et suivi continu."
   },
   "sidebar": {
     "diskUsed": "{used} sur {total} utilisés",
@@ -335,5 +337,26 @@
     "minutes": "Minutes",
     "seconds": "Secondes",
     "unit": "Unité de temps"
+  },
+  "activity": {
+    "hint": "Personnes actives ces 5 dernières minutes. Conservé en mémoire uniquement.",
+    "ip": "Adresse IP",
+    "current": "Activité en cours",
+    "lastSeen": "Dernière activité",
+    "anonymous": "Visite anonyme",
+    "browse": "Consulte",
+    "download": "Télécharge",
+    "upload": "Téléverse",
+    "edit": "Modifie",
+    "delete": "Supprime",
+    "move": "Déplace ou renomme",
+    "search": "Recherche",
+    "share": "Partage",
+    "idle": "Inactif"
+  },
+  "favorites": {
+    "title": "Favoris",
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris"
   }
 }

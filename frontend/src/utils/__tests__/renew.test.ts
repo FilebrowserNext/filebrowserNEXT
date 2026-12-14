@@ -10,6 +10,9 @@ const store = {
 
 vi.mock("@/stores/auth", () => ({ useAuthStore: () => store }));
 vi.mock("@/router", () => ({ default: { push: vi.fn() } }));
+vi.mock("@/stores/favorites", () => ({
+  useFavoritesStore: () => ({ clear: vi.fn() }),
+}));
 vi.mock("@/utils/constants", () => ({
   authMethod: "json",
   baseURL: "",

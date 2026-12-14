@@ -289,7 +289,9 @@
     "totpEnabled": "Đã bật ứng dụng xác thực",
     "addPasskey": "Thêm khóa truy cập",
     "passkeyAdded": "Đã thêm khóa truy cập",
-    "passkeysRegistered": "Số khóa truy cập đã đăng ký: {count}"
+    "passkeysRegistered": "Số khóa truy cập đã đăng ký: {count}",
+    "activity": "Hoạt động",
+    "about": "File Browser Next là phiên bản thế hệ mới, hiện đại và được bảo trì tích cực: bảo mật mạnh hơn (phiên JWT có thể thu hồi, thực thi lệnh được gia cố), thiết kế hiện đại và hỗ trợ liên tục."
   },
   "sidebar": {
     "help": "Trợ giúp",
@@ -313,5 +315,26 @@
     "minutes": "Phút",
     "seconds": "Giây",
     "unit": "Đơn vị"
+  },
+  "activity": {
+    "hint": "Những người hoạt động trong 5 phút qua. Chỉ lưu trong bộ nhớ.",
+    "ip": "Địa chỉ IP",
+    "current": "Hoạt động hiện tại",
+    "lastSeen": "Lần cuối thấy",
+    "anonymous": "Khách ẩn danh",
+    "browse": "Đang duyệt",
+    "download": "Đang tải xuống",
+    "upload": "Đang tải lên",
+    "edit": "Đang chỉnh sửa",
+    "delete": "Đang xóa",
+    "move": "Đang di chuyển hoặc đổi tên",
+    "search": "Đang tìm kiếm",
+    "share": "Đang chia sẻ",
+    "idle": "Không hoạt động"
+  },
+  "favorites": {
+    "title": "Mục yêu thích",
+    "add": "Thêm vào yêu thích",
+    "remove": "Xóa khỏi yêu thích"
   }
 }
