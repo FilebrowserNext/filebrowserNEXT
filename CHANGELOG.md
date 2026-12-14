@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.6-next (2026-12-14)
+
+### Features
+
+* **admin:** a new Activity panel in Settings, for administrators, shows who was active in the last 5 minutes: account or anonymous share visitor, IP address, current activity and bandwidth. It is kept in memory only
+* **files:** favorites. A star on each file and folder pins it to the sidebar; the list is stored per account, so it follows you across devices
+
+### Bug Fixes
+
+* **settings:** the "File Browser Next" card is now translated
+* **ui:** the settings tabs wrap instead of hiding behind a sideways scroll, and scrollbars follow the theme
+
 ## File Browser Next 3.0.5-next (2026-12-09)
 
 ### Features
