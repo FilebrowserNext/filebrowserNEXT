@@ -293,7 +293,16 @@
     "passkeyAdded": "Piekļuves atslēga pievienota",
     "passkeysRegistered": "Reģistrētās piekļuves atslēgas: {count}",
     "activity": "Aktivitāte",
-    "about": "File Browser Next ir moderna, aktīvi uzturēta nākamās paaudzes versija: stiprāka drošība (atsaucamas JWT sesijas, aizsargāta komandu izpilde), mūsdienīgs dizains un pastāvīgs atbalsts."
+    "about": "File Browser Next ir moderna, aktīvi uzturēta nākamās paaudzes versija: stiprāka drošība (atsaucamas JWT sesijas, aizsargāta komandu izpilde), mūsdienīgs dizains un pastāvīgs atbalsts.",
+    "apiTokens": "API pilnvaras",
+    "apiTokensDescription": "Izveidojiet ilgtermiņa pilnvaras automatizācijas skriptiem un WebDAV klientiem. Noslēpums tiek parādīts tikai vienu reizi.",
+    "apiTokenName": "Pilnvaras nosaukums (piem., WebDAV dators)",
+    "apiTokenExpiryDays": "Derīgums dienās (0 = nekad)",
+    "apiTokenCreate": "Izveidot pilnvaru",
+    "apiTokenCreated": "API pilnvara izveidota",
+    "apiTokenCreatedOnce": "Nokopējiet šo pilnvaru tagad. Tā vairs netiks rādīta.",
+    "apiTokenDeleted": "API pilnvara atsaukta",
+    "apiTokenScopeRequired": "Izvēlieties vismaz vienu tvērumu"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

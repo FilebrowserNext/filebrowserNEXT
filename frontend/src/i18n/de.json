@@ -296,7 +296,16 @@
     "passkeyAdded": "Passkey hinzugefügt",
     "passkeysRegistered": "{count} Passkey(s) registriert",
     "activity": "Aktivität",
-    "about": "File Browser Next ist die moderne, aktiv gepflegte Version der nächsten Generation: mehr Sicherheit (widerrufbare JWT-Sitzungen, gehärtete Befehlsausführung), modernes Design und laufende Betreuung."
+    "about": "File Browser Next ist die moderne, aktiv gepflegte Version der nächsten Generation: mehr Sicherheit (widerrufbare JWT-Sitzungen, gehärtete Befehlsausführung), modernes Design und laufende Betreuung.",
+    "apiTokens": "API-Tokens",
+    "apiTokensDescription": "Erstellen Sie langlebige Tokens für Automatisierungsskripte und WebDAV-Clients. Das Geheimnis wird nur einmal angezeigt.",
+    "apiTokenName": "Token-Name (z. B. WebDAV Laptop)",
+    "apiTokenExpiryDays": "Ablauf in Tagen (0 = nie)",
+    "apiTokenCreate": "Token erstellen",
+    "apiTokenCreated": "API-Token erstellt",
+    "apiTokenCreatedOnce": "Kopieren Sie dieses Token jetzt. Es wird nicht erneut angezeigt.",
+    "apiTokenDeleted": "API-Token widerrufen",
+    "apiTokenScopeRequired": "Wählen Sie mindestens einen Bereich"
   },
   "sidebar": {
     "diskUsed": "{used} von {total} belegt",

@@ -36,6 +36,32 @@ type FavoriteStore interface {
 	Delete(userID uint) error
 }
 
+// APIToken represents a long-lived Bearer/Basic API token. Only the SHA-256
+// hash of the secret is persisted; the plaintext token is returned once on
+// creation.
+type APIToken struct {
+	ID         string     `storm:"id" json:"id"`
+	UserID     uint       `storm:"index" json:"userId"`
+	Name       string     `json:"name"`
+	TokenHash  string     `storm:"unique" json:"-"`
+	Prefix     string     `json:"prefix"`
+	Scopes     []string   `json:"scopes"`
+	CreatedAt  time.Time  `json:"createdAt"`
+	ExpiresAt  *time.Time `json:"expiresAt,omitempty"`
+	LastUsedAt *time.Time `json:"lastUsedAt,omitempty"`
+}
+
+// APITokenStore manages long-lived API tokens.
+type APITokenStore interface {
+	Create(token *APIToken) error
+	GetByHash(hash string) (*APIToken, error)
+	GetByID(id string) (*APIToken, error)
+	ListByUser(userID uint) ([]*APIToken, error)
+	UpdateLastUsed(id string, at time.Time) error
+	Delete(id string) error
+	DeleteByUser(userID uint) error
+}
+
 // Storage is a storage powered by a Backend which makes the necessary
 // verifications when fetching and saving data to ensure consistency.
 type Storage struct {
@@ -46,4 +72,5 @@ type Storage struct {
 	Revocation RevocationStore
 	MFA        MFAStore
 	Favorites  FavoriteStore
+	APITokens  APITokenStore
 }

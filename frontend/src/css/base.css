@@ -190,6 +190,10 @@ body > div[style*="z-index: 9990"] {
   z-index: 10000 !important;
 }
 
+.Vue-Toastification__container {
+  z-index: 20000 !important;
+}
+
 #modal-background .button:focus {
   outline: 1px solid #2195f32d;
   outline-offset: 1px;

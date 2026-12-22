@@ -291,7 +291,16 @@
     "passkeyAdded": "Geçiş anahtarı eklendi",
     "passkeysRegistered": "Kayıtlı geçiş anahtarları: {count}",
     "activity": "Etkinlik",
-    "about": "File Browser Next, etkin biçimde geliştirilen modern yeni nesil sürümdür: güçlendirilmiş güvenlik (iptal edilebilir JWT oturumları, sıkılaştırılmış komut çalıştırma), modern tasarım ve sürekli destek."
+    "about": "File Browser Next, etkin biçimde geliştirilen modern yeni nesil sürümdür: güçlendirilmiş güvenlik (iptal edilebilir JWT oturumları, sıkılaştırılmış komut çalıştırma), modern tasarım ve sürekli destek.",
+    "apiTokens": "API Belirteçleri",
+    "apiTokensDescription": "Otomasyon betikleri ve WebDAV istemcileri için uzun ömürlü belirteçler oluşturun. Gizli değer yalnızca bir kez gösterilir.",
+    "apiTokenName": "Belirteç adı (örn. WebDAV dizüstü)",
+    "apiTokenExpiryDays": "Gün cinsinden süre (0 = süresiz)",
+    "apiTokenCreate": "Belirteç oluştur",
+    "apiTokenCreated": "API belirteci oluşturuldu",
+    "apiTokenCreatedOnce": "Bu belirteci şimdi kopyalayın. Bir daha gösterilmeyecek.",
+    "apiTokenDeleted": "API belirteci iptal edildi",
+    "apiTokenScopeRequired": "En az bir kapsam seçin"
   },
   "sidebar": {
     "help": "Yardım",

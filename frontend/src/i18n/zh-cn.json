@@ -296,7 +296,16 @@
     "passkeyAdded": "通行密钥已添加",
     "passkeysRegistered": "已注册通行密钥：{count}",
     "activity": "活动",
-    "about": "File Browser Next 是积极维护的新一代版本：安全性更强（可撤销的 JWT 会话、加固的命令执行）、现代化设计和持续支持。"
+    "about": "File Browser Next 是积极维护的新一代版本：安全性更强（可撤销的 JWT 会话、加固的命令执行）、现代化设计和持续支持。",
+    "apiTokens": "API 令牌",
+    "apiTokensDescription": "为自动化脚本和 WebDAV 客户端创建长期令牌。密钥仅显示一次。",
+    "apiTokenName": "令牌名称（例如 WebDAV 笔记本）",
+    "apiTokenExpiryDays": "过期天数（0 = 永不过期）",
+    "apiTokenCreate": "创建令牌",
+    "apiTokenCreated": "已创建 API 令牌",
+    "apiTokenCreatedOnce": "请立即复制此令牌，此后将不再显示。",
+    "apiTokenDeleted": "已撤销 API 令牌",
+    "apiTokenScopeRequired": "请至少选择一个权限范围"
   },
   "sidebar": {
     "diskUsed": "已使用 {used} / 总容量 {total}",

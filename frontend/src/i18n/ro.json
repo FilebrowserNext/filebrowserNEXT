@@ -291,7 +291,16 @@
     "passkeyAdded": "Cheie de acces adăugată",
     "passkeysRegistered": "Chei de acces înregistrate: {count}",
     "activity": "Activitate",
-    "about": "File Browser Next este versiunea modernă, de nouă generație, întreținută activ: securitate întărită (sesiuni JWT revocabile, execuție protejată a comenzilor), design modern și suport continuu."
+    "about": "File Browser Next este versiunea modernă, de nouă generație, întreținută activ: securitate întărită (sesiuni JWT revocabile, execuție protejată a comenzilor), design modern și suport continuu.",
+    "apiTokens": "Tokenuri API",
+    "apiTokensDescription": "Creați tokenuri pe termen lung pentru scripturi de automatizare și clienți WebDAV. Secretul este afișat o singură dată.",
+    "apiTokenName": "Numele tokenului (ex. WebDAV laptop)",
+    "apiTokenExpiryDays": "Expirare în zile (0 = niciodată)",
+    "apiTokenCreate": "Creează token",
+    "apiTokenCreated": "Token API creat",
+    "apiTokenCreatedOnce": "Copiați acest token acum. Nu va mai fi afișat.",
+    "apiTokenDeleted": "Token API revocat",
+    "apiTokenScopeRequired": "Selectați cel puțin un domeniu"
   },
   "sidebar": {
     "help": "Ajutor",

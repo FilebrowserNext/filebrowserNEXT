@@ -53,6 +53,20 @@ func (rl *rateLimiter) allow(key string) bool {
 	return true
 }
 
+// isBlocked reports whether key has already reached its limit without
+// incrementing the counter. Useful for protocols like WebDAV where successful
+// requests must not consume the failed-auth budget.
+func (rl *rateLimiter) isBlocked(key string) bool {
+	rl.mu.Lock()
+	defer rl.mu.Unlock()
+
+	e, ok := rl.entries[key]
+	if !ok || time.Now().After(e.expiresAt) {
+		return false
+	}
+	return e.count >= rl.limit
+}
+
 
 // gc removes expired entries once per minute.
 func (rl *rateLimiter) gc() {
@@ -77,6 +91,9 @@ var (
 
 	// shareLimiter allows at most 10 password attempts per (IP+shareHash) per 5 minutes.
 	shareLimiter = newRateLimiter(10, 5*time.Minute)
+
+	// webdavFailLimiter allows at most 10 failed WebDAV auth attempts per IP per 5 minutes.
+	webdavFailLimiter = newRateLimiter(10, 5*time.Minute)
 )
 
 // privateCIDRs lists all RFC-1918, RFC-4193 and loopback ranges.

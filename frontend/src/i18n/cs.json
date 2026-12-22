@@ -291,7 +291,16 @@
     "passkeyAdded": "Přístupový klíč přidán",
     "passkeysRegistered": "Registrované přístupové klíče: {count}",
     "activity": "Aktivita",
-    "about": "File Browser Next je moderní, aktivně udržovaná verze nové generace: silnější zabezpečení (odvolatelné relace JWT, zpevněné spouštění příkazů), moderní vzhled a průběžná podpora."
+    "about": "File Browser Next je moderní, aktivně udržovaná verze nové generace: silnější zabezpečení (odvolatelné relace JWT, zpevněné spouštění příkazů), moderní vzhled a průběžná podpora.",
+    "apiTokens": "API tokeny",
+    "apiTokensDescription": "Vytvořte dlouhodobé tokeny pro automatizační skripty a klienty WebDAV. Tajný klíč se zobrazí pouze jednou.",
+    "apiTokenName": "Název tokenu (např. WebDAV notebook)",
+    "apiTokenExpiryDays": "Platnost ve dnech (0 = nikdy)",
+    "apiTokenCreate": "Vytvořit token",
+    "apiTokenCreated": "API token vytvořen",
+    "apiTokenCreatedOnce": "Zkopírujte tento token nyní. Znovu se již nezobrazí.",
+    "apiTokenDeleted": "API token zrušen",
+    "apiTokenScopeRequired": "Vyberte alespoň jeden rozsah"
   },
   "sidebar": {
     "help": "Nápověda",

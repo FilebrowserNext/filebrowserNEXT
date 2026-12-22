@@ -291,7 +291,16 @@
     "passkeyAdded": "Passnyckel tillagd",
     "passkeysRegistered": "Registrerade passnycklar: {count}",
     "activity": "Aktivitet",
-    "about": "File Browser Next är den moderna, aktivt underhållna nästa generationen: starkare säkerhet (återkallningsbara JWT-sessioner, härdad kommandokörning), modern design och löpande stöd."
+    "about": "File Browser Next är den moderna, aktivt underhållna nästa generationen: starkare säkerhet (återkallningsbara JWT-sessioner, härdad kommandokörning), modern design och löpande stöd.",
+    "apiTokens": "API-token",
+    "apiTokensDescription": "Skapa långlivade token för automatiseringsskript och WebDAV-klienter. Hemligheten visas endast en gång.",
+    "apiTokenName": "Tokennamn (t.ex. WebDAV bärbar)",
+    "apiTokenExpiryDays": "Utgångstid i dagar (0 = aldrig)",
+    "apiTokenCreate": "Skapa token",
+    "apiTokenCreated": "API-token skapad",
+    "apiTokenCreatedOnce": "Kopiera denna token nu. Den visas inte igen.",
+    "apiTokenDeleted": "API-token återkallad",
+    "apiTokenScopeRequired": "Välj minst ett omfång"
   },
   "sidebar": {
     "help": "Hjälp",

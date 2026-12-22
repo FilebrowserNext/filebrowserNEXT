@@ -291,7 +291,16 @@
     "passkeyAdded": "Clau d’accés afegida",
     "passkeysRegistered": "{count} claus d’accés registrades",
     "activity": "Activitat",
-    "about": "File Browser Next és la versió de nova generació, moderna i amb manteniment actiu: seguretat reforçada (sessions JWT revocables, execució d'ordres protegida), disseny modern i suport continu."
+    "about": "File Browser Next és la versió de nova generació, moderna i amb manteniment actiu: seguretat reforçada (sessions JWT revocables, execució d'ordres protegida), disseny modern i suport continu.",
+    "apiTokens": "Testimonis API",
+    "apiTokensDescription": "Creeu testimonis de llarga durada per a scripts d'automatització i clients WebDAV. El secret només es mostra un cop.",
+    "apiTokenName": "Nom del testimoni (p. ex. WebDAV portàtil)",
+    "apiTokenExpiryDays": "Caducitat en dies (0 = mai)",
+    "apiTokenCreate": "Crea un testimoni",
+    "apiTokenCreated": "Testimoni API creat",
+    "apiTokenCreatedOnce": "Copieu aquest testimoni ara. No es tornarà a mostrar.",
+    "apiTokenDeleted": "Testimoni API revocat",
+    "apiTokenScopeRequired": "Seleccioneu almenys un abast"
   },
   "sidebar": {
     "help": "Ajuda",

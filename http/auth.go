@@ -117,6 +117,36 @@ func proxyAsserts(r *http.Request, d *data, id uint) bool {
 
 func withUser(fn handleFunc) handleFunc {
 	return func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
+		if bearer := extractBearerToken(r); isAPIToken(bearer) {
+			apiToken, err := resolveAPIToken(d, bearer)
+			if err != nil {
+				return http.StatusUnauthorized, nil
+			}
+			if !scopeAllowsMethod(apiToken.Scopes, r.Method) {
+				return http.StatusForbidden, nil
+			}
+
+			d.user, err = d.store.Users.Get(d.server.Root, d.server.FollowExternalSymlinks, apiToken.UserID)
+			if err != nil {
+				if errors.Is(err, fberrors.ErrNotExist) {
+					return http.StatusUnauthorized, nil
+				}
+				return http.StatusInternalServerError, err
+			}
+			d.apiTokenID = apiToken.ID
+			d.tokenScopes = apiToken.Scopes
+			touchAPIToken(d, apiToken)
+
+			canonicalizeRequestPath(r)
+			route := d.route
+			if route == "" {
+				route = r.URL.Path
+			}
+			action, target := requestAction(r.Method, route, r.URL.Path)
+			d.track(r, d.user.ID, d.user.Username, action, target)
+			return fn(w, r, d)
+		}
+
 		keyFunc := func(_ *jwt.Token) (interface{}, error) {
 			return d.settings.Key, nil
 		}
@@ -166,6 +196,9 @@ func withUser(fn handleFunc) handleFunc {
 func withAdmin(fn handleFunc) handleFunc {
 	return withUser(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
 		if !d.user.Perm.Admin {
+			return http.StatusForbidden, nil
+		}
+		if d.tokenScopes != nil && !hasScope(d.tokenScopes, tokenScopeAdmin) {
 			return http.StatusForbidden, nil
 		}
 
@@ -324,6 +357,10 @@ var logoutHandler = withUser(func(w http.ResponseWriter, r *http.Request, d *dat
 
 func renewHandler(tokenExpireTime time.Duration) handleFunc {
 	return withUser(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
+		if d.tokenScopes != nil {
+			// API tokens must never be exchanged for a full session JWT.
+			return http.StatusForbidden, nil
+		}
 		// Revoke the old token so it cannot be redeemed repeatedly
 		keyFunc := func(_ *jwt.Token) (interface{}, error) {
 			return d.settings.Key, nil

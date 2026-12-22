@@ -296,7 +296,16 @@
     "passkeyAdded": "패스키가 추가되었습니다",
     "passkeysRegistered": "등록된 패스키: {count}",
     "activity": "활동",
-    "about": "File Browser Next는 활발히 유지 관리되는 차세대 버전입니다. 강화된 보안(철회 가능한 JWT 세션, 견고해진 명령 실행), 현대적인 디자인, 지속적인 지원을 제공합니다."
+    "about": "File Browser Next는 활발히 유지 관리되는 차세대 버전입니다. 강화된 보안(철회 가능한 JWT 세션, 견고해진 명령 실행), 현대적인 디자인, 지속적인 지원을 제공합니다.",
+    "apiTokens": "API 토큰",
+    "apiTokensDescription": "자동화 스크립트 및 WebDAV 클라이언트용 장기 토큰을 생성합니다. 비밀 값은 한 번만 표시됩니다.",
+    "apiTokenName": "토큰 이름 (예: WebDAV 노트북)",
+    "apiTokenExpiryDays": "만료 기간(일, 0 = 무기한)",
+    "apiTokenCreate": "토큰 생성",
+    "apiTokenCreated": "API 토큰이 생성되었습니다",
+    "apiTokenCreatedOnce": "지금 이 토큰을 복사하세요. 다시 표시되지 않습니다.",
+    "apiTokenDeleted": "API 토큰이 폐기되었습니다",
+    "apiTokenScopeRequired": "최소 하나의 범위를 선택하세요"
   },
   "sidebar": {
     "diskUsed": "{total} 중 {used} 사용",

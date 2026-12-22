@@ -35,6 +35,11 @@ type data struct {
 	// meter feeds the admin activity panel. route is the handler's prefix.
 	meter *requestMeter
 	route string
+
+	// apiTokenID and tokenScopes are set when authenticated via a long-lived
+	// API token instead of a session JWT.
+	apiTokenID  string
+	tokenScopes []string
 }
 
 // Check implements rules.Checker.

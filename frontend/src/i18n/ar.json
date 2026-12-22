@@ -291,7 +291,16 @@
     "passkeyAdded": "تمت إضافة مفتاح المرور",
     "passkeysRegistered": "تم تسجيل {count} من مفاتيح المرور",
     "activity": "النشاط",
-    "about": "File Browser Next هو الإصدار الحديث من الجيل التالي، مع صيانة نشطة: أمان معزّز (جلسات JWT قابلة للإلغاء، تنفيذ محصّن للأوامر)، تصميم حديث ودعم مستمر."
+    "about": "File Browser Next هو الإصدار الحديث من الجيل التالي، مع صيانة نشطة: أمان معزّز (جلسات JWT قابلة للإلغاء، تنفيذ محصّن للأوامر)، تصميم حديث ودعم مستمر.",
+    "apiTokens": "رموز API",
+    "apiTokensDescription": "أنشئ رموزًا طويلة الأمد لنصوص الأتمتة وعملاء WebDAV. يُعرض السر مرة واحدة فقط.",
+    "apiTokenName": "اسم الرمز (مثل WebDAV laptop)",
+    "apiTokenExpiryDays": "الانتهاء بالأيام (0 = أبدًا)",
+    "apiTokenCreate": "إنشاء رمز",
+    "apiTokenCreated": "تم إنشاء رمز API",
+    "apiTokenCreatedOnce": "انسخ هذا الرمز الآن. لن يُعرض مرة أخرى.",
+    "apiTokenDeleted": "تم إلغاء رمز API",
+    "apiTokenScopeRequired": "اختر صلاحية واحدة على الأقل"
   },
   "sidebar": {
     "help": "مساعدة",

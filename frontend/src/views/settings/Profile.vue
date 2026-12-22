@@ -91,9 +91,114 @@
             {{ t("settings.multiFactorAuthentication") }}
           </button>
         </div>
+        <div class="card-title">
+          <h2>{{ t("settings.apiTokens") }}</h2>
+        </div>
+        <div class="card-action">
+          <button
+            class="button button--flat"
+            type="button"
+            @click="openTokensModal"
+          >
+            {{ t("settings.apiTokens") }}
+          </button>
+        </div>
       </section>
     </div>
   </div>
+
+  <base-modal v-if="tokensModalOpen" @closed="closeTokensModal">
+    <div class="card floating profile-modal">
+      <div class="card-title">
+        <h2>{{ t("settings.apiTokens") }}</h2>
+      </div>
+      <div class="card-content">
+        <p>{{ t("settings.apiTokensDescription") }}</p>
+        <form class="api-token-form" @submit.prevent="createApiToken">
+          <input
+            class="input input--block"
+            type="text"
+            v-model="newTokenName"
+            :placeholder="t('settings.apiTokenName')"
+            maxlength="100"
+            required
+          />
+          <div class="api-token-scopes">
+            <label>
+              <input type="checkbox" value="read" v-model="newTokenScopes" />
+              read
+            </label>
+            <label>
+              <input type="checkbox" value="write" v-model="newTokenScopes" />
+              write
+            </label>
+            <label v-if="authStore.user?.perm.admin">
+              <input type="checkbox" value="admin" v-model="newTokenScopes" />
+              admin
+            </label>
+          </div>
+          <label class="api-token-expiry-label">
+            {{ t("settings.apiTokenExpiryDays") }}
+            <input
+              class="input input--block"
+              type="number"
+              min="0"
+              max="3650"
+              v-model.number="newTokenDays"
+              :placeholder="t('settings.apiTokenExpiryDays')"
+            />
+          </label>
+          <button class="button button--flat" type="submit">
+            {{ t("settings.apiTokenCreate") }}
+          </button>
+        </form>
+
+        <div v-if="createdTokenSecret" class="api-token-secret">
+          <p>{{ t("settings.apiTokenCreatedOnce") }}</p>
+          <code class="mfa-setup-uri">{{ createdTokenSecret }}</code>
+          <button
+            class="button button--flat"
+            type="button"
+            @click="copyCreatedToken"
+          >
+            {{ t("buttons.copy") }}
+          </button>
+        </div>
+
+        <ul v-if="apiTokens.length > 0" class="api-token-list">
+          <li v-for="tok in apiTokens" :key="tok.id" class="api-token-item">
+            <div>
+              <strong>{{ tok.name }}</strong>
+              <div class="api-token-meta">
+                <code>{{ tok.prefix }}</code>
+                · {{ tok.scopes.join(", ") }}
+                <span v-if="tok.expiresAt">
+                  · {{ tok.expiresAt.slice(0, 10) }}
+                </span>
+              </div>
+            </div>
+            <button
+              class="button button--flat button--red"
+              type="button"
+              :disabled="deletingTokenId === tok.id"
+              @click="revokeApiToken(tok.id)"
+            >
+              {{ t("buttons.delete") }}
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="card-action">
+        <button
+          class="button button--flat button--grey"
+          type="button"
+          @click="closeTokensModal"
+        >
+          {{ t("buttons.close") }}
+        </button>
+      </div>
+    </div>
+  </base-modal>
 
   <base-modal v-if="passwordModalOpen" @closed="closePasswordModal">
     <form class="card floating profile-modal" @submit="updatePassword">
@@ -208,6 +313,7 @@ import { useAuthStore } from "@/stores/auth";
 import { useLayoutStore } from "@/stores/layout";
 import { users as api } from "@/api";
 import * as mfa from "@/api/mfa";
+import * as tokensApi from "@/api/tokens";
 import * as auth from "@/utils/auth";
 import AceEditorTheme from "@/components/settings/AceEditorTheme.vue";
 import Languages from "@/components/settings/Languages.vue";
@@ -253,6 +359,74 @@ const totpCode = ref<string>("");
 const mfaStatus = ref<mfa.MFAStatus>({ totp: false, passkeys: 0 });
 const passwordModalOpen = ref<boolean>(false);
 const mfaModalOpen = ref<boolean>(false);
+const tokensModalOpen = ref<boolean>(false);
+const apiTokens = ref<tokensApi.APIToken[]>([]);
+const newTokenName = ref<string>("");
+const newTokenScopes = ref<string[]>(["read", "write"]);
+const newTokenDays = ref<number>(0);
+const createdTokenSecret = ref<string>("");
+const deletingTokenId = ref<string>("");
+
+const openTokensModal = async () => {
+  tokensModalOpen.value = true;
+  createdTokenSecret.value = "";
+  try {
+    apiTokens.value = await tokensApi.listTokens();
+  } catch (error) {
+    $showError(error instanceof Error ? error : String(error));
+  }
+};
+
+const closeTokensModal = () => {
+  tokensModalOpen.value = false;
+  createdTokenSecret.value = "";
+  newTokenName.value = "";
+  newTokenScopes.value = ["read", "write"];
+  newTokenDays.value = 0;
+};
+
+const createApiToken = async () => {
+  try {
+    if (newTokenScopes.value.length === 0) {
+      $showError(t("settings.apiTokenScopeRequired"));
+      return;
+    }
+    const res = await tokensApi.createToken(
+      newTokenName.value.trim(),
+      newTokenScopes.value,
+      newTokenDays.value || 0
+    );
+    createdTokenSecret.value = res.token;
+    apiTokens.value = [res.apiToken, ...apiTokens.value];
+    newTokenName.value = "";
+    $showSuccess(t("settings.apiTokenCreated"));
+  } catch (error) {
+    $showError(error instanceof Error ? error : String(error));
+  }
+};
+
+const copyCreatedToken = async () => {
+  try {
+    await navigator.clipboard.writeText(createdTokenSecret.value);
+    $showSuccess(t("success.linkCopied"));
+  } catch {
+    $showError("Copy failed");
+  }
+};
+
+const revokeApiToken = async (id: string) => {
+  if (deletingTokenId.value === id) return;
+  deletingTokenId.value = id;
+  try {
+    await tokensApi.deleteToken(id);
+    apiTokens.value = apiTokens.value.filter((tok) => tok.id !== id);
+    $showSuccess(t("settings.apiTokenDeleted"));
+  } catch (error) {
+    $showError(error instanceof Error ? error : String(error));
+  } finally {
+    deletingTokenId.value = "";
+  }
+};
 
 const showMFAError = (error: unknown) => {
   if (error instanceof Error && error.message === "passkey_failed") {
@@ -458,5 +632,58 @@ const updateSettings = async (event: Event) => {
 .mfa-setup-uri {
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.api-token-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.api-token-scopes {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.api-token-secret {
+  padding: 0.75rem;
+  border: 1px solid var(--borderPrimary);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.api-token-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.api-token-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--borderPrimary);
+}
+
+.api-token-meta {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.api-token-expiry-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9em;
 }
 </style>

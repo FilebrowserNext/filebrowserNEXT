@@ -291,7 +291,16 @@
     "passkeyAdded": "Jelszókulcs hozzáadva",
     "passkeysRegistered": "Regisztrált jelszókulcsok: {count}",
     "activity": "Tevékenység",
-    "about": "A File Browser Next a modern, aktívan karbantartott, új generációs kiadás: erősebb biztonság (visszavonható JWT-munkamenetek, megerősített parancsvégrehajtás), modern megjelenés és folyamatos támogatás."
+    "about": "A File Browser Next a modern, aktívan karbantartott, új generációs kiadás: erősebb biztonság (visszavonható JWT-munkamenetek, megerősített parancsvégrehajtás), modern megjelenés és folyamatos támogatás.",
+    "apiTokens": "API-tokenek",
+    "apiTokensDescription": "Hozzon létre hosszú élettartamú tokeneket automatizálási szkriptekhez és WebDAV-kliensekhez. A titkos kulcs csak egyszer jelenik meg.",
+    "apiTokenName": "Token neve (pl. WebDAV laptop)",
+    "apiTokenExpiryDays": "Lejárat napokban (0 = soha)",
+    "apiTokenCreate": "Token létrehozása",
+    "apiTokenCreated": "API-token létrehozva",
+    "apiTokenCreatedOnce": "Másolja ki ezt a tokent most. Többé nem jelenik meg.",
+    "apiTokenDeleted": "API-token visszavonva",
+    "apiTokenScopeRequired": "Válasszon legalább egy jogosultságot"
   },
   "sidebar": {
     "help": "Súgó",

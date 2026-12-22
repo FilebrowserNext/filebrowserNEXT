@@ -291,7 +291,16 @@
     "passkeyAdded": "パスキーを追加しました",
     "passkeysRegistered": "登録済みパスキー: {count}",
     "activity": "アクティビティ",
-    "about": "File Browser Nextは、活発にメンテナンスされている次世代版です。強化されたセキュリティ（失効可能なJWTセッション、堅牢化されたコマンド実行）、モダンなデザイン、継続的なサポートを備えています。"
+    "about": "File Browser Nextは、活発にメンテナンスされている次世代版です。強化されたセキュリティ（失効可能なJWTセッション、堅牢化されたコマンド実行）、モダンなデザイン、継続的なサポートを備えています。",
+    "apiTokens": "APIトークン",
+    "apiTokensDescription": "自動化スクリプトやWebDAVクライアント向けの長期トークンを作成します。シークレットは一度だけ表示されます。",
+    "apiTokenName": "トークン名 (例: WebDAV ノートPC)",
+    "apiTokenExpiryDays": "有効期限（日数、0 = 無期限）",
+    "apiTokenCreate": "トークンを作成",
+    "apiTokenCreated": "APIトークンを作成しました",
+    "apiTokenCreatedOnce": "このトークンを今すぐコピーしてください。二度と表示されません。",
+    "apiTokenDeleted": "APIトークンを無効化しました",
+    "apiTokenScopeRequired": "少なくとも1つのスコープを選択してください"
   },
   "sidebar": {
     "help": "ヘルプ",

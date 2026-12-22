@@ -291,7 +291,16 @@
     "passkeyAdded": "Aðgangslykli bætt við",
     "passkeysRegistered": "Skráðir aðgangslyklar: {count}",
     "activity": "Virkni",
-    "about": "File Browser Next er nútímaleg næstu kynslóðar útgáfa í virku viðhaldi: aukið öryggi (afturkallanlegar JWT-setur, hert keyrsla skipana), nútímaleg hönnun og viðvarandi stuðningur."
+    "about": "File Browser Next er nútímaleg næstu kynslóðar útgáfa í virku viðhaldi: aukið öryggi (afturkallanlegar JWT-setur, hert keyrsla skipana), nútímaleg hönnun og viðvarandi stuðningur.",
+    "apiTokens": "API-lyklar",
+    "apiTokensDescription": "Búðu til langlífa lykla fyrir sjálfvirkniskriftur og WebDAV-forrit. Leynilykillinn birtist aðeins einu sinni.",
+    "apiTokenName": "Heiti lykils (t.d. WebDAV fartölva)",
+    "apiTokenExpiryDays": "Gildistími í dögum (0 = aldrei)",
+    "apiTokenCreate": "Búa til lykil",
+    "apiTokenCreated": "API-lykill búinn til",
+    "apiTokenCreatedOnce": "Afritaðu þennan lykil núna. Hann verður ekki sýndur aftur.",
+    "apiTokenDeleted": "API-lykill afturkallaður",
+    "apiTokenScopeRequired": "Veldu að minnsta kosti eitt svið"
   },
   "sidebar": {
     "help": "Hjálp",

@@ -296,7 +296,16 @@
     "passkeyAdded": "Pristupni ključ dodan",
     "passkeysRegistered": "Registrirani pristupni ključevi: {count}",
     "activity": "Aktivnost",
-    "about": "File Browser Next moderna je, aktivno održavana inačica nove generacije: jača sigurnost (opozive JWT sesije, zaštićeno izvršavanje naredbi), moderan dizajn i stalna podrška."
+    "about": "File Browser Next moderna je, aktivno održavana inačica nove generacije: jača sigurnost (opozive JWT sesije, zaštićeno izvršavanje naredbi), moderan dizajn i stalna podrška.",
+    "apiTokens": "API tokeni",
+    "apiTokensDescription": "Izradite dugotrajne tokene za skripte za automatizaciju i WebDAV klijente. Tajna se prikazuje samo jednom.",
+    "apiTokenName": "Naziv tokena (npr. WebDAV laptop)",
+    "apiTokenExpiryDays": "Istek u danima (0 = nikad)",
+    "apiTokenCreate": "Izradi token",
+    "apiTokenCreated": "API token izrađen",
+    "apiTokenCreatedOnce": "Kopirajte ovaj token sada. Neće se ponovno prikazati.",
+    "apiTokenDeleted": "API token opozvan",
+    "apiTokenScopeRequired": "Odaberite barem jedan opseg"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

@@ -233,3 +233,42 @@ We also provide a no authentication mechanism for users that want to use File Br
 ```sh
 filebrowser config set --auth.method=noauth
 ```
+
+## API Tokens
+
+Long-lived API tokens allow automation scripts and WebDAV clients to authenticate without sharing a session JWT or account password.
+
+- **Create from the web UI**: open **Settings → Profile → API Tokens**. Choose a name, one or more scopes (`read`, `write`, `admin` for administrators only), and an optional expiration in days (`0` means no expiration). The plaintext token (`fbn_...`) is displayed **only once**.
+- **Use with the REST API**: pass `Authorization: Bearer fbn_...`.
+  - `read`: allows `GET`, `HEAD`, `OPTIONS` (and `PROPFIND` on WebDAV).
+  - `write`: allows read and write operations.
+  - `admin`: required for administrator endpoints (in addition to the user's `admin` permission).
+- **Security rules**: only the SHA-256 hash is stored in BoltDB. API tokens cannot create, list, or revoke other API tokens (a regular session JWT is required). Deleting a user or revoking a token invalidates it immediately.
+
+### Manage API Tokens from the CLI
+
+Stop the server before running CLI commands against the BoltDB database:
+
+```sh
+# List tokens for a user
+filebrowser tokens ls -u alice
+
+# Create a token (default scopes: read,write)
+filebrowser tokens create -u alice -n "WebDAV laptop" --scopes read,write --expires-in-days 90
+
+# Revoke a token by ID
+filebrowser tokens rm <token-id>
+```
+
+## WebDAV
+
+File Browser Next exposes a native WebDAV endpoint at `/dav/` so you can mount your scoped directory directly from Linux, macOS, Windows, iOS, or Android clients.
+
+- **Endpoint**: `https://files.example.org/dav/`
+- **Authentication**:
+  - `Authorization: Bearer fbn_...` (API token), or
+  - HTTP Basic Auth with your username and an API token as the password (**required** for accounts with TOTP or passkeys enabled), or
+  - HTTP Basic Auth with your username and password (only for JSON auth accounts without MFA).
+- **Authorization**: every operation enforces the user's filesystem scope, permissions (`create`, `modify`, `delete`, `rename`, `download`), access rules, and API token scopes. Hidden files and rule-denied paths are excluded from `PROPFIND` listings.
+- **Rate limiting**: failed authentication attempts are limited to 10 per IP per 5-minute window (`HTTP 429`). Successful requests do not count against this limit.
+- **Note**: use HTTPS when exposing WebDAV outside a trusted local network.

@@ -291,7 +291,16 @@
     "passkeyAdded": "Đã thêm khóa truy cập",
     "passkeysRegistered": "Số khóa truy cập đã đăng ký: {count}",
     "activity": "Hoạt động",
-    "about": "File Browser Next là phiên bản thế hệ mới, hiện đại và được bảo trì tích cực: bảo mật mạnh hơn (phiên JWT có thể thu hồi, thực thi lệnh được gia cố), thiết kế hiện đại và hỗ trợ liên tục."
+    "about": "File Browser Next là phiên bản thế hệ mới, hiện đại và được bảo trì tích cực: bảo mật mạnh hơn (phiên JWT có thể thu hồi, thực thi lệnh được gia cố), thiết kế hiện đại và hỗ trợ liên tục.",
+    "apiTokens": "Mã thông báo API",
+    "apiTokensDescription": "Tạo mã thông báo dài hạn cho tập lệnh tự động hóa và ứng dụng WebDAV. Chuỗi bí mật chỉ hiển thị một lần.",
+    "apiTokenName": "Tên mã (vd: WebDAV laptop)",
+    "apiTokenExpiryDays": "Hết hạn sau số ngày (0 = không bao giờ)",
+    "apiTokenCreate": "Tạo mã",
+    "apiTokenCreated": "Đã tạo mã thông báo API",
+    "apiTokenCreatedOnce": "Hãy sao chép mã này ngay bây giờ. Mã sẽ không hiển thị lại.",
+    "apiTokenDeleted": "Đã thu hồi mã thông báo API",
+    "apiTokenScopeRequired": "Chọn ít nhất một phạm vi"
   },
   "sidebar": {
     "help": "Trợ giúp",

@@ -291,7 +291,16 @@
     "passkeyAdded": "通行金鑰已新增",
     "passkeysRegistered": "已註冊通行金鑰：{count}",
     "activity": "活動",
-    "about": "File Browser Next 是積極維護的新一代版本：安全性更強（可撤銷的 JWT 工作階段、強化的指令執行）、現代化設計與持續支援。"
+    "about": "File Browser Next 是積極維護的新一代版本：安全性更強（可撤銷的 JWT 工作階段、強化的指令執行）、現代化設計與持續支援。",
+    "apiTokens": "API 權杖",
+    "apiTokensDescription": "為自動化指令碼與 WebDAV 用戶端建立長期權杖。密鑰僅顯示一次。",
+    "apiTokenName": "權杖名稱（例如 WebDAV 筆電）",
+    "apiTokenExpiryDays": "到期天數（0 = 永不過期）",
+    "apiTokenCreate": "建立權杖",
+    "apiTokenCreated": "已建立 API 權杖",
+    "apiTokenCreatedOnce": "請立即複製此權杖，之後將不再顯示。",
+    "apiTokenDeleted": "已撤銷 API 權杖",
+    "apiTokenScopeRequired": "請至少選擇一個權限範圍"
   },
   "sidebar": {
     "help": "幫助",

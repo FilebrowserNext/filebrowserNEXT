@@ -291,7 +291,16 @@
     "passkeyAdded": "מפתח הגישה נוסף",
     "passkeysRegistered": "{count} מפתחות גישה רשומים",
     "activity": "פעילות",
-    "about": "File Browser Next היא גרסת הדור הבא, מודרנית ומתוחזקת באופן פעיל: אבטחה מחוזקת (הפעלות JWT הניתנות לביטול, הרצת פקודות מוקשחת), עיצוב מודרני ותמיכה שוטפת."
+    "about": "File Browser Next היא גרסת הדור הבא, מודרנית ומתוחזקת באופן פעיל: אבטחה מחוזקת (הפעלות JWT הניתנות לביטול, הרצת פקודות מוקשחת), עיצוב מודרני ותמיכה שוטפת.",
+    "apiTokens": "אסימוני API",
+    "apiTokensDescription": "צרו אסימונים ארוכי טווח לסקריפטים של אוטומציה ולקוחות WebDAV. הסוד מוצג פעם אחת בלבד.",
+    "apiTokenName": "שם האסימון (למשל WebDAV laptop)",
+    "apiTokenExpiryDays": "תפוגה בימים (0 = אף פעם)",
+    "apiTokenCreate": "יצירת אסימון",
+    "apiTokenCreated": "אסימון API נוצר",
+    "apiTokenCreatedOnce": "העתיקו את האסימון הזה כעת. הוא לא יוצג שוב.",
+    "apiTokenDeleted": "אסימון API בוטל",
+    "apiTokenScopeRequired": "בחרו לפחות הרשאה אחת"
   },
   "sidebar": {
     "help": "עזרה",

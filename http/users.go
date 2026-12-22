@@ -138,6 +138,11 @@ var userDeleteHandler = withSelfOrAdmin(func(_ http.ResponseWriter, r *http.Requ
 			return http.StatusInternalServerError, err
 		}
 	}
+	if d.store.APITokens != nil {
+		if err := d.store.APITokens.DeleteByUser(d.raw.(uint)); err != nil {
+			return http.StatusInternalServerError, err
+		}
+	}
 
 	return http.StatusOK, nil
 })
