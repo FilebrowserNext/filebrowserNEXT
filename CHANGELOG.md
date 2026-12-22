@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.7-next (2026-12-22)
+
+### Features
+
+* **auth:** add long-lived scoped API tokens (`read`, `write`, `admin`) with SHA-256 hashed BoltDB storage, management in Settings → Profile → API Tokens, and CLI commands (`filebrowser tokens ls|create|rm`)
+* **webdav:** add native WebDAV support on `/dav/` with Bearer/API token and Basic Auth, user scope/permission/rule enforcement, per-user lock isolation, failed-auth rate limiting, and `--baseURL` subpath support
+* **i18n:** translate API token interface strings into all 33 supported languages
+
+### Security
+
+* **auth:** block API tokens from calling `/api/renew`, `/api/tokens`, and `/api/mfa/*` mutation endpoints; cap `expiresAt` to 3650 days; cascade token deletion when deleting users via API or CLI
+* **webdav:** enforce recursive descendant access rules on `DELETE`/`MOVE` and refuse password-only Basic Auth on accounts with MFA enabled (API token required)
+
+### Bug Fixes
+
+* **ui:** raise toast container `z-index` above modals, add a visible label for the API token expiration input, and prevent double-DELETE clicks
+
 ## File Browser Next 3.0.6-next (2026-12-14)
 
 ### Features

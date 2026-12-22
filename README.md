@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://filebrowsernext.github.io/filebrowserNEXT/"><img src="https://img.shields.io/badge/Documentation-GitHub_Pages-blue" alt="Documentation"/></a>
-  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.6--next-brightgreen" alt="Latest Release"/></a>
+  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.7--next-brightgreen" alt="Latest Release"/></a>
   <a href="https://github.com/orgs/FilebrowserNext/packages/container/package/filebrowsernext"><img src="https://img.shields.io/badge/Docker-GHCR-blue?logo=docker&logoColor=white" alt="Docker GHCR"/></a>
   <a href="https://github.com/FilebrowserNext/get"><img src="https://img.shields.io/badge/Install-get.sh-blueviolet" alt="Installer Script"/></a>
   <a href="https://github.com/FilebrowserNext/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Tap-orange?logo=homebrew&logoColor=white" alt="Homebrew Tap"/></a>
@@ -74,6 +74,10 @@ All API and page responses now include the following headers in addition to `Con
 - **Replaces Google reCAPTCHA**: Enable it with `filebrowser config set --altcha` (difficulty via `--altcha.complexity`). See the [authentication guide](docs/authentication.md) for details and migration.
 
 > **Disabled by default, HTTPS only.** The captcha is off until you enable it. It needs a secure context: the instance must be served over **HTTPS** (or opened on `localhost`). Over plain HTTP, for example `http://192.168.x.x:8080` on a local network, browsers block the cryptography the widget relies on, it shows *"Secure context (HTTPS) required"* and **nobody can log in**. Enable it only on instances exposed to the internet behind HTTPS; on a private instance reached over HTTP it brings nothing, so leave it disabled.
+
+### 8. Scoped API Tokens & Native WebDAV
+- **Long-Lived API Tokens**: Create scoped (`read`, `write`, `admin`) `fbn_` tokens from **Settings → Profile → API Tokens** or the CLI (`filebrowser tokens ls|create|rm`). Only the SHA-256 hash is stored in BoltDB; tokens cannot create or revoke other tokens.
+- **Native WebDAV (`/dav/`)**: Mount your directory directly from desktop or mobile clients using Bearer or Basic Auth. Accounts with MFA enabled must use an API token instead of their password. Scope, permissions, access rules, and failed-auth rate limiting are enforced on every request. See the [authentication guide](docs/authentication.md) for details.
 
 ---
 
