@@ -25,5 +25,5 @@ filebrowser hash <password> [flags]
 
 ## See Also
 
-* [filebrowser](filebrowser.md)	 - A stylish web-based file browser
+* [filebrowser](filebrowser.md)	 - A modern, stylish web-based file browser
 

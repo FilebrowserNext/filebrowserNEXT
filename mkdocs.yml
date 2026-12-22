@@ -125,6 +125,10 @@ nav:
       - cli/filebrowser-rules-add.md
       - cli/filebrowser-rules-ls.md
       - cli/filebrowser-rules-rm.md
+      - cli/filebrowser-tokens.md
+      - cli/filebrowser-tokens-create.md
+      - cli/filebrowser-tokens-ls.md
+      - cli/filebrowser-tokens-rm.md
       - cli/filebrowser-users.md
       - cli/filebrowser-users-add.md
       - cli/filebrowser-users-export.md

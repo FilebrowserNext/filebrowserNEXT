@@ -21,7 +21,7 @@ Command runner management utility.
 
 ## See Also
 
-* [filebrowser](filebrowser.md)	 - A stylish web-based file browser
+* [filebrowser](filebrowser.md)	 - A modern, stylish web-based file browser
 * [filebrowser cmds add](filebrowser-cmds-add.md)	 - Add a command to run on a specific event
 * [filebrowser cmds ls](filebrowser-cmds-ls.md)	 - List all commands for each event
 * [filebrowser cmds rm](filebrowser-cmds-rm.md)	 - Removes a command from an event hooker
