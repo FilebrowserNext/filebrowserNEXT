@@ -244,6 +244,7 @@ go build -o filebrowser .
 ## Documentation
 
 - General documentation on installation and configuration can be found in the [`docs`](docs) directory.
+- Upcoming features and milestone status are tracked in the [Roadmap](docs/roadmap.md).
 - For development guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---

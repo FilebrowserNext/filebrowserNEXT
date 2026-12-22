@@ -135,5 +135,6 @@ nav:
       - cli/filebrowser-users-update.md
       - cli/filebrowser-version.md
   - Contributing: contributing.md
+  - Roadmap: roadmap.md
   - Security Policy: security.md
   - Changelog: changelog.md
