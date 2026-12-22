@@ -207,15 +207,16 @@ func (s *scopedWebDAVFS) OpenFile(_ context.Context, name string, flag int, perm
 			return nil, os.ErrPermission
 		}
 		_, statErr := s.d.user.Fs.Stat(p)
-		if errors.Is(statErr, os.ErrNotExist) || errors.Is(statErr, fs.ErrNotExist) {
+		switch {
+		case errors.Is(statErr, os.ErrNotExist) || errors.Is(statErr, fs.ErrNotExist):
 			if !s.d.user.Perm.Create {
 				return nil, os.ErrPermission
 			}
-		} else if statErr == nil {
+		case statErr == nil:
 			if !s.d.user.Perm.Modify {
 				return nil, os.ErrPermission
 			}
-		} else {
+		default:
 			return nil, statErr
 		}
 	} else {
