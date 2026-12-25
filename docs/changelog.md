@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.8-next (2026-12-25)
+
+### Features
+
+* **auth:** add OpenID Connect (OIDC / SSO) authentication provider (`--auth.method=oidc`) compatible with Authentik, Authelia, and Keycloak, with optional account auto-provisioning, group access restriction, admin group mapping, optional local auth fallback, full CLI configuration (`--auth.oidc.*`), and SSO login UI
+* **search:** add opt-in real-time in-memory search index (`--enableSearchIndex` / `FB_ENABLE_SEARCH_INDEX`) maintained incrementally via `fsnotify` while enforcing user scopes, access rules, and `hideDotfiles`
+* **files:** add opt-in cached recursive folder sizes (`--cacheFolderSizes` / `FB_CACHE_FOLDER_SIZES`) in directory listings and search results
+* **i18n:** translate OIDC login messages into all 33 supported languages
+
+### Security
+
+* **auth:** enforce PKCE (`S256`), `HttpOnly` `SameSite=Lax` state cookie, ID token `nonce` verification, single-use exchange tickets (JWT never exposed in URLs), open-redirect sanitization, bounded pending state maps, username claim traversal rejection, rate limiting on OIDC callback/exchange, and `clientSecret` redaction in CLI output
+
 ## File Browser Next 3.0.7-next (2026-12-22)
 
 ### Features

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://filebrowsernext.github.io/filebrowserNEXT/"><img src="https://img.shields.io/badge/Documentation-GitHub_Pages-blue" alt="Documentation"/></a>
-  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.7--next-brightgreen" alt="Latest Release"/></a>
+  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.8--next-brightgreen" alt="Latest Release"/></a>
   <a href="https://github.com/orgs/FilebrowserNext/packages/container/package/filebrowsernext"><img src="https://img.shields.io/badge/Docker-GHCR-blue?logo=docker&logoColor=white" alt="Docker GHCR"/></a>
   <a href="https://github.com/FilebrowserNext/get"><img src="https://img.shields.io/badge/Install-get.sh-blueviolet" alt="Installer Script"/></a>
   <a href="https://github.com/FilebrowserNext/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Tap-orange?logo=homebrew&logoColor=white" alt="Homebrew Tap"/></a>
@@ -78,6 +78,10 @@ All API and page responses now include the following headers in addition to `Con
 ### 8. Scoped API Tokens & Native WebDAV
 - **Long-Lived API Tokens**: Create scoped (`read`, `write`, `admin`) `fbn_` tokens from **Settings → Profile → API Tokens** or the CLI (`filebrowser tokens ls|create|rm`). Only the SHA-256 hash is stored in BoltDB; tokens cannot create or revoke other tokens.
 - **Native WebDAV (`/dav/`)**: Mount your directory directly from desktop or mobile clients using Bearer or Basic Auth. Accounts with MFA enabled must use an API token instead of their password. Scope, permissions, access rules, and failed-auth rate limiting are enforced on every request. See the [authentication guide](docs/authentication.md) for details.
+
+### 9. OpenID Connect (OIDC / SSO) & Real-Time Indexed Search
+- **OIDC / SSO Authentication (`--auth.method=oidc`)**: Compatible with Authentik, Authelia, Keycloak, and standard OpenID Connect providers using PKCE (`S256`), `HttpOnly` state cookies, `nonce` verification, single-use exchange tickets, optional auto-provisioning, and admin/allowed group mapping. Disabled by default (opt-in); HTTPS recommended outside trusted local networks.
+- **Real-Time Indexed Search & Cached Folder Sizes**: Opt-in `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX`) maintains an incremental `fsnotify` in-memory search index respecting user scopes and access rules; `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES`) caches recursive folder sizes in directory listings and search results. Both are disabled by default so large NFS/SMB mounts are unaffected. See the [authentication guide](docs/authentication.md) for configuration examples.
 
 ---
 

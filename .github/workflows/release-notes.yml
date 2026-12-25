@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v3.0.7-next)"
+        description: "Release tag (e.g. v3.0.8-next)"
         required: true
 
 permissions:
