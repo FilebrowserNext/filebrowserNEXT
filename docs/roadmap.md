@@ -11,7 +11,7 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 | 3 | OIDC / SSO authentication (`auth/oidc.go`, group mapping, optional auto-provisioning) | Done | `v3.0.8-next` |
 | 4 | Real-time indexed search (`fsnotify`, in-memory index) & cached folder sizes | Done | `v3.0.8-next` |
 | 5 | Multiple root sources with per-user / per-group / per-path access rules | Planned | Next |
-| 6 | LDAP authentication, advanced shares (download limits, account-scoped shares, public upload links), office suite integration (Collabora Online / OnlyOffice via WOPI), optional video thumbnails | Planned | Next |
+| 6 | LDAP authentication, advanced shares (download limits, account-scoped shares, public upload links), office suite integration (Euro-Office / Collabora Online via WOPI), optional video thumbnails | Planned | Next |
 
 ## Completed
 
@@ -49,5 +49,5 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 ### Lot 6 — LDAP, Advanced Shares, Office Integration & Optional Media
 - **LDAP authentication** via `github.com/go-ldap/ldap/v3` (CLI & web config, optional group mapping).
 - **Advanced shares**: download count limits, account-restricted shares, and dedicated public upload drop links.
-- **Office document editing & preview**: open **WOPI** protocol integration supporting **Collabora Online** (LibreOffice-based, free software) and **OnlyOffice** Document Server (opt-in, configurable server URL & JWT/token signing).
+- **Office document editing & preview**: open **WOPI** protocol integration supporting **Euro-Office** and **Collabora Online** (opt-in, configurable server URL & JWT/token signing).
 - **Optional media previews**: video thumbnails and metadata when host binaries (e.g. `ffmpeg`) are available, without bloating the default image.
