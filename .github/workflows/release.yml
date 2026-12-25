@@ -116,6 +116,7 @@ jobs:
 
       - name: Update Homebrew tap
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
         run: |
           # GITHUB_TOKEN cannot write to another repository: the tap is
