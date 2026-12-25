@@ -128,7 +128,10 @@
     },
     "totpCode": "קוד אימות",
     "verifyTotp": "אימות קוד",
-    "usePasskey": "שימוש במפתח גישה"
+    "usePasskey": "שימוש במפתח גישה",
+    "oidcSignIn": "התחברות באמצעות {provider}",
+    "oidcError": "התחברות יחידה (SSO) נכשלה. נא לנסות שוב.",
+    "oidcAccessDenied": "לחשבונך אין הרשאה לגשת למופע זה."
   },
   "permanent": "קבוע",
   "prompts": {

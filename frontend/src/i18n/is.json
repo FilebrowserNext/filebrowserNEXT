@@ -128,7 +128,10 @@
     },
     "totpCode": "Auðkenningarkóði",
     "verifyTotp": "Staðfesta kóða",
-    "usePasskey": "Nota aðgangslykil"
+    "usePasskey": "Nota aðgangslykil",
+    "oidcSignIn": "Skrá inn með {provider}",
+    "oidcError": "Einskráning (SSO) mistókst. Reyndu aftur.",
+    "oidcAccessDenied": "Aðgangur þinn hefur ekki heimild að þessu tilviki."
   },
   "permanent": "Varanlegt",
   "prompts": {

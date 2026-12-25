@@ -128,7 +128,10 @@
     },
     "totpCode": "Κωδικός ελέγχου ταυτότητας",
     "verifyTotp": "Επαλήθευση κωδικού",
-    "usePasskey": "Χρήση passkey"
+    "usePasskey": "Χρήση passkey",
+    "oidcSignIn": "Σύνδεση με {provider}",
+    "oidcError": "Η ενιαία σύνδεση (SSO) απέτυχε. Δοκιμάστε ξανά.",
+    "oidcAccessDenied": "Ο λογαριασμός σας δεν έχει εξουσιοδότηση πρόσβασης σε αυτήν την εγκατάσταση."
   },
   "permanent": "Μόνιμο",
   "prompts": {

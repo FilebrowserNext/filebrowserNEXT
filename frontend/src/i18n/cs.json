@@ -128,7 +128,10 @@
     },
     "totpCode": "Ověřovací kód",
     "verifyTotp": "Ověřit kód",
-    "usePasskey": "Použít přístupový klíč"
+    "usePasskey": "Použít přístupový klíč",
+    "oidcSignIn": "Přihlásit se přes {provider}",
+    "oidcError": "Jednotné přihlášení (SSO) se nezdařilo. Zkuste to znovu.",
+    "oidcAccessDenied": "Váš účet nemá oprávnění k přístupu k této instanci."
   },
   "permanent": "Trvalý",
   "prompts": {

@@ -128,7 +128,10 @@
     },
     "totpCode": "Authenticatiecode",
     "verifyTotp": "Code verifiëren",
-    "usePasskey": "Een passkey gebruiken"
+    "usePasskey": "Een passkey gebruiken",
+    "oidcSignIn": "Aanmelden met {provider}",
+    "oidcError": "Single sign-on is mislukt. Probeer het opnieuw.",
+    "oidcAccessDenied": "Uw account is niet gemachtigd om deze instantie te openen."
   },
   "permanent": "Permanent",
   "prompts": {

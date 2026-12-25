@@ -8,8 +8,8 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 | --- | --- | --- | --- |
 | 1 | Scoped long-lived API tokens (`read`, `write`, `admin`, UI & CLI) | Done | `v3.0.7-next` |
 | 2 | Native WebDAV (`/dav/`, Bearer & Basic Auth, `--baseURL` support) | Done | `v3.0.7-next` |
-| 3 | OIDC / SSO authentication (`auth/oidc.go`, group mapping, optional auto-provisioning) | Planned | Next |
-| 4 | Real-time indexed search (`fsnotify`, in-memory index) & cached folder sizes | Planned | Next |
+| 3 | OIDC / SSO authentication (`auth/oidc.go`, group mapping, optional auto-provisioning) | Done | `v3.0.8-next` |
+| 4 | Real-time indexed search (`fsnotify`, in-memory index) & cached folder sizes | Done | `v3.0.8-next` |
 | 5 | Multiple root sources with per-user / per-group / per-path access rules | Planned | Next |
 | 6 | LDAP authentication, advanced shares (download limits, account-scoped shares), optional video thumbnails | Planned | Later |
 
@@ -28,17 +28,18 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 - Full scope, permission, and recursive rule enforcement (`DELETE`/`MOVE`).
 - Per-user lock isolation, failed-auth rate limiting (`HTTP 429`), and reverse-proxy subpath support (`--baseURL`).
 
+### Lot 3 — OIDC / SSO Authentication (`v3.0.8-next`)
+- OpenID Connect provider (`auth/oidc.go`, `http/oidc.go`) using `github.com/coreos/go-oidc/v3` and `golang.org/x/oauth2`.
+- PKCE (S256), `state` cookie verification, `nonce` verification, single-use exchange tickets (JWT never placed in URLs), and open-redirect protection.
+- Compatible with Authentik, Authelia, Keycloak, and standard OpenID Connect identity providers.
+- Optional automatic account provisioning (`--auth.oidc.autoCreateUser`), group-based access restriction (`--auth.oidc.allowedGroups`), admin group mapping (`--auth.oidc.adminGroup`), and optional local fallback login (`--auth.oidc.allowLocalAuth`).
+
+### Lot 4 — Real-Time Indexed Search & Cached Folder Sizes (`v3.0.8-next`)
+- In-memory file index (`search/index.go`) updated incrementally with `fsnotify`, respecting user scopes, access rules, and `HideDotfiles`.
+- Opt-in server & CLI flags: `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX`) and `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES`), keeping slow network mounts (NFS/SMB) unaffected unless enabled.
+- Cached recursive folder sizes returned in directory listings (`/api/resources`) and search results (`/api/search`), displayed in the web UI.
+
 ## Planned
-
-### Lot 3 — OIDC Authentication
-- New `auth.Auther` provider using `github.com/coreos/go-oidc/v3` and `golang.org/x/oauth2`.
-- Compatible with Authentik, Authelia, Keycloak, and other OpenID Connect providers.
-- Optional automatic account provisioning and configurable admin group mapping.
-
-### Lot 4 — Fast Search & Folder Sizes
-- Lightweight in-memory index maintained incrementally with `fsnotify` (already a dependency, no SQLite required).
-- Toggleable flag for very large or slow network mounts (NFS/SMB).
-- Cached directory sizes in listings and search results.
 
 ### Lot 5 — Multiple Sources
 - Support multiple named root directories mounted as virtual roots per user/group.

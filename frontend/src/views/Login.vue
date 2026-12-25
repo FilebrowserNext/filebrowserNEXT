@@ -8,7 +8,18 @@
       </p>
       <div v-if="error !== ''" class="wrong">{{ error }}</div>
 
-      <template v-if="mfaTransaction === ''">
+      <template v-if="oidc.enabled && mfaTransaction === ''">
+        <button
+          class="button button--block"
+          type="button"
+          :disabled="oidcExchanging"
+          @click="loginWithOIDC"
+        >
+          {{ t("login.oidcSignIn", { provider: oidc.displayName }) }}
+        </button>
+      </template>
+
+      <template v-if="showLocalForm && mfaTransaction === ''">
         <input
           autofocus
           class="input input--block"
@@ -73,7 +84,7 @@
         />
       </template>
 
-      <p @click="toggleMode" v-if="signup" class="toggle-link">
+      <p @click="toggleMode" v-if="signup && showLocalForm" class="toggle-link">
         {{ createMode ? t("login.loginInstead") : t("login.createAnAccount") }}
       </p>
     </form>
@@ -83,9 +94,16 @@
 <script setup lang="ts">
 import { StatusError } from "@/api/utils";
 import * as auth from "@/utils/auth";
-import { altcha, name, logoURL, signup } from "@/utils/constants";
+import {
+  altcha,
+  baseURL,
+  name,
+  logoURL,
+  oidc,
+  signup,
+} from "@/utils/constants";
 import type { AltchaWidgetElement } from "altcha";
-import { inject, onMounted, ref } from "vue";
+import { computed, inject, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
@@ -100,6 +118,9 @@ const mfaTransaction = ref<string>("");
 const mfaMethods = ref<string[]>([]);
 const captchaWidget = ref<AltchaWidgetElement | null>(null);
 const captchaPayload = ref<string>("");
+const oidcExchanging = ref<boolean>(false);
+
+const showLocalForm = computed(() => !oidc.enabled || oidc.allowLocalAuth);
 
 const route = useRoute();
 const router = useRouter();
@@ -258,9 +279,38 @@ const setupCaptcha = async () => {
   });
 };
 
+const loginWithOIDC = () => {
+  const redirect = (route.query.redirect || "/files/") as string;
+  const params = new URLSearchParams({ redirect });
+  window.location.href = `${baseURL}/api/auth/oidc/login?${params.toString()}`;
+};
+
 // Run hooks
-onMounted(() => {
-  if (!altcha) return;
+onMounted(async () => {
+  const oidcError = route.query["oidc_error"];
+  if (typeof oidcError === "string" && oidcError !== "") {
+    error.value =
+      oidcError === "access_denied"
+        ? t("login.oidcAccessDenied")
+        : t("login.oidcError");
+  }
+
+  const oidcCode = route.query["oidc_code"];
+  if (typeof oidcCode === "string" && oidcCode !== "") {
+    oidcExchanging.value = true;
+    const redirect = (route.query.redirect || "/files/") as string;
+    try {
+      await auth.exchangeOIDCCode(oidcCode);
+      await router.replace({ path: redirect });
+      return;
+    } catch {
+      error.value = t("login.oidcError");
+    } finally {
+      oidcExchanging.value = false;
+    }
+  }
+
+  if (!altcha || !showLocalForm.value) return;
   setupCaptcha().catch((e: unknown) => {
     console.error("captcha setup failed", e);
     error.value = t("login.captcha.error");

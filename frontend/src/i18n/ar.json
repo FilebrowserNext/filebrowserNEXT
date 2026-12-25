@@ -128,7 +128,10 @@
     },
     "totpCode": "رمز المصادقة",
     "verifyTotp": "تحقق من الرمز",
-    "usePasskey": "استخدم مفتاح مرور"
+    "usePasskey": "استخدم مفتاح مرور",
+    "oidcSignIn": "تسجيل الدخول باستخدام {provider}",
+    "oidcError": "فشل تسجيل الدخول الموحد. يرجى المحاولة مرة أخرى.",
+    "oidcAccessDenied": "حسابك غير مخول للوصول إلى هذه النسخة."
   },
   "permanent": "دائم",
   "prompts": {

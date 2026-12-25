@@ -128,7 +128,10 @@
     },
     "totpCode": "کد احراز هویت",
     "verifyTotp": "تأیید کد",
-    "usePasskey": "استفاده از کلید عبور"
+    "usePasskey": "استفاده از کلید عبور",
+    "oidcSignIn": "Sign in with {provider}",
+    "oidcError": "Single sign-on failed. Please try again.",
+    "oidcAccessDenied": "Your account is not authorized to access this instance."
   },
   "permanent": "دائمی",
   "prompts": {

@@ -10,6 +10,7 @@ import (
 
 	"github.com/filebrowser/filebrowser/v2/rules"
 	"github.com/filebrowser/filebrowser/v2/runner"
+	"github.com/filebrowser/filebrowser/v2/search"
 	"github.com/filebrowser/filebrowser/v2/settings"
 	"github.com/filebrowser/filebrowser/v2/storage"
 	"github.com/filebrowser/filebrowser/v2/users"
@@ -19,11 +20,12 @@ type handleFunc func(w http.ResponseWriter, r *http.Request, d *data) (int, erro
 
 type data struct {
 	*runner.Runner
-	settings *settings.Settings
-	server   *settings.Server
-	store    *storage.Storage
-	user     *users.User
-	raw      interface{}
+	settings    *settings.Settings
+	server      *settings.Server
+	store       *storage.Storage
+	user        *users.User
+	raw         interface{}
+	searchIndex *search.Index
 
 	// checkerPrefix is prepended to every path before evaluating rules. It is
 	// set when the user's filesystem has been rebased onto a subdirectory (as
@@ -93,7 +95,11 @@ func (d *data) rulePath(path string) string {
 	return path
 }
 
-func handle(fn handleFunc, prefix string, store *storage.Storage, server *settings.Server) http.Handler {
+func handle(fn handleFunc, prefix string, store *storage.Storage, server *settings.Server, searchIdx ...*search.Index) http.Handler {
+	var idx *search.Index
+	if len(searchIdx) > 0 {
+		idx = searchIdx[0]
+	}
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		for k, v := range globalHeaders {
 			w.Header().Set(k, v)
@@ -110,12 +116,13 @@ func handle(fn handleFunc, prefix string, store *storage.Storage, server *settin
 		w = meter
 
 		status, err := fn(w, r, &data{
-			Runner:   &runner.Runner{Enabled: server.EnableExec, Settings: settings},
-			store:    store,
-			settings: settings,
-			server:   server,
-			meter:    meter,
-			route:    prefix,
+			Runner:      &runner.Runner{Enabled: server.EnableExec, Settings: settings},
+			store:       store,
+			settings:    settings,
+			server:      server,
+			searchIndex: idx,
+			meter:       meter,
+			route:       prefix,
 		})
 
 		if status >= 400 || err != nil {

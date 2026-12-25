@@ -128,7 +128,10 @@
     },
     "totpCode": "Doğrulama kodu",
     "verifyTotp": "Kodu doğrula",
-    "usePasskey": "Geçiş anahtarı kullan"
+    "usePasskey": "Geçiş anahtarı kullan",
+    "oidcSignIn": "{provider} ile giriş yap",
+    "oidcError": "Tek oturum açma (SSO) başarısız oldu. Lütfen tekrar deneyin.",
+    "oidcAccessDenied": "Hesabınızın bu örneğe erişim yetkisi yok."
   },
   "permanent": "Kalıcı",
   "prompts": {

@@ -128,7 +128,10 @@
     },
     "totpCode": "驗證碼",
     "verifyTotp": "驗證代碼",
-    "usePasskey": "使用通行金鑰"
+    "usePasskey": "使用通行金鑰",
+    "oidcSignIn": "使用 {provider} 登入",
+    "oidcError": "單一登入失敗，請重試。",
+    "oidcAccessDenied": "您的帳戶無權存取此執行個體。"
   },
   "permanent": "永久",
   "prompts": {

@@ -130,7 +130,10 @@
     },
     "totpCode": "인증 코드",
     "verifyTotp": "코드 확인",
-    "usePasskey": "패스키 사용"
+    "usePasskey": "패스키 사용",
+    "oidcSignIn": "{provider}(으)로 로그인",
+    "oidcError": "통합 로그인(SSO)에 실패했습니다. 다시 시도해 주세요.",
+    "oidcAccessDenied": "이 계정은 이 인스턴스에 접근할 권한이 없습니다."
   },
   "permanent": "영구",
   "prompts": {

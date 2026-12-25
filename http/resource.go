@@ -38,6 +38,20 @@ var resourceGetHandler = withUser(func(w http.ResponseWriter, r *http.Request, d
 
 	encoding := r.Header.Get("X-Encoding")
 	if file.IsDir {
+		if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() {
+			if sz, ok := d.searchIndex.DirSize(d.user.Scope, file.Path); ok {
+				file.Size = sz
+			}
+			if file.Listing != nil {
+				for _, item := range file.Items {
+					if item.IsDir {
+						if sz, ok := d.searchIndex.DirSize(d.user.Scope, item.Path); ok {
+							item.Size = sz
+						}
+					}
+				}
+			}
+		}
 		file.Sorting = d.user.Sorting
 		file.ApplySort()
 		return renderJSON(w, r, file)

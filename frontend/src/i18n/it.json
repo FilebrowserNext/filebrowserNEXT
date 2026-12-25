@@ -128,7 +128,10 @@
     },
     "totpCode": "Codice di autenticazione",
     "verifyTotp": "Verifica il codice",
-    "usePasskey": "Usa una passkey"
+    "usePasskey": "Usa una passkey",
+    "oidcSignIn": "Accedi con {provider}",
+    "oidcError": "Accesso SSO non riuscito. Riprova.",
+    "oidcAccessDenied": "Il tuo account non è autorizzato ad accedere a questa istanza."
   },
   "permanent": "Permanente",
   "prompts": {

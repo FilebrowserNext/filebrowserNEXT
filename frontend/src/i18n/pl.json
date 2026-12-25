@@ -130,7 +130,10 @@
     },
     "totpCode": "Kod uwierzytelniający",
     "verifyTotp": "Zweryfikuj kod",
-    "usePasskey": "Użyj klucza dostępu"
+    "usePasskey": "Użyj klucza dostępu",
+    "oidcSignIn": "Zaloguj się przez {provider}",
+    "oidcError": "Logowanie jednokrotne (SSO) nie powiodło się. Spróbuj ponownie.",
+    "oidcAccessDenied": "Twoje konto nie ma uprawnień do dostępu do tej instancji."
   },
   "permanent": "Permanentny",
   "prompts": {

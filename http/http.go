@@ -1,13 +1,16 @@
 package fbhttp
 
 import (
+	"context"
 	"io/fs"
+	"log"
 	"net/http"
 
 	"github.com/gorilla/mux"
 	"github.com/spf13/afero"
 
 	"github.com/filebrowser/filebrowser/v2/files"
+	"github.com/filebrowser/filebrowser/v2/search"
 	"github.com/filebrowser/filebrowser/v2/settings"
 	"github.com/filebrowser/filebrowser/v2/storage"
 )
@@ -42,10 +45,22 @@ func NewHandler(
 		})
 	})
 
-	index, static := getStaticHandlers(store, server, assetsFs)
+	var searchIndex *search.Index
+	if server.EnableSearchIndex || server.CacheFolderSizes {
+		idx, err := search.NewIndex(server.Root)
+		if err != nil {
+			log.Printf("[WARN] failed to initialize search index: %v", err)
+		} else if err := idx.Start(context.Background()); err != nil {
+			log.Printf("[WARN] failed to start search index: %v", err)
+		} else {
+			searchIndex = idx
+		}
+	}
+
+	index, static := getStaticHandlers(store, server, assetsFs, searchIndex)
 
 	monkey := func(fn handleFunc, prefix string) http.Handler {
-		return handle(fn, prefix, store, server)
+		return handle(fn, prefix, store, server, searchIndex)
 	}
 
 	r.HandleFunc("/health", healthHandler)
@@ -55,7 +70,11 @@ func NewHandler(
 	api := r.PathPrefix("/api").Subrouter()
 
 	tokenExpirationTime := server.GetTokenExpirationTime(DefaultTokenExpirationTime)
+	oidcRT := newOIDCRuntime()
 	api.Handle("/login", monkey(loginHandler(tokenExpirationTime), "")).Methods("POST")
+	api.Handle("/auth/oidc/login", monkey(oidcLoginHandler(oidcRT), "")).Methods("GET")
+	api.Handle("/auth/oidc/callback", monkey(oidcCallbackHandler(oidcRT), "")).Methods("GET")
+	api.Handle("/auth/oidc/exchange", monkey(oidcExchangeHandler(oidcRT, tokenExpirationTime), "")).Methods("POST")
 	api.Handle("/login/mfa/totp", monkey(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
 		return completeTOTPLogin(w, r, d, tokenExpirationTime)
 	}, "")).Methods("POST")

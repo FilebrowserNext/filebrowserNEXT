@@ -130,7 +130,10 @@
     },
     "totpCode": "Autentifikacijski kod",
     "verifyTotp": "Potvrdi kod",
-    "usePasskey": "Upotrijebi pristupni ključ"
+    "usePasskey": "Upotrijebi pristupni ključ",
+    "oidcSignIn": "Sign in with {provider}",
+    "oidcError": "Single sign-on failed. Please try again.",
+    "oidcAccessDenied": "Your account is not authorized to access this instance."
   },
   "permanent": "Trajan",
   "prompts": {

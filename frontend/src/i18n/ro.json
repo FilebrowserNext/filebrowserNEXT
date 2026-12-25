@@ -128,7 +128,10 @@
     },
     "totpCode": "Cod de autentificare",
     "verifyTotp": "Verifică codul",
-    "usePasskey": "Utilizează o cheie de acces"
+    "usePasskey": "Utilizează o cheie de acces",
+    "oidcSignIn": "Autentificare cu {provider}",
+    "oidcError": "Autentificarea unică (SSO) a eșuat. Încercați din nou.",
+    "oidcAccessDenied": "Contul dvs. nu este autorizat să acceseze această instanță."
   },
   "permanent": "Permanent",
   "prompts": {

@@ -128,7 +128,10 @@
     },
     "totpCode": "Autentiseringskode",
     "verifyTotp": "Bekreft kode",
-    "usePasskey": "Bruk en passnøkkel"
+    "usePasskey": "Bruk en passnøkkel",
+    "oidcSignIn": "Logg inn med {provider}",
+    "oidcError": "Enkel pålogging (SSO) mislyktes. Prøv igjen.",
+    "oidcAccessDenied": "Kontoen din har ikke tilgang til denne instansen."
   },
   "permanent": "Permanent",
   "prompts": {

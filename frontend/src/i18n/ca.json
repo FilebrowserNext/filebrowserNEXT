@@ -128,7 +128,10 @@
     },
     "totpCode": "Codi d’autenticació",
     "verifyTotp": "Verifica el codi",
-    "usePasskey": "Utilitza una clau d’accés"
+    "usePasskey": "Utilitza una clau d’accés",
+    "oidcSignIn": "Inicia sessió amb {provider}",
+    "oidcError": "L’inici de sessió únic (SSO) ha fallat. Torneu-ho a provar.",
+    "oidcAccessDenied": "El vostre compte no té autorització per accedir a aquesta instància."
   },
   "permanent": "Permanent",
   "prompts": {

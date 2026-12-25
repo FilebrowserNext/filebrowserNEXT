@@ -130,7 +130,10 @@
     },
     "totpCode": "验证码",
     "verifyTotp": "验证代码",
-    "usePasskey": "使用通行密钥"
+    "usePasskey": "使用通行密钥",
+    "oidcSignIn": "使用 {provider} 登录",
+    "oidcError": "单点登录失败，请重试。",
+    "oidcAccessDenied": "您的账户无权访问此实例。"
   },
   "permanent": "永久",
   "prompts": {

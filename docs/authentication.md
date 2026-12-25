@@ -272,3 +272,37 @@ File Browser Next exposes a native WebDAV endpoint at `/dav/` so you can mount y
 - **Authorization**: every operation enforces the user's filesystem scope, permissions (`create`, `modify`, `delete`, `rename`, `download`), access rules, and API token scopes. Hidden files and rule-denied paths are excluded from `PROPFIND` listings.
 - **Rate limiting**: failed authentication attempts are limited to 10 per IP per 5-minute window (`HTTP 429`). Successful requests do not count against this limit.
 - **Note**: use HTTPS when exposing WebDAV outside a trusted local network.
+
+## OpenID Connect (OIDC / SSO)
+
+File Browser Next supports OpenID Connect (`--auth.method=oidc`) with Authentik, Authelia, Keycloak, and any standard OIDC provider.
+
+- **Default state**: disabled (opt-in via `config init` or `config set`).
+- **Security**: uses Authorization Code flow with PKCE (`S256`), `HttpOnly` `SameSite=Lax` state cookie, ID token `nonce` verification, and single-use exchange tickets (`POST /api/auth/oidc/exchange`) so session JWTs never appear in URLs or logs.
+- **Callback URL**: register `https://<your-domain><baseURL>/api/auth/oidc/callback` in your identity provider and set `--auth.oidc.redirectUrl` explicitly when running behind a reverse proxy.
+- **Prerequisites**: HTTPS is recommended whenever exposed outside a trusted local network.
+
+```sh
+filebrowser config set \
+  --auth.method=oidc \
+  --auth.oidc.issuer="https://auth.example.org/application/o/filebrowser/" \
+  --auth.oidc.clientId="filebrowser-next" \
+  --auth.oidc.clientSecret="your-client-secret" \
+  --auth.oidc.redirectUrl="https://files.example.org/api/auth/oidc/callback" \
+  --auth.oidc.displayName="Authentik" \
+  --auth.oidc.adminGroup="filebrowser-admins" \
+  --auth.oidc.allowedGroups="filebrowser-admins,filebrowser-users" \
+  --auth.oidc.autoCreateUser=true \
+  --auth.oidc.allowLocalAuth=false
+```
+
+- `clientSecret` is automatically redacted as `(hidden)` in `filebrowser config cat` output.
+- When `--auth.oidc.autoCreateUser=true`, new accounts are created with a locked random password and `Execute` disabled.
+- When `--auth.oidc.adminGroup` is set, admin privileges are synchronized on each login based on group membership.
+
+## Real-Time Search Index & Cached Folder Sizes
+
+Both features are opt-in (disabled by default) so existing instances and large NFS/SMB mounts are unaffected:
+
+- `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX=true`): maintains an in-memory index updated incrementally via `fsnotify` for fast `/api/search` queries while enforcing user scopes, access rules, and `hideDotfiles`.
+- `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES=true`): computes and caches recursive directory sizes in memory and displays them in directory listings and search results. Note that cached folder sizes reflect the on-disk recursive size of each directory.

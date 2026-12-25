@@ -42,10 +42,23 @@ func addConfigFlags(flags *pflag.FlagSet) {
 	flags.String("fileMode", fmt.Sprintf("%O", settings.DefaultFileMode), "mode bits that new files are created with")
 	flags.String("dirMode", fmt.Sprintf("%O", settings.DefaultDirMode), "mode bits that new directories are created with")
 
-	flags.String("auth.method", string(auth.MethodJSONAuth), "authentication type")
+	flags.String("auth.method", string(auth.MethodJSONAuth), "authentication type (json, proxy, hook, oidc, noauth)")
 	flags.String("auth.header", "", "HTTP header for auth.method=proxy")
 	flags.String("auth.command", "", "command for auth.method=hook")
 	flags.String("auth.logoutPage", "", "url of custom logout page")
+
+	flags.String("auth.oidc.issuer", "", "OIDC issuer URL for auth.method=oidc")
+	flags.String("auth.oidc.clientId", "", "OIDC client ID for auth.method=oidc")
+	flags.String("auth.oidc.clientSecret", "", "OIDC client secret for auth.method=oidc")
+	flags.String("auth.oidc.redirectUrl", "", "OIDC callback redirect URL (defaults to <origin><baseURL>/api/auth/oidc/callback)")
+	flags.StringSlice("auth.oidc.scopes", []string{"openid", "profile", "email"}, "OIDC scopes to request")
+	flags.String("auth.oidc.usernameClaim", auth.DefaultOIDCUsernameClaim, "OIDC claim used as username")
+	flags.String("auth.oidc.groupsClaim", auth.DefaultOIDCGroupsClaim, "OIDC claim containing user groups")
+	flags.String("auth.oidc.adminGroup", "", "OIDC group name that grants admin privileges")
+	flags.StringSlice("auth.oidc.allowedGroups", nil, "OIDC groups allowed to sign in (empty allows all)")
+	flags.Bool("auth.oidc.autoCreateUser", false, "automatically provision File Browser Next accounts on first OIDC login")
+	flags.String("auth.oidc.displayName", auth.DefaultOIDCDisplayName, "label displayed on the SSO login button")
+	flags.Bool("auth.oidc.allowLocalAuth", false, "allow local username/password login alongside OIDC")
 
 	flags.Bool("altcha", false, "enable the self-hosted ALTCHA proof-of-work captcha on login and signup (auth.method=json)")
 	flags.Int("altcha.complexity", auth.DefaultAltchaComplexity, "upper bound of the ALTCHA proof-of-work counter (higher is slower to solve)")
@@ -193,6 +206,93 @@ func getHookAuth(flags *pflag.FlagSet, defaultAuther map[string]interface{}) (au
 	return &auth.HookAuth{Command: command}, nil
 }
 
+func getOIDCAuth(flags *pflag.FlagSet, defaultAuther map[string]interface{}) (auth.Auther, error) {
+	oidcAuth := &auth.OIDCAuth{}
+	if defaultAuther != nil {
+		if raw, err := json.Marshal(defaultAuther); err == nil {
+			_ = json.Unmarshal(raw, oidcAuth)
+		}
+	}
+
+	if v, err := flags.GetString("auth.oidc.issuer"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.issuer") || oidcAuth.IssuerURL == "" {
+		oidcAuth.IssuerURL = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.clientId"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.clientId") || oidcAuth.ClientID == "" {
+		oidcAuth.ClientID = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.clientSecret"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.clientSecret") || oidcAuth.ClientSecret == "" {
+		oidcAuth.ClientSecret = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.redirectUrl"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.redirectUrl") {
+		oidcAuth.RedirectURL = v
+	}
+
+	if v, err := flags.GetStringSlice("auth.oidc.scopes"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.scopes") || len(oidcAuth.Scopes) == 0 {
+		oidcAuth.Scopes = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.usernameClaim"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.usernameClaim") || oidcAuth.UsernameClaim == "" {
+		oidcAuth.UsernameClaim = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.groupsClaim"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.groupsClaim") || oidcAuth.GroupsClaim == "" {
+		oidcAuth.GroupsClaim = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.adminGroup"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.adminGroup") {
+		oidcAuth.AdminGroup = v
+	}
+
+	if v, err := flags.GetStringSlice("auth.oidc.allowedGroups"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.allowedGroups") {
+		oidcAuth.AllowedGroups = v
+	}
+
+	if v, err := flags.GetBool("auth.oidc.autoCreateUser"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.autoCreateUser") {
+		oidcAuth.AutoCreateUser = v
+	}
+
+	if v, err := flags.GetString("auth.oidc.displayName"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.displayName") || oidcAuth.DisplayName == "" {
+		oidcAuth.DisplayName = v
+	}
+
+	if v, err := flags.GetBool("auth.oidc.allowLocalAuth"); err != nil {
+		return nil, err
+	} else if flags.Changed("auth.oidc.allowLocalAuth") {
+		oidcAuth.AllowLocalAuth = v
+	}
+
+	if err := oidcAuth.Validate(); err != nil {
+		return nil, err
+	}
+
+	return oidcAuth, nil
+}
+
 func getAuthentication(flags *pflag.FlagSet, defaults ...interface{}) (settings.AuthMethod, auth.Auther, error) {
 	method, defaultAuther, err := getAuthMethod(flags, defaults...)
 	if err != nil {
@@ -209,6 +309,8 @@ func getAuthentication(flags *pflag.FlagSet, defaults ...interface{}) (settings.
 		auther, err = getJSONAuth(flags, defaultAuther)
 	case auth.MethodHookAuth:
 		auther, err = getHookAuth(flags, defaultAuther)
+	case auth.MethodOIDCAuth:
+		auther, err = getOIDCAuth(flags, defaultAuther)
 	default:
 		return "", nil, fberrors.ErrInvalidAuthMethod
 	}
@@ -234,6 +336,15 @@ func printSettings(ser *settings.Server, set *settings.Settings, auther auth.Aut
 		if jsonAuth.Altcha.Enabled() {
 			fmt.Fprintf(w, "ALTCHA Complexity:\t%d\n", jsonAuth.Altcha.Complexity)
 		}
+	}
+	if oidcAuth, ok := auther.(*auth.OIDCAuth); ok {
+		fmt.Fprintf(w, "OIDC Issuer:\t%s\n", oidcAuth.IssuerURL)
+		fmt.Fprintf(w, "OIDC Client ID:\t%s\n", oidcAuth.ClientID)
+		fmt.Fprintf(w, "OIDC Display Name:\t%s\n", oidcAuth.EffectiveDisplayName())
+		fmt.Fprintf(w, "OIDC Auto-Create User:\t%t\n", oidcAuth.AutoCreateUser)
+		fmt.Fprintf(w, "OIDC Admin Group:\t%s\n", oidcAuth.AdminGroup)
+		fmt.Fprintf(w, "OIDC Allowed Groups:\t%s\n", strings.Join(oidcAuth.AllowedGroups, ", "))
+		fmt.Fprintf(w, "OIDC Allow Local Auth:\t%t\n", oidcAuth.AllowLocalAuth)
 	}
 	fmt.Fprintf(w, "Shell:\t%s\t\n", strings.Join(set.Shell, " "))
 
@@ -262,6 +373,8 @@ func printSettings(ser *settings.Server, set *settings.Settings, auther auth.Aut
 	fmt.Fprintf(w, "\tResize Preview:\t%t\n", ser.ResizePreview)
 	fmt.Fprintf(w, "\tType Detection by Header:\t%t\n", ser.TypeDetectionByHeader)
 	fmt.Fprintf(w, "\tFollow External Symlinks:\t%t\n", ser.FollowExternalSymlinks)
+	fmt.Fprintf(w, "\tSearch Index Enabled:\t%t\n", ser.EnableSearchIndex)
+	fmt.Fprintf(w, "\tCache Folder Sizes:\t%t\n", ser.CacheFolderSizes)
 
 	fmt.Fprintln(w, "\nTUS:")
 	fmt.Fprintf(w, "\tChunk size:\t%d\n", set.Tus.ChunkSize)
@@ -304,17 +417,27 @@ func printSettings(ser *settings.Server, set *settings.Settings, auther auth.Aut
 	return nil
 }
 
-// redactAuther hides the ALTCHA signing secret from printed configurations.
+// redactAuther hides sensitive secrets from printed configurations.
 func redactAuther(auther auth.Auther) interface{} {
-	jsonAuth, ok := auther.(*auth.JSONAuth)
-	if !ok || !jsonAuth.Altcha.Enabled() {
+	switch a := auther.(type) {
+	case *auth.JSONAuth:
+		if !a.Altcha.Enabled() {
+			return auther
+		}
+		shown := *a
+		captcha := *a.Altcha
+		captcha.Secret = "(hidden)"
+		shown.Altcha = &captcha
+		return shown
+	case *auth.OIDCAuth:
+		shown := *a
+		if shown.ClientSecret != "" {
+			shown.ClientSecret = "(hidden)"
+		}
+		return shown
+	default:
 		return auther
 	}
-	shown := *jsonAuth
-	captcha := *jsonAuth.Altcha
-	captcha.Secret = "(hidden)"
-	shown.Altcha = &captcha
-	return shown
 }
 
 func getSettings(flags *pflag.FlagSet, set *settings.Settings, ser *settings.Server, auther auth.Auther, all bool) (auth.Auther, error) {
@@ -365,6 +488,10 @@ func getSettings(flags *pflag.FlagSet, set *settings.Settings, ser *settings.Ser
 			ser.ImageResolutionCal = !ser.ImageResolutionCal
 		case "followExternalSymlinks":
 			ser.FollowExternalSymlinks, err = flags.GetBool(flag.Name)
+		case "enableSearchIndex":
+			ser.EnableSearchIndex, err = flags.GetBool(flag.Name)
+		case "cacheFolderSizes":
+			ser.CacheFolderSizes, err = flags.GetBool(flag.Name)
 
 		// Settings flags from [addConfigFlags]
 		case "signup":

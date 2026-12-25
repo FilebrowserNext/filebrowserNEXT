@@ -140,7 +140,10 @@
       "error": "La verificación ha fallado. Inténtalo de nuevo.",
       "expired": "La verificación ha caducado. Inténtalo de nuevo.",
       "reload": "Reintentar"
-    }
+    },
+    "oidcSignIn": "Iniciar sesión con {provider}",
+    "oidcError": "Error en el inicio de sesión único. Inténtalo de nuevo.",
+    "oidcAccessDenied": "Tu cuenta no está autorizada para acceder a esta instancia."
   },
   "permanent": "Permanente",
   "prompts": {

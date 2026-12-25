@@ -128,7 +128,10 @@
     },
     "totpCode": "認証コード",
     "verifyTotp": "コードを確認",
-    "usePasskey": "パスキーを使用"
+    "usePasskey": "パスキーを使用",
+    "oidcSignIn": "{provider} でサインイン",
+    "oidcError": "シングルサインオンに失敗しました。もう一度お試しください。",
+    "oidcAccessDenied": "このアカウントにはこのインスタンスへのアクセス権がありません。"
   },
   "permanent": "永久",
   "prompts": {

@@ -63,6 +63,9 @@
               <i v-if="s.dir" class="material-icons">folder</i>
               <i v-else class="material-icons">insert_drive_file</i>
               <span>./{{ s.path }}</span>
+              <span v-if="typeof s.size === 'number'" class="search-size">{{
+                filesize(s.size)
+              }}</span>
             </router-link>
           </li>
         </ul>
@@ -76,6 +79,7 @@ import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
 
 import url from "@/utils/url";
+import { filesize } from "@/utils";
 import { search } from "@/api";
 import { computed, inject, onMounted, ref, watch, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
@@ -249,3 +253,13 @@ const submit = async (event: Event) => {
   ongoing.value = false;
 };
 </script>
+
+<style scoped>
+.search-size {
+  margin-left: auto;
+  padding-left: 1em;
+  opacity: 0.7;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+</style>

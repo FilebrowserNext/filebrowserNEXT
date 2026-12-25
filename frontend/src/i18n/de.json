@@ -130,7 +130,10 @@
     },
     "totpCode": "Authentifizierungscode",
     "verifyTotp": "Code prüfen",
-    "usePasskey": "Passkey verwenden"
+    "usePasskey": "Passkey verwenden",
+    "oidcSignIn": "Mit {provider} anmelden",
+    "oidcError": "Single Sign-On ist fehlgeschlagen. Bitte erneut versuchen.",
+    "oidcAccessDenied": "Ihr Konto ist nicht für den Zugriff auf diese Instanz berechtigt."
   },
   "permanent": "Permanent",
   "prompts": {

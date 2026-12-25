@@ -130,7 +130,10 @@
     },
     "totpCode": "Authenticatiecode",
     "verifyTotp": "Code verifiëren",
-    "usePasskey": "Een passkey gebruiken"
+    "usePasskey": "Een passkey gebruiken",
+    "oidcSignIn": "Sign in with {provider}",
+    "oidcError": "Single sign-on failed. Please try again.",
+    "oidcAccessDenied": "Your account is not authorized to access this instance."
   },
   "permanent": "Permanent",
   "prompts": {

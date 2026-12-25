@@ -100,6 +100,17 @@ export async function completeTOTPLogin(transaction: string, code: string) {
   throw new StatusError(body || `${res.status} ${res.statusText}`, res.status);
 }
 
+export async function exchangeOIDCCode(code: string) {
+  const res = await fetch(`${baseURL}/api/auth/oidc/exchange`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+  const body = await res.text();
+  if (res.status === 200) return parseToken(body);
+  throw new StatusError(body || `${res.status} ${res.statusText}`, res.status);
+}
+
 function decodeBase64(value: string): ArrayBuffer {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const binary = atob(

@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"github.com/filebrowser/filebrowser/v2/auth"
+	"github.com/filebrowser/filebrowser/v2/search"
 	"github.com/filebrowser/filebrowser/v2/settings"
 	"github.com/filebrowser/filebrowser/v2/storage"
 	"github.com/filebrowser/filebrowser/v2/version"
@@ -50,6 +51,22 @@ func handleWithStaticData(w http.ResponseWriter, _ *http.Request, d *data, fSys 
 		"EnableExec":            d.server.EnableExec,
 		"TusSettings":           d.settings.Tus,
 		"HideLoginButton":       d.settings.HideLoginButton,
+		"CacheFolderSizes":      d.server.CacheFolderSizes,
+		"OIDC": map[string]interface{}{
+			"enabled":        false,
+			"displayName":    auth.DefaultOIDCDisplayName,
+			"allowLocalAuth": false,
+		},
+	}
+
+	if oidcAuth, err := oidcAuther(d); err != nil {
+		return http.StatusInternalServerError, err
+	} else if oidcAuth != nil {
+		data["OIDC"] = map[string]interface{}{
+			"enabled":        true,
+			"displayName":    oidcAuth.EffectiveDisplayName(),
+			"allowLocalAuth": oidcAuth.AllowLocalAuth,
+		}
 	}
 
 	if d.settings.Branding.Files != "" {
@@ -96,7 +113,7 @@ func handleWithStaticData(w http.ResponseWriter, _ *http.Request, d *data, fSys 
 	return 0, nil
 }
 
-func getStaticHandlers(store *storage.Storage, server *settings.Server, assetsFs fs.FS) (index, static http.Handler) {
+func getStaticHandlers(store *storage.Storage, server *settings.Server, assetsFs fs.FS, searchIndex *search.Index) (index, static http.Handler) {
 	index = handle(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
 		if r.Method != http.MethodGet {
 			return http.StatusNotFound, nil
@@ -105,7 +122,7 @@ func getStaticHandlers(store *storage.Storage, server *settings.Server, assetsFs
 		w.Header().Set("x-xss-protection", "1; mode=block")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		return handleWithStaticData(w, r, d, assetsFs, "public/index.html", "text/html; charset=utf-8")
-	}, "", store, server)
+	}, "", store, server, searchIndex)
 
 	static = handle(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
 		if r.Method != http.MethodGet {
@@ -170,7 +187,7 @@ func getStaticHandlers(store *storage.Storage, server *settings.Server, assetsFs
 		}
 
 		return 0, nil
-	}, "/static/", store, server)
+	}, "/static/", store, server, searchIndex)
 
 	return index, static
 }

@@ -53,6 +53,7 @@ filebrowser [flags]
   -a, --address string                 address to listen on (default "127.0.0.1")
   -b, --baseURL string                 base url
       --cacheDir string                file cache directory (disabled if empty)
+      --cacheFolderSizes               enable cached recursive folder sizes in listings and search results
   -t, --cert string                    tls certificate
   -c, --config string                  config file path
   -d, --database string                database path (default "./filebrowser.db")
@@ -61,6 +62,7 @@ filebrowser [flags]
       --disablePreviewResize           disable resize of image previews
       --disableThumbnails              disable image thumbnails
       --disableTypeDetectionByHeader   disables type detection by reading file headers
+      --enableSearchIndex              enable real-time in-memory search index (fsnotify)
       --followExternalSymlinks         follow symlinks whose target is outside the user scope (unsafe)
   -h, --help                           help for filebrowser
       --imageProcessors int            image processors count (default 4)

@@ -63,6 +63,8 @@ type Server struct {
 	AuthHook               string   `json:"authHook"`
 	TokenExpirationTime    string   `json:"tokenExpirationTime"`
 	FollowExternalSymlinks bool     `json:"followExternalSymlinks"`
+	EnableSearchIndex      bool     `json:"enableSearchIndex"`
+	CacheFolderSizes       bool     `json:"cacheFolderSizes"`
 	WebAuthnRPID           string   `json:"webAuthnRPID"`
 	WebAuthnOrigins        []string `json:"webAuthnOrigins"`
 

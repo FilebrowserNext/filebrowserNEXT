@@ -19,6 +19,17 @@ const tusSettings = window.FileBrowser.TusSettings;
 const origin = window.location.origin;
 const tusEndpoint = `/api/tus`;
 const hideLoginButton = window.FileBrowser.HideLoginButton;
+const cacheFolderSizes: boolean =
+  window.FileBrowser.CacheFolderSizes === true;
+const oidc: {
+  enabled: boolean;
+  displayName: string;
+  allowLocalAuth: boolean;
+} = window.FileBrowser.OIDC ?? {
+  enabled: false,
+  displayName: "SSO",
+  allowLocalAuth: false,
+};
 
 export {
   name,
@@ -41,4 +52,6 @@ export {
   origin,
   tusEndpoint,
   hideLoginButton,
+  cacheFolderSizes,
+  oidc,
 };

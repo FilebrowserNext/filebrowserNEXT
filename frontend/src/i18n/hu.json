@@ -128,7 +128,10 @@
     },
     "totpCode": "Hitelesítési kód",
     "verifyTotp": "Kód ellenőrzése",
-    "usePasskey": "Jelszókulcs használata"
+    "usePasskey": "Jelszókulcs használata",
+    "oidcSignIn": "Bejelentkezés ezzel: {provider}",
+    "oidcError": "Az egyszeri bejelentkezés (SSO) sikertelen. Próbálja újra.",
+    "oidcAccessDenied": "A fiókja nem jogosult a példány elérésére."
   },
   "permanent": "Állandó",
   "prompts": {

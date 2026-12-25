@@ -146,7 +146,10 @@
       "error": "La vérification a échoué. Merci de réessayer.",
       "expired": "La vérification a expiré. Merci de réessayer.",
       "reload": "Réessayer"
-    }
+    },
+    "oidcSignIn": "Se connecter avec {provider}",
+    "oidcError": "La connexion SSO a échoué. Veuillez réessayer.",
+    "oidcAccessDenied": "Votre compte n’est pas autorisé à accéder à cette instance."
   },
   "permanent": "Permanent",
   "prompts": {

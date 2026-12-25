@@ -128,7 +128,10 @@
     },
     "totpCode": "Autentiseringskod",
     "verifyTotp": "Verifiera kod",
-    "usePasskey": "Använd en passnyckel"
+    "usePasskey": "Använd en passnyckel",
+    "oidcSignIn": "Logga in med {provider}",
+    "oidcError": "Enkel inloggning (SSO) misslyckades. Försök igen.",
+    "oidcAccessDenied": "Ditt konto har inte behörighet att komma åt denna instans."
   },
   "permanent": "Permanent",
   "prompts": {

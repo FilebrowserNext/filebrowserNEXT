@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"path"
 	"sync"
 	"time"
 
@@ -58,16 +59,42 @@ var searchHandler = withUser(func(w http.ResponseWriter, r *http.Request, d *dat
 	}()
 	query := r.URL.Query().Get("query")
 
-	err := search.Search(ctx, d.user.Fs, r.URL.Path, query, d, func(path string, f os.FileInfo) error {
-		select {
-		case <-ctx.Done():
-		case response <- map[string]interface{}{
-			"dir":  f.IsDir(),
-			"path": path,
-		}:
-		}
-		return context.Cause(ctx)
-	})
+	var err error
+	if d.server.EnableSearchIndex && d.searchIndex != nil && d.searchIndex.Ready() {
+		err = d.searchIndex.Search(ctx, d.user.Scope, r.URL.Path, query, d, func(p string, entry search.Entry) error {
+			item := map[string]interface{}{
+				"dir":  entry.IsDir,
+				"path": p,
+			}
+			if !entry.IsDir || d.server.CacheFolderSizes {
+				item["size"] = entry.Size
+			}
+			select {
+			case <-ctx.Done():
+			case response <- item:
+			}
+			return context.Cause(ctx)
+		})
+	} else {
+		err = search.Search(ctx, d.user.Fs, r.URL.Path, query, d, func(p string, f os.FileInfo) error {
+			item := map[string]interface{}{
+				"dir":  f.IsDir(),
+				"path": p,
+			}
+			if !f.IsDir() {
+				item["size"] = f.Size()
+			} else if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() {
+				if sz, ok := d.searchIndex.DirSize(d.user.Scope, path.Join(r.URL.Path, p)); ok {
+					item["size"] = sz
+				}
+			}
+			select {
+			case <-ctx.Done():
+			case response <- item:
+			}
+			return context.Cause(ctx)
+		})
+	}
 	close(response)
 	wg.Wait()
 	if err == nil {

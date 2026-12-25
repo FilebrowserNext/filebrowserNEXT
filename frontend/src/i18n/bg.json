@@ -128,7 +128,10 @@
     },
     "totpCode": "Код за удостоверяване",
     "verifyTotp": "Потвърдете кода",
-    "usePasskey": "Използване на ключ за достъп"
+    "usePasskey": "Използване на ключ за достъп",
+    "oidcSignIn": "Sign in with {provider}",
+    "oidcError": "Single sign-on failed. Please try again.",
+    "oidcAccessDenied": "Your account is not authorized to access this instance."
   },
   "permanent": "Постоянен",
   "prompts": {

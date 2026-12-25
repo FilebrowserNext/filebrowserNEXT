@@ -128,7 +128,10 @@
     },
     "totpCode": "Código de autenticação",
     "verifyTotp": "Verificar código",
-    "usePasskey": "Usar uma chave de acesso"
+    "usePasskey": "Usar uma chave de acesso",
+    "oidcSignIn": "Entrar com {provider}",
+    "oidcError": "Falha no login único (SSO). Tente novamente.",
+    "oidcAccessDenied": "Sua conta não está autorizada a acessar esta instância."
   },
   "permanent": "Permanente",
   "prompts": {
