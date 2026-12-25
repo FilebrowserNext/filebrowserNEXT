@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.8.1-next (2026-12-25)
+
+### UI & Localization
+
+* **ui:** redesign the Profile security actions card (remove duplicated headings and empty trailing space, restore primary gradient action buttons) and upgrade the Permissions list with modern toggle switches
+* **i18n:** clean up French (`fr`) settings wording
+
 ## File Browser Next 3.0.8-next (2026-12-25)
 
 ### Features

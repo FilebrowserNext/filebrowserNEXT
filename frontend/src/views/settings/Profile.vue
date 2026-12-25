@@ -64,44 +64,78 @@
       </form>
     </div>
 
-    <div v-if="!noAuth" class="column">
+    <div v-if="!noAuth" class="column profile-security-column">
       <section class="card profile-security-actions">
-        <div v-if="!authStore.user?.lockPassword" class="card-title">
-          <h2>{{ t("settings.changePassword") }}</h2>
-        </div>
-        <div v-if="!authStore.user?.lockPassword" class="card-action">
-          <button
-            v-if="!authStore.user?.lockPassword"
-            class="button button--flat"
-            type="button"
-            @click="passwordModalOpen = true"
-          >
-            {{ t("settings.changePassword") }}
-          </button>
-        </div>
-        <div class="card-title">
-          <h2>{{ t("settings.multiFactorAuthentication") }}</h2>
-        </div>
-        <div class="card-action">
-          <button
-            class="button button--flat"
-            type="button"
-            @click="mfaModalOpen = true"
-          >
-            {{ t("settings.multiFactorAuthentication") }}
-          </button>
-        </div>
-        <div class="card-title">
-          <h2>{{ t("settings.apiTokens") }}</h2>
-        </div>
-        <div class="card-action">
-          <button
-            class="button button--flat"
-            type="button"
-            @click="openTokensModal"
-          >
-            {{ t("settings.apiTokens") }}
-          </button>
+        <div class="security-action-list">
+          <div v-if="!authStore.user?.lockPassword" class="security-action-row">
+            <span class="security-action-icon" aria-hidden="true">
+              <i class="material-icons">lock</i>
+            </span>
+            <div class="security-action-body">
+              <span class="security-action-title">{{
+                t("settings.changePassword")
+              }}</span>
+            </div>
+            <button
+              class="button security-action-btn"
+              type="button"
+              @click="passwordModalOpen = true"
+            >
+              {{ t("buttons.update") }}
+            </button>
+          </div>
+
+          <div class="security-action-row">
+            <span class="security-action-icon" aria-hidden="true">
+              <i class="material-icons">verified_user</i>
+            </span>
+            <div class="security-action-body">
+              <span class="security-action-title">{{
+                t("settings.multiFactorAuthentication")
+              }}</span>
+              <span class="security-action-desc">
+                <template v-if="mfaStatus.totp || mfaStatus.passkeys > 0">
+                  <span v-if="mfaStatus.totp" class="security-badge">{{
+                    t("settings.totpEnabled")
+                  }}</span>
+                  <span v-if="mfaStatus.passkeys > 0" class="security-badge">{{
+                    t("settings.passkeysRegistered", {
+                      count: mfaStatus.passkeys,
+                    })
+                  }}</span>
+                </template>
+                <template v-else>{{ t("settings.mfaDescription") }}</template>
+              </span>
+            </div>
+            <button
+              class="button security-action-btn"
+              type="button"
+              @click="mfaModalOpen = true"
+            >
+              {{ t("sidebar.settings") }}
+            </button>
+          </div>
+
+          <div class="security-action-row">
+            <span class="security-action-icon" aria-hidden="true">
+              <i class="material-icons">vpn_key</i>
+            </span>
+            <div class="security-action-body">
+              <span class="security-action-title">{{
+                t("settings.apiTokens")
+              }}</span>
+              <span class="security-action-desc">{{
+                t("settings.apiTokensDescription")
+              }}</span>
+            </div>
+            <button
+              class="button security-action-btn"
+              type="button"
+              @click="openTokensModal"
+            >
+              {{ t("sidebar.settings") }}
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -621,8 +655,99 @@ const updateSettings = async (event: Event) => {
 </script>
 
 <style scoped>
-.profile-security-actions .card-action + .card-title {
+.profile-security-column {
+  align-items: flex-start;
+}
+
+.profile-security-actions {
+  overflow: hidden;
+  padding: 0.25rem 0;
+  align-self: flex-start;
+  height: auto;
+}
+
+.security-action-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.security-action-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
   border-top: 1px solid var(--borderPrimary);
+}
+
+.security-action-row:first-child {
+  border-top: 0;
+}
+
+.security-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--primary-gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.security-action-icon .material-icons {
+  font-size: 1.25rem;
+}
+
+.security-action-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.security-action-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--textSecondary);
+}
+
+.security-action-desc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--textPrimary);
+}
+
+.security-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.security-action-btn {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  padding: 0.5em 1em;
+}
+
+@media (max-width: 600px) {
+  .security-action-row {
+    flex-wrap: wrap;
+  }
+
+  .security-action-btn {
+    width: 100%;
+  }
 }
 
 .profile-modal {
