@@ -47,3 +47,18 @@ findtime = 10m
 banaction = iptables-allports
 banaction_allports = iptables-allports
 ```
+
+## Real-Time Search Index & Cached Folder Sizes
+
+Both features are **opt-in (disabled by default)** so existing instances and large or slow network mounts (NFS/SMB) are unaffected:
+
+- `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX=true`): maintains a lightweight in-memory search index updated incrementally via `fsnotify` for fast `/api/search` queries while enforcing user scopes, access rules, and `hideDotfiles`.
+- `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES=true`): computes and caches recursive directory sizes in memory and displays them in directory listings and search results. Cached folder sizes reflect the on-disk recursive size of each directory.
+
+```sh
+# Enable via CLI flags
+filebrowser --enableSearchIndex --cacheFolderSizes
+
+# Or persist in BoltDB
+filebrowser config set --enableSearchIndex=true --cacheFolderSizes=true
+```
