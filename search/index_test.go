@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -19,7 +20,7 @@ type denyPrefixChecker struct {
 }
 
 func (c denyPrefixChecker) Check(p string) bool {
-	return p != c.prefix && !filepath.HasPrefix(p, c.prefix+"/")
+	return p != c.prefix && !strings.HasPrefix(p, c.prefix+"/")
 }
 
 func TestIndexBuildSearchAndDirSizes(t *testing.T) {

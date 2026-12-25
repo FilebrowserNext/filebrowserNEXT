@@ -69,8 +69,8 @@ func newMockOIDCProvider(t *testing.T) *mockOIDCProvider {
 	})
 
 	mux.HandleFunc("/jwks", func(w http.ResponseWriter, _ *http.Request) {
-		n := base64.RawURLEncoding.EncodeToString(m.key.PublicKey.N.Bytes())
-		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(m.key.PublicKey.E)).Bytes())
+		n := base64.RawURLEncoding.EncodeToString(m.key.N.Bytes())
+		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(m.key.E)).Bytes())
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"keys": []map[string]any{
