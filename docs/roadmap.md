@@ -11,7 +11,7 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 | 3 | OIDC / SSO authentication (`auth/oidc.go`, group mapping, optional auto-provisioning) | Done | `v3.0.8-next` |
 | 4 | Real-time indexed search (`fsnotify`, in-memory index) & cached folder sizes | Done | `v3.0.8-next` |
 | 5 | Multiple root sources with per-user / per-group / per-path access rules | Planned | Next |
-| 6 | LDAP authentication, advanced shares (download limits, account-scoped shares), optional video thumbnails | Planned | Later |
+| 6 | LDAP authentication, advanced shares (download limits, account-scoped shares, public upload links), office suite integration (Collabora Online / OnlyOffice via WOPI), optional video thumbnails | Planned | Next |
 
 ## Completed
 
@@ -42,10 +42,12 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 ## Planned
 
 ### Lot 5 — Multiple Sources
-- Support multiple named root directories mounted as virtual roots per user/group.
+- Support multiple named root directories mounted as virtual roots per user/group (with per-source / per-path ACLs).
 - Backward-compatible with existing single-root `User.Scope` configurations.
+- Seamless integration with WebDAV (`/dav/`), search index, and folder size cache.
 
-### Lot 6 — LDAP, Advanced Shares & Optional Media
-- LDAP authentication via `github.com/go-ldap/ldap/v3`.
-- Download count limits and user-restricted shares.
-- Optional video/document thumbnails when host binaries (e.g. `ffmpeg`) are available, without bloating the default image.
+### Lot 6 — LDAP, Advanced Shares, Office Integration & Optional Media
+- **LDAP authentication** via `github.com/go-ldap/ldap/v3` (CLI & web config, optional group mapping).
+- **Advanced shares**: download count limits, account-restricted shares, and dedicated public upload drop links.
+- **Office document editing & preview**: open **WOPI** protocol integration supporting **Collabora Online** (LibreOffice-based, free software) and **OnlyOffice** Document Server (opt-in, configurable server URL & JWT/token signing).
+- **Optional media previews**: video thumbnails and metadata when host binaries (e.g. `ffmpeg`) are available, without bloating the default image.
