@@ -6,7 +6,7 @@ site_url: 'https://filebrowsernext.github.io/filebrowserNEXT/'
 repo_name: 'FilebrowserNext/filebrowserNEXT'
 repo_url: 'https://github.com/FilebrowserNext/filebrowserNEXT'
 
-copyright: 'Copyright &copy; 2026 File Browser Next Contributors &middot; <a href="https://anticapitalist.software/">Anti-Capitalist Software License 1.4</a>'
+copyright: 'Copyright &copy; 2026 File Browser Next Contributors'
 
 docs_dir: docs
 site_dir: site
@@ -146,5 +146,4 @@ nav:
   - Contributing: contributing.md
   - Roadmap: roadmap.md
   - Security Policy: security.md
-  - License: license.md
   - Changelog: changelog.md

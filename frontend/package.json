@@ -1,6 +1,5 @@
 {
   "name": "filebrowser-frontend",
-  "license": "SEE LICENSE IN ../LICENSE",
   "version": "3.0.9-next",
   "private": true,
   "type": "module",

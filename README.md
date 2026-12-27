@@ -16,7 +16,7 @@
   <a href="https://github.com/FilebrowserNext/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Tap-orange?logo=homebrew&logoColor=white" alt="Homebrew Tap"/></a>
   <a href="#security-resolutions"><img src="https://img.shields.io/badge/Security-Hardened-success" alt="Security Hardened"/></a>
   <a href="#modern-ui--experience"><img src="https://img.shields.io/badge/UI-Modernized-indigo" alt="UI Modernized"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Anti--Capitalist_1.4-red.svg" alt="License"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"/></a>
 </p>
 
 <p align="center">
@@ -287,16 +287,4 @@ Thank you to everyone who contributes to File Browser Next.
 
 ## License
 
-[Anti-Capitalist Software License 1.4](LICENSE) © File Browser Next Contributors.
-
-**Why:** File Browser Next is made so that people and collectives can host their own files, not so that anyone accumulates capital with other people's work. Individuals working for themselves, non-profits, schools and worker-owned cooperatives may use, modify, share and sell it. Capitalist organizations, law enforcement and the military may not.
-
-### Free, as we understand it
-
-A capitalist company lives from exploitation. Granting it the freedom to appropriate this work would strengthen what takes ours away. File Browser Next is therefore free for individuals, non-profits, education and worker-owned cooperatives, and closed to capitalist companies, law enforcement and the military.
-
-This is not the definition of the FSF or the OSI, which grant the same rights to everyone: we take that disagreement on openly.
-
-The Apache 2.0 file stays in the repository because the original code belongs to its authors, and their license requires it to be included.
-
-We consider it a free license. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE) © File Browser Next Contributors & File Browser Authors.
