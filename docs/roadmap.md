@@ -10,7 +10,7 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 | 2 | Native WebDAV (`/dav/`, Bearer & Basic Auth, `--baseURL` support) | Done | `v3.0.7-next` |
 | 3 | OIDC / SSO authentication (`auth/oidc.go`, group mapping, optional auto-provisioning) | Done | `v3.0.8-next` |
 | 4 | Real-time indexed search (`fsnotify`, in-memory index) & cached folder sizes | Done | `v3.0.8-next` |
-| 5 | Multiple root sources with per-user / per-group / per-path access rules | Planned | Next |
+| 5 | Multiple root sources with per-user / per-path access rules (user groups not included) | Done | `v3.0.9-next` |
 | 6 | LDAP authentication, advanced shares (download limits, account-scoped shares, public upload links), office suite integration (Euro-Office / Collabora Online via WOPI), optional video thumbnails | Planned | Next |
 
 ## Completed
@@ -39,12 +39,12 @@ This page tracks the status of upcoming features in File Browser Next. Each mile
 - Opt-in server & CLI flags: `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX`) and `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES`), keeping slow network mounts (NFS/SMB) unaffected unless enabled.
 - Cached recursive folder sizes returned in directory listings (`/api/resources`) and search results (`/api/search`), displayed in the web UI.
 
-## Planned
+### Lot 5 — [Multiple Sources](sources.md) (`v3.0.9-next`)
+- Named directories shown as top-level folders, declared with `filebrowser sources` and granted per user, optionally read-only.
+- Access rules apply per path; existing single-scope configurations are unchanged.
+- Works with WebDAV (`/dav/`), uploads, search and shares. Users with sources are searched on disk, without folder sizes.
 
-### Lot 5 — Multiple Sources
-- Support multiple named root directories mounted as virtual roots per user/group (with per-source / per-path ACLs).
-- Backward-compatible with existing single-root `User.Scope` configurations.
-- Seamless integration with WebDAV (`/dav/`), search index, and folder size cache.
+## Planned
 
 ### Lot 6 — LDAP, Advanced Shares, Office Integration & Optional Media
 - **LDAP authentication** via `github.com/go-ldap/ldap/v3` (CLI & web config, optional group mapping).

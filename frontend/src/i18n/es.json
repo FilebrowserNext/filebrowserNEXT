@@ -315,7 +315,10 @@
     "apiTokenCreated": "Token de API creado",
     "apiTokenCreatedOnce": "Copia este token ahora. No volverá a mostrarse.",
     "apiTokenDeleted": "Token de API revocado",
-    "apiTokenScopeRequired": "Selecciona al menos un alcance"
+    "apiTokenScopeRequired": "Selecciona al menos un alcance",
+    "sources": "Fuentes",
+    "sourcesHelp": "Carpetas adicionales que aparecen en la raíz de los archivos de esta persona. Se declaran en el servidor con la orden «sources».",
+    "readOnlySource": "solo lectura"
   },
   "sidebar": {
     "help": "Ayuda",

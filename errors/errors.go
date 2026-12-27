@@ -3,9 +3,14 @@ package fberrors
 import (
 	"errors"
 	"fmt"
+	"os"
 )
 
 var (
+	// ErrProtectedPath refuses a change to a mount point or a read-only source.
+	ErrProtectedPath = fmt.Errorf("protected path: %w", os.ErrPermission)
+	// ErrCrossSource is a rename from one source to another.
+	ErrCrossSource              = errors.New("cannot rename across sources")
 	ErrEmptyKey                 = errors.New("empty key")
 	ErrExist                    = errors.New("the resource already exists")
 	ErrNotExist                 = errors.New("the resource does not exist")

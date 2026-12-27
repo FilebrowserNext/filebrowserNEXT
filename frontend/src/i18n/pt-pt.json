@@ -308,7 +308,10 @@
     "apiTokenCreated": "Token de API criado",
     "apiTokenCreatedOnce": "Copie este token agora. Não voltará a ser mostrado.",
     "apiTokenDeleted": "Token de API revogado",
-    "apiTokenScopeRequired": "Selecione pelo menos um âmbito"
+    "apiTokenScopeRequired": "Selecione pelo menos um âmbito",
+    "sources": "Fontes",
+    "sourcesHelp": "Pastas adicionais apresentadas na raiz dos ficheiros desta pessoa. São declaradas no servidor com o comando \"sources\".",
+    "readOnlySource": "só de leitura"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

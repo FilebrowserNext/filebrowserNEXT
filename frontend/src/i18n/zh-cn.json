@@ -308,7 +308,10 @@
     "apiTokenCreated": "已创建 API 令牌",
     "apiTokenCreatedOnce": "请立即复制此令牌，此后将不再显示。",
     "apiTokenDeleted": "已撤销 API 令牌",
-    "apiTokenScopeRequired": "请至少选择一个权限范围"
+    "apiTokenScopeRequired": "请至少选择一个权限范围",
+    "sources": "来源",
+    "sourcesHelp": "显示在该用户文件顶层的额外文件夹。需在服务器上用 \"sources\" 命令声明。",
+    "readOnlySource": "只读"
   },
   "sidebar": {
     "diskUsed": "已使用 {used} / 总容量 {total}",

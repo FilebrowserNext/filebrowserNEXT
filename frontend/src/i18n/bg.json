@@ -303,7 +303,10 @@
     "apiTokenCreated": "API токенът е създаден",
     "apiTokenCreatedOnce": "Копирайте този токен сега. Няма да се покаже отново.",
     "apiTokenDeleted": "API токенът е оттеглен",
-    "apiTokenScopeRequired": "Изберете поне един обхват"
+    "apiTokenScopeRequired": "Изберете поне един обхват",
+    "sources": "Източници",
+    "sourcesHelp": "Допълнителни папки в началото на файловете на този потребител. Задават се на сървъра с командата „sources“.",
+    "readOnlySource": "само за четене"
   },
   "sidebar": {
     "help": "Помощ",

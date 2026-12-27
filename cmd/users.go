@@ -157,3 +157,16 @@ func getUserDefaults(flags *pflag.FlagSet, defaults *settings.UserDefaults, all 
 
 	return errors.Join(errs...)
 }
+
+// setSources applies the --sources flag, if given, to user.
+func setSources(flags *pflag.FlagSet, s *settings.Settings, user *users.User) error {
+	if !flags.Changed("sources") {
+		return nil
+	}
+	sources, err := flags.GetStringSlice("sources")
+	if err != nil {
+		return err
+	}
+	user.Sources = sources
+	return s.CheckSources(sources)
+}

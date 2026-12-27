@@ -303,7 +303,10 @@
     "apiTokenCreated": "تم إنشاء رمز API",
     "apiTokenCreatedOnce": "انسخ هذا الرمز الآن. لن يُعرض مرة أخرى.",
     "apiTokenDeleted": "تم إلغاء رمز API",
-    "apiTokenScopeRequired": "اختر صلاحية واحدة على الأقل"
+    "apiTokenScopeRequired": "اختر صلاحية واحدة على الأقل",
+    "sources": "المصادر",
+    "sourcesHelp": "مجلدات إضافية تظهر في أعلى ملفات هذا المستخدم. تُعرَّف على الخادم بالأمر \"sources\".",
+    "readOnlySource": "للقراءة فقط"
   },
   "sidebar": {
     "help": "مساعدة",

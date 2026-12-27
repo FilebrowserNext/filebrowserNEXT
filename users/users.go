@@ -23,6 +23,7 @@ type User struct {
 	Username              string        `storm:"unique" json:"username"`
 	Password              string        `json:"password"`
 	Scope                 string        `json:"scope"`
+	Sources               []string      `json:"sources"`
 	Locale                string        `json:"locale"`
 	LockPassword          bool          `json:"lockPassword"`
 	ViewMode              ViewMode      `json:"viewMode"`
@@ -48,6 +49,7 @@ var checkableFields = []string{
 	"Username",
 	"Password",
 	"Scope",
+	"Sources",
 	"ViewMode",
 	"Commands",
 	"Sorting",
@@ -84,6 +86,10 @@ func (u *User) Clean(baseScope string, followExternalSymlinks bool, fields ...st
 			if u.Sorting.By == "" {
 				u.Sorting.By = "name"
 			}
+		case "Sources":
+			if u.Sources == nil {
+				u.Sources = []string{}
+			}
 		case "Rules":
 			if u.Rules == nil {
 				u.Rules = []rules.Rule{}
@@ -102,5 +108,11 @@ func (u *User) Clean(baseScope string, followExternalSymlinks bool, fields ...st
 
 // FullPath gets the full path for a user's relative path.
 func (u *User) FullPath(path string) string {
+	if m, ok := u.Fs.(*files.MountFs); ok {
+		if full, err := m.RealPath(path); err == nil {
+			return full
+		}
+		return ""
+	}
 	return afero.FullBaseFsPath(files.BasePath(u.Fs), path)
 }

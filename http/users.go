@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"reflect"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -20,7 +21,7 @@ import (
 )
 
 var (
-	NonModifiableFieldsForNonAdmin = []string{"Username", "Scope", "LockPassword", "Perm", "Commands", "Rules"}
+	NonModifiableFieldsForNonAdmin = []string{"Username", "Scope", "Sources", "LockPassword", "Perm", "Commands", "Rules"}
 )
 
 type modifyUserRequest struct {
@@ -176,6 +177,10 @@ var userPostHandler = withAdmin(func(w http.ResponseWriter, r *http.Request, d *
 		return http.StatusBadRequest, fberrors.ErrShareRequiresDownload
 	}
 
+	if err := d.settings.CheckSources(req.Data.Sources); err != nil {
+		return http.StatusBadRequest, err
+	}
+
 	userHome, err := d.settings.MakeUserDir(req.Data.Username, req.Data.Scope, d.server.Root)
 	if err != nil {
 		log.Printf("create user: failed to mkdir user home dir: [%s]", userHome)
@@ -205,6 +210,7 @@ var userPutHandler = withSelfOrAdmin(func(w http.ResponseWriter, r *http.Request
 			"username":     {},
 			"password":     {},
 			"scope":        {},
+			"sources":      {},
 			"lockPassword": {},
 			"commands":     {},
 			"perm":         {},
@@ -257,6 +263,7 @@ var userPutHandler = withSelfOrAdmin(func(w http.ResponseWriter, r *http.Request
 		secChanged := pwdChanged ||
 			req.Data.Username != suser.Username ||
 			req.Data.Scope != suser.Scope ||
+			!slices.Equal(req.Data.Sources, suser.Sources) ||
 			req.Data.LockPassword != suser.LockPassword ||
 			!reflect.DeepEqual(req.Data.Perm, suser.Perm) ||
 			!reflect.DeepEqual(req.Data.Commands, suser.Commands) ||
@@ -288,6 +295,12 @@ var userPutHandler = withSelfOrAdmin(func(w http.ResponseWriter, r *http.Request
 			if !d.user.Perm.Admin && v == f {
 				return http.StatusForbidden, nil
 			}
+		}
+	}
+
+	if len(req.Which) == 0 || slices.Contains(req.Which, "Sources") {
+		if err := d.settings.CheckSources(req.Data.Sources); err != nil {
+			return http.StatusBadRequest, err
 		}
 	}
 

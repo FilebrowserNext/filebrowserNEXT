@@ -303,7 +303,10 @@
     "apiTokenCreated": "API-token opprettet",
     "apiTokenCreatedOnce": "Kopier dette tokenet nå. Det vises ikke igjen.",
     "apiTokenDeleted": "API-token tilbakekalt",
-    "apiTokenScopeRequired": "Velg minst ett omfang"
+    "apiTokenScopeRequired": "Velg minst ett omfang",
+    "sources": "Kilder",
+    "sourcesHelp": "Ekstra mapper øverst i filene til denne brukeren. De settes opp på tjeneren med kommandoen «sources».",
+    "readOnlySource": "skrivebeskyttet"
   },
   "sidebar": {
     "help": "Hjelp",

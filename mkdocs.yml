@@ -99,6 +99,7 @@ nav:
     - Installation: installation.md
     - Configuration:
       - customization.md
+      - sources.md
       - authentication.md
       - command-execution.md
     - Troubleshooting: troubleshooting.md
@@ -121,6 +122,10 @@ nav:
       - cli/filebrowser-config-init.md
       - cli/filebrowser-config-set.md
       - cli/filebrowser-hash.md
+      - cli/filebrowser-sources-add.md
+      - cli/filebrowser-sources-ls.md
+      - cli/filebrowser-sources-rm.md
+      - cli/filebrowser-sources.md
       - cli/filebrowser-rules.md
       - cli/filebrowser-rules-add.md
       - cli/filebrowser-rules-ls.md

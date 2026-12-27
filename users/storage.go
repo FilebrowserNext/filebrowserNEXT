@@ -41,6 +41,24 @@ type Storage struct {
 	// provision serializes the scope-collision check and the save of newly
 	// provisioned users, which must not interleave. See SaveProvisioned.
 	provision sync.Mutex
+
+	// mount adds the granted sources to a loaded user's filesystem.
+	mount func(user *User, followExternalSymlinks bool) error
+}
+
+// SetMounter installs the function that mounts a user's sources.
+func (s *Storage) SetMounter(mount func(user *User, followExternalSymlinks bool) error) {
+	s.mount = mount
+}
+
+func (s *Storage) prepare(user *User, baseScope string, followExternalSymlinks bool) error {
+	if err := user.Clean(baseScope, followExternalSymlinks); err != nil {
+		return err
+	}
+	if s.mount == nil || len(user.Sources) == 0 {
+		return nil
+	}
+	return s.mount(user, followExternalSymlinks)
 }
 
 // NewStorage creates a users storage from a backend.
@@ -59,7 +77,7 @@ func (s *Storage) Get(baseScope string, followExternalSymlinks bool, id interfac
 	if err != nil {
 		return
 	}
-	if err := user.Clean(baseScope, followExternalSymlinks); err != nil {
+	if err := s.prepare(user, baseScope, followExternalSymlinks); err != nil {
 		return nil, err
 	}
 	return
@@ -80,7 +98,7 @@ func (s *Storage) Gets(baseScope string, followExternalSymlinks bool) ([]*User, 
 	}
 
 	for _, user := range users {
-		if err := user.Clean(baseScope, followExternalSymlinks); err != nil {
+		if err := s.prepare(user, baseScope, followExternalSymlinks); err != nil {
 			return nil, err
 		}
 	}
@@ -94,7 +112,7 @@ func isSecurityUpdate(fields ...string) bool {
 	}
 	for _, f := range fields {
 		switch strings.ToLower(f) {
-		case "password", "username", "perm", "lockpassword", "commands", "rules", "scope", "all":
+		case "password", "username", "perm", "lockpassword", "commands", "rules", "scope", "sources", "all":
 			return true
 		}
 	}

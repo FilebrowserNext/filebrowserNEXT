@@ -1,24 +1,43 @@
 package fileutils
 
 import (
+	"errors"
 	"io"
 	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
+	"strings"
 
 	"github.com/spf13/afero"
+
+	fberrors "github.com/filebrowser/filebrowser/v2/errors"
 )
 
 // MoveFile moves file from src to dst.
 // By default the rename filesystem system call is used. If src and dst point to different volumes
 // the file copy is used as a fallback
 func MoveFile(afs afero.Fs, src, dst string, fileMode, dirMode fs.FileMode) error {
-	if afs.Rename(src, dst) == nil {
+	// Copying a tree into itself never ends.
+	from, to := path.Clean("/"+filepath.ToSlash(src)), path.Clean("/"+filepath.ToSlash(dst))
+	if strings.HasPrefix(to, strings.TrimSuffix(from, "/")+"/") {
+		return fberrors.ErrInvalidRequestParams
+	}
+	err := afs.Rename(src, dst)
+	if err == nil {
 		return nil
 	}
+	// Copying would leave a duplicate behind, as the source cannot be removed.
+	if errors.Is(err, fberrors.ErrProtectedPath) {
+		return err
+	}
+	// A copy onto the same file would empty it, then remove it. This is only
+	// checked here so that changing the case of a name keeps working.
+	if sameFile(afs, src, dst) {
+		return fberrors.ErrInvalidRequestParams
+	}
 	// fallback
-	err := Copy(afs, src, dst, fileMode, dirMode)
+	err = Copy(afs, src, dst, fileMode, dirMode)
 	if err != nil {
 		_ = afs.Remove(dst)
 		return err
@@ -29,9 +48,19 @@ func MoveFile(afs afero.Fs, src, dst string, fileMode, dirMode fs.FileMode) erro
 	return nil
 }
 
+func sameFile(afs afero.Fs, a, b string) bool {
+	infoA, errA := afs.Stat(a)
+	infoB, errB := afs.Stat(b)
+	return errA == nil && errB == nil && os.SameFile(infoA, infoB)
+}
+
 // CopyFile copies a file from source to dest and returns
 // an error if any.
 func CopyFile(afs afero.Fs, source, dest string, fileMode, dirMode fs.FileMode) error {
+	if sameFile(afs, source, dest) {
+		return fberrors.ErrInvalidRequestParams
+	}
+
 	// Open the source file.
 	src, err := afs.Open(source)
 	if err != nil {

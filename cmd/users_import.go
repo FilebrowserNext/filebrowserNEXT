@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 
 	"github.com/spf13/cobra"
@@ -97,6 +98,15 @@ list or set it to 0.`,
 				// one that make sense in this DB.
 				user.ID = 0
 			}
+
+			s, err := st.Settings.Get()
+			if err != nil {
+				return err
+			}
+			// A grant of an undeclared name would come alive with a later source.
+			user.Sources = slices.DeleteFunc(user.Sources, func(name string) bool {
+				return s.CheckSources([]string{name}) != nil
+			})
 
 			err = st.Users.Save(user)
 			if err != nil {

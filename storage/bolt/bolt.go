@@ -1,7 +1,11 @@
 package bolt
 
 import (
+	"log"
+	"slices"
+
 	"github.com/asdine/storm/v3"
+	"github.com/filebrowser/filebrowser/v2/files"
 
 	"github.com/filebrowser/filebrowser/v2/auth"
 	"github.com/filebrowser/filebrowser/v2/settings"
@@ -23,6 +27,36 @@ func NewStorage(db *storm.DB) (*storage.Storage, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	userStore.SetMounter(func(user *users.User, followExternalSymlinks bool) error {
+		set, err := settingsStore.Get()
+		if err != nil {
+			return err
+		}
+		scope := ""
+		if base := files.BasePath(user.Fs); base != nil {
+			if scope, err = base.RealPath("/"); err != nil {
+				return err
+			}
+		}
+		mounts := []files.Mount{}
+		for _, source := range set.Sources {
+			if !slices.Contains(user.Sources, source.Name) {
+				continue
+			}
+			// A source overlapping the scope would give the same files two names,
+			// one of them escaping its read-only flag and its rules.
+			if files.Overlap(source.Path, scope) {
+				log.Printf("source %q is not mounted for %q: it overlaps their scope", source.Name, user.Username)
+				continue
+			}
+			mounts = append(mounts, files.Mount(source))
+		}
+		if len(mounts) > 0 {
+			user.Fs = files.NewMountFs(user.Fs, mounts, followExternalSymlinks)
+		}
+		return nil
+	})
 
 	return &storage.Storage{
 		Auth:       authStore,

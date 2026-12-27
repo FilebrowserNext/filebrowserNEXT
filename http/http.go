@@ -131,6 +131,8 @@ func NewHandler(
 	api.Handle("/favorites", monkey(favoritesGetHandler, "")).Methods("GET")
 	api.Handle("/favorites", monkey(favoritesChange, "")).Methods("POST", "DELETE")
 
+	api.Handle("/sources", monkey(sourcesGetHandler, "")).Methods("GET")
+
 	api.Handle("/activity", monkey(activityGetHandler, "")).Methods("GET")
 
 	api.Handle("/settings", monkey(settingsGetHandler, "")).Methods("GET")

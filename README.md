@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://filebrowsernext.github.io/filebrowserNEXT/"><img src="https://img.shields.io/badge/Documentation-GitHub_Pages-blue" alt="Documentation"/></a>
-  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.8.1--next-brightgreen" alt="Latest Release"/></a>
+  <a href="https://github.com/FilebrowserNext/filebrowserNEXT/releases/latest"><img src="https://img.shields.io/badge/Release-v3.0.9--next-brightgreen" alt="Latest Release"/></a>
   <a href="https://github.com/orgs/FilebrowserNext/packages/container/package/filebrowsernext"><img src="https://img.shields.io/badge/Docker-GHCR-blue?logo=docker&logoColor=white" alt="Docker GHCR"/></a>
   <a href="https://github.com/FilebrowserNext/get"><img src="https://img.shields.io/badge/Install-get.sh-blueviolet" alt="Installer Script"/></a>
   <a href="https://github.com/FilebrowserNext/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Tap-orange?logo=homebrew&logoColor=white" alt="Homebrew Tap"/></a>
@@ -82,6 +82,11 @@ All API and page responses now include the following headers in addition to `Con
 ### 9. OpenID Connect (OIDC / SSO) & Real-Time Indexed Search
 - **OIDC / SSO Authentication (`--auth.method=oidc`)**: Compatible with Authentik, Authelia, Keycloak, and standard OpenID Connect providers using PKCE (`S256`), `HttpOnly` state cookies, `nonce` verification, single-use exchange tickets, optional auto-provisioning, and admin/allowed group mapping. Disabled by default (opt-in); HTTPS recommended outside trusted local networks. See the [authentication guide](docs/authentication.md).
 - **Real-Time Indexed Search & Cached Folder Sizes**: Opt-in `--enableSearchIndex` (`FB_ENABLE_SEARCH_INDEX`) maintains an incremental `fsnotify` in-memory search index respecting user scopes and access rules; `--cacheFolderSizes` (`FB_CACHE_FOLDER_SIZES`) caches recursive folder sizes in directory listings and search results. Both are disabled by default so large NFS/SMB mounts are unaffected. See the [deployment guide](docs/deployment.md).
+
+### 10. Multiple Sources (New in v3.0.9)
+- **Extra folders, same file manager**: Show directories from anywhere on the server (media library, archive disk, NAS mount) at the top of a user's files, optionally read-only.
+- **Declared by the operator only**: `filebrowser sources add Media /srv/media`, then grant it in the user settings or with `filebrowser users update alice --sources Media`.
+- **Same protections**: Access rules apply per path, sharing the top of your files never includes a source, and it works over WebDAV. Existing installations are unchanged until a source is declared. See [Multiple sources](docs/sources.md).
 
 ---
 

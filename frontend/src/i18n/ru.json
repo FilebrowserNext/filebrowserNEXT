@@ -305,7 +305,10 @@
     "apiTokenCreated": "API-токен создан",
     "apiTokenCreatedOnce": "Скопируйте этот токен сейчас. Он больше не будет показан.",
     "apiTokenDeleted": "API-токен отозван",
-    "apiTokenScopeRequired": "Выберите хотя бы одну область доступа"
+    "apiTokenScopeRequired": "Выберите хотя бы одну область доступа",
+    "sources": "Источники",
+    "sourcesHelp": "Дополнительные папки в корне файлов этого пользователя. Задаются на сервере командой «sources».",
+    "readOnlySource": "только чтение"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

@@ -303,7 +303,10 @@
     "apiTokenCreated": "توکن API ایجاد شد",
     "apiTokenCreatedOnce": "این توکن را همین الان کپی کنید. دوباره نمایش داده نخواهد شد.",
     "apiTokenDeleted": "توکن API لغو شد",
-    "apiTokenScopeRequired": "حداقل یک دسترسی انتخاب کنید"
+    "apiTokenScopeRequired": "حداقل یک دسترسی انتخاب کنید",
+    "sources": "منابع",
+    "sourcesHelp": "پوشه‌های اضافی که در بالای پرونده‌های این کاربر نشان داده می‌شوند. با فرمان \"sources\" روی کارساز تعریف می‌شوند.",
+    "readOnlySource": "فقط خواندنی"
   },
   "sidebar": {
     "help": "راهنما",

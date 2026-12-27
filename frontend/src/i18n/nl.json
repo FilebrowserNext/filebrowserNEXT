@@ -308,7 +308,10 @@
     "apiTokenCreated": "API-token aangemaakt",
     "apiTokenCreatedOnce": "Kopieer dit token nu. Het wordt niet opnieuw getoond.",
     "apiTokenDeleted": "API-token ingetrokken",
-    "apiTokenScopeRequired": "Selecteer minimaal één bereik"
+    "apiTokenScopeRequired": "Selecteer minimaal één bereik",
+    "sources": "Bronnen",
+    "sourcesHelp": "Extra mappen bovenaan de bestanden van deze persoon. Ze worden op de server ingesteld met de opdracht \"sources\".",
+    "readOnlySource": "alleen-lezen"
   },
   "sidebar": {
     "diskUsed": "{used} van {total} gebruikt",

@@ -303,7 +303,10 @@
     "apiTokenCreated": "API-lykill búinn til",
     "apiTokenCreatedOnce": "Afritaðu þennan lykil núna. Hann verður ekki sýndur aftur.",
     "apiTokenDeleted": "API-lykill afturkallaður",
-    "apiTokenScopeRequired": "Veldu að minnsta kosti eitt svið"
+    "apiTokenScopeRequired": "Veldu að minnsta kosti eitt svið",
+    "sources": "Uppsprettur",
+    "sourcesHelp": "Aukamöppur efst í skrám þessa notanda. Þær eru skilgreindar á þjóninum með skipuninni „sources“.",
+    "readOnlySource": "skrifvarið"
   },
   "sidebar": {
     "help": "Hjálp",

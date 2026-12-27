@@ -9,6 +9,7 @@ import (
 func init() {
 	usersCmd.AddCommand(usersAddCmd)
 	addUserFlags(usersAddCmd.Flags())
+	usersAddCmd.Flags().StringSlice("sources", nil, "names of the sources granted to the user")
 }
 
 var usersAddCmd = &cobra.Command{
@@ -53,6 +54,9 @@ var usersAddCmd = &cobra.Command{
 		}
 
 		s.Defaults.Apply(user)
+		if err := setSources(flags, s, user); err != nil {
+			return err
+		}
 
 		servSettings, err := st.Settings.GetServer()
 		if err != nil {

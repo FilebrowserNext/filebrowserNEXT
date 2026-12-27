@@ -210,6 +210,8 @@ func (a *HookAuth) GetUser(d *users.User) *users.User {
 		Username:              d.Username,
 		Password:              d.Password,
 		Scope:                 a.Fields.GetString("user.scope", d.Scope),
+		Sources:               d.Sources,
+		Rules:                 d.Rules,
 		Locale:                a.Fields.GetString("user.locale", d.Locale),
 		ViewMode:              users.ViewMode(a.Fields.GetString("user.viewMode", string(d.ViewMode))),
 		SingleClick:           a.Fields.GetBoolean("user.singleClick", d.SingleClick),

@@ -303,7 +303,10 @@
     "apiTokenCreated": "Token de API criado",
     "apiTokenCreatedOnce": "Copie este token agora. Ele não será exibido novamente.",
     "apiTokenDeleted": "Token de API revogado",
-    "apiTokenScopeRequired": "Selecione pelo menos um escopo"
+    "apiTokenScopeRequired": "Selecione pelo menos um escopo",
+    "sources": "Fontes",
+    "sourcesHelp": "Pastas adicionais exibidas na raiz dos arquivos desta pessoa. São declaradas no servidor com o comando \"sources\".",
+    "readOnlySource": "somente leitura"
   },
   "sidebar": {
     "help": "Ajuda",

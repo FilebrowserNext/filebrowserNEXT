@@ -8,6 +8,7 @@ import (
 
 	"github.com/tomasen/realip"
 
+	"github.com/filebrowser/filebrowser/v2/files"
 	"github.com/filebrowser/filebrowser/v2/rules"
 	"github.com/filebrowser/filebrowser/v2/runner"
 	"github.com/filebrowser/filebrowser/v2/search"
@@ -33,6 +34,9 @@ type data struct {
 	// original scope — are still matched against the real path instead of the
 	// rebased one. Empty for regular requests.
 	checkerPrefix string
+	// foldCase keeps a share of a case-insensitive source matching rules
+	// without case once its filesystem has been rebased.
+	foldCase bool
 
 	// meter feeds the admin activity panel. route is the handler's prefix.
 	meter *requestMeter
@@ -59,15 +63,17 @@ func (d *data) Check(path string) bool {
 func (d *data) CheckRules(path string) bool {
 	path = d.rulePath(path)
 
+	fold := d.server.CaseInsensitiveFs || d.foldCase || files.FoldCase(d.user.Fs)
+
 	allow := true
 	for _, rule := range d.settings.Rules {
-		if rule.Matches(path, d.server.CaseInsensitiveFs) {
+		if rule.Matches(path, fold) {
 			allow = rule.Allow
 		}
 	}
 
 	for _, rule := range d.user.Rules {
-		if rule.Matches(path, d.server.CaseInsensitiveFs) {
+		if rule.Matches(path, fold) {
 			allow = rule.Allow
 		}
 	}

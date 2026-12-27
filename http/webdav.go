@@ -12,6 +12,10 @@ import (
 
 	"golang.org/x/net/webdav"
 
+	"github.com/filebrowser/filebrowser/v2/fileutils"
+
+	fberrors "github.com/filebrowser/filebrowser/v2/errors"
+
 	fbAuth "github.com/filebrowser/filebrowser/v2/auth"
 	"github.com/filebrowser/filebrowser/v2/users"
 )
@@ -271,7 +275,12 @@ func (s *scopedWebDAVFS) Rename(_ context.Context, oldName, newName string) erro
 	if err := checkDescendants(s.d, oldP, newP); err != nil {
 		return os.ErrPermission
 	}
-	return s.d.user.Fs.Rename(oldP, newP)
+	err = s.d.user.Fs.Rename(oldP, newP)
+	// Moving between two sources takes a copy, which needs the create right.
+	if errors.Is(err, fberrors.ErrCrossSource) && s.d.user.Perm.Create {
+		return fileutils.MoveFile(s.d.user.Fs, oldP, newP, s.d.settings.FileMode, s.d.settings.DirMode)
+	}
+	return err
 }
 
 func (s *scopedWebDAVFS) Stat(_ context.Context, name string) (os.FileInfo, error) {

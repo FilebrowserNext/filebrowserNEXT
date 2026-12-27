@@ -1,9 +1,11 @@
 package fbhttp
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -289,4 +291,60 @@ func (cu *customFSUser) Get(baseScope string, followExternalSymlinks bool, id in
 	}
 
 	return user, nil
+}
+
+// A link must not be served once granting or withdrawing a source makes its
+// path lead somewhere else than what was shared.
+func TestPublicShareFollowsItsSource(t *testing.T) {
+	t.Parallel()
+
+	for name, tc := range map[string]struct {
+		source  string
+		granted []string
+		want    int
+	}{
+		"own folder, later hidden by a source": {source: "", granted: []string{"docs"}, want: 404},
+		"source, grant kept":                   {source: "docs", granted: []string{"docs"}, want: 200},
+		"source, grant withdrawn":              {source: "docs", want: 404},
+		"own folder":                           {source: "", want: 200},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			db, err := storm.Open(filepath.Join(t.TempDir(), "db"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = db.Close() })
+			store, err := bolt.NewStorage(db)
+			if err != nil {
+				t.Fatal(err)
+			}
+			root := t.TempDir()
+			if err := os.Mkdir(filepath.Join(root, "docs"), 0o750); err != nil {
+				t.Fatal(err)
+			}
+			if err := errors.Join(
+				store.Share.Save(&share.Link{Hash: "h", UserID: 1, Path: "/docs", Source: tc.source}),
+				store.Users.Save(&users.User{
+					Username: "username", Password: "pw", Scope: "/", Sources: tc.granted,
+					Perm: users.Permissions{Share: true, Download: true},
+				}),
+				store.Settings.Save(&settings.Settings{
+					Key:     []byte("key"),
+					Sources: []settings.Source{{Name: "docs", Path: t.TempDir()}},
+				}),
+			); err != nil {
+				t.Fatal(err)
+			}
+
+			recorder := httptest.NewRecorder()
+			req := newHTTPRequest(t, func(r *http.Request) { r.URL.Path = "h/" })
+			server := &settings.Server{Root: root}
+			handle(publicShareHandler, "", store, server).ServeHTTP(recorder, req)
+			if recorder.Code != tc.want {
+				t.Errorf("status %d, want %d", recorder.Code, tc.want)
+			}
+		})
+	}
 }

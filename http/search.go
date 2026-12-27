@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/filebrowser/filebrowser/v2/files"
 	"github.com/filebrowser/filebrowser/v2/search"
 )
 
@@ -60,7 +61,7 @@ var searchHandler = withUser(func(w http.ResponseWriter, r *http.Request, d *dat
 	query := r.URL.Query().Get("query")
 
 	var err error
-	if d.server.EnableSearchIndex && d.searchIndex != nil && d.searchIndex.Ready() {
+	if d.server.EnableSearchIndex && d.searchIndex != nil && d.searchIndex.Ready() && !files.Mounted(d.user.Fs) {
 		err = d.searchIndex.Search(ctx, d.user.Scope, r.URL.Path, query, d, func(p string, entry search.Entry) error {
 			item := map[string]interface{}{
 				"dir":  entry.IsDir,
@@ -83,7 +84,7 @@ var searchHandler = withUser(func(w http.ResponseWriter, r *http.Request, d *dat
 			}
 			if !f.IsDir() {
 				item["size"] = f.Size()
-			} else if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() {
+			} else if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() && !files.Mounted(d.user.Fs) {
 				if sz, ok := d.searchIndex.DirSize(d.user.Scope, path.Join(r.URL.Path, p)); ok {
 					item["size"] = sz
 				}

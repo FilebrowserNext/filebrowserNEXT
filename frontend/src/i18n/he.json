@@ -303,7 +303,10 @@
     "apiTokenCreated": "אסימון API נוצר",
     "apiTokenCreatedOnce": "העתיקו את האסימון הזה כעת. הוא לא יוצג שוב.",
     "apiTokenDeleted": "אסימון API בוטל",
-    "apiTokenScopeRequired": "בחרו לפחות הרשאה אחת"
+    "apiTokenScopeRequired": "בחרו לפחות הרשאה אחת",
+    "sources": "מקורות",
+    "sourcesHelp": "תיקיות נוספות המוצגות בראש הקבצים של המשתמש. מגדירים אותן בשרת בעזרת הפקודה \"sources\".",
+    "readOnlySource": "לקריאה בלבד"
   },
   "sidebar": {
     "help": "עזרה",

@@ -303,7 +303,10 @@
     "apiTokenCreated": "Đã tạo mã thông báo API",
     "apiTokenCreatedOnce": "Hãy sao chép mã này ngay bây giờ. Mã sẽ không hiển thị lại.",
     "apiTokenDeleted": "Đã thu hồi mã thông báo API",
-    "apiTokenScopeRequired": "Chọn ít nhất một phạm vi"
+    "apiTokenScopeRequired": "Chọn ít nhất một phạm vi",
+    "sources": "Nguồn",
+    "sourcesHelp": "Các thư mục bổ sung hiển thị ở cấp cao nhất trong tệp của người này. Chúng được khai báo trên máy chủ bằng lệnh \"sources\".",
+    "readOnlySource": "chỉ đọc"
   },
   "sidebar": {
     "help": "Trợ giúp",

@@ -13,6 +13,7 @@ func init() {
 	usersUpdateCmd.Flags().StringP("password", "p", "", "new password")
 	usersUpdateCmd.Flags().StringP("username", "u", "", "new username")
 	addUserFlags(usersUpdateCmd.Flags())
+	usersUpdateCmd.Flags().StringSlice("sources", nil, "names of the sources granted to the user")
 }
 
 var usersUpdateCmd = &cobra.Command{
@@ -87,6 +88,10 @@ options you want to change.`,
 
 		user.HideDotfiles, err = flags.GetBool("hideDotfiles")
 		if err != nil {
+			return err
+		}
+
+		if err := setSources(flags, s, user); err != nil {
 			return err
 		}
 

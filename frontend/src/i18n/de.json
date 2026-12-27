@@ -308,7 +308,10 @@
     "apiTokenCreated": "API-Token erstellt",
     "apiTokenCreatedOnce": "Kopieren Sie dieses Token jetzt. Es wird nicht erneut angezeigt.",
     "apiTokenDeleted": "API-Token widerrufen",
-    "apiTokenScopeRequired": "Wählen Sie mindestens einen Bereich"
+    "apiTokenScopeRequired": "Wählen Sie mindestens einen Bereich",
+    "sources": "Quellen",
+    "sourcesHelp": "Zusätzliche Ordner auf der obersten Ebene der Dateien dieser Person. Sie werden auf dem Server mit dem Befehl „sources“ eingerichtet.",
+    "readOnlySource": "schreibgeschützt"
   },
   "sidebar": {
     "diskUsed": "{used} von {total} belegt",

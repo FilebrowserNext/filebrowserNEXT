@@ -14,6 +14,7 @@ import (
 	"time"
 
 	fberrors "github.com/filebrowser/filebrowser/v2/errors"
+	"github.com/filebrowser/filebrowser/v2/files"
 	"github.com/filebrowser/filebrowser/v2/share"
 	"github.com/filebrowser/filebrowser/v2/users"
 	"golang.org/x/crypto/bcrypt"
@@ -222,6 +223,7 @@ var sharePostHandler = withPermShare(func(w http.ResponseWriter, r *http.Request
 	}
 
 	s = &share.Link{
+		Source:       files.SourceOf(d.user.Fs, r.URL.Path),
 		Path:         r.URL.Path,
 		Hash:         str,
 		Expire:       expire,

@@ -33,6 +33,7 @@ filebrowser users add <username> <password> [flags]
       --singleClick             use single clicks only
       --sorting.asc             sorting by ascending order
       --sorting.by string       sorting mode (name, size or modified) (default "name")
+      --sources strings         names of the sources granted to the user
       --viewMode string         view mode for users (default "list")
 ```
 

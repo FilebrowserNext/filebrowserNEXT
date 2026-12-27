@@ -88,6 +88,7 @@ filebrowser [flags]
 * [filebrowser config](filebrowser-config.md)	 - Configuration management utility
 * [filebrowser hash](filebrowser-hash.md)	 - Hashes a password
 * [filebrowser rules](filebrowser-rules.md)	 - Rules management utility
+* [filebrowser sources](filebrowser-sources.md)	 - Sources management utility
 * [filebrowser tokens](filebrowser-tokens.md)	 - API tokens management utility
 * [filebrowser users](filebrowser-users.md)	 - Users management utility
 * [filebrowser version](filebrowser-version.md)	 - Print the version number

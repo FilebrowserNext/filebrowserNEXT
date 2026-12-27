@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## File Browser Next 3.0.9-next (2026-12-27)
+
+### Features
+
+* **sources:** show extra server directories as top-level folders of a user's files, declared with `filebrowser sources add|ls|rm`, granted per user (`users add|update --sources`, or in the user settings) and optionally read-only; access rules, shares, uploads, search and WebDAV work inside them. See `docs/sources.md`
+* **i18n:** translate the source settings into all supported languages
+
+### Bug Fixes
+
+* **auth:** hook authentication no longer drops a user's access rules when it updates the account
+* **files:** moving a folder into itself is refused
+
 ## File Browser Next 3.0.8.1-next (2026-12-25)
 
 ### UI & Localization

@@ -303,7 +303,10 @@
     "apiTokenCreated": "APIトークンを作成しました",
     "apiTokenCreatedOnce": "このトークンを今すぐコピーしてください。二度と表示されません。",
     "apiTokenDeleted": "APIトークンを無効化しました",
-    "apiTokenScopeRequired": "少なくとも1つのスコープを選択してください"
+    "apiTokenScopeRequired": "少なくとも1つのスコープを選択してください",
+    "sources": "ソース",
+    "sourcesHelp": "このユーザーのファイルの最上位に表示される追加フォルダーです。サーバー上で「sources」コマンドを使って登録します。",
+    "readOnlySource": "読み取り専用"
   },
   "sidebar": {
     "help": "ヘルプ",

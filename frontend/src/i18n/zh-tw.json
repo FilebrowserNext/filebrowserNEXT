@@ -303,7 +303,10 @@
     "apiTokenCreated": "已建立 API 權杖",
     "apiTokenCreatedOnce": "請立即複製此權杖，之後將不再顯示。",
     "apiTokenDeleted": "已撤銷 API 權杖",
-    "apiTokenScopeRequired": "請至少選擇一個權限範圍"
+    "apiTokenScopeRequired": "請至少選擇一個權限範圍",
+    "sources": "來源",
+    "sourcesHelp": "顯示於此使用者檔案最上層的額外資料夾。需在伺服器上以 \"sources\" 指令設定。",
+    "readOnlySource": "唯讀"
   },
   "sidebar": {
     "help": "幫助",

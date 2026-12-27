@@ -305,7 +305,10 @@
     "apiTokenCreated": "API pilnvara izveidota",
     "apiTokenCreatedOnce": "Nokopējiet šo pilnvaru tagad. Tā vairs netiks rādīta.",
     "apiTokenDeleted": "API pilnvara atsaukta",
-    "apiTokenScopeRequired": "Izvēlieties vismaz vienu tvērumu"
+    "apiTokenScopeRequired": "Izvēlieties vismaz vienu tvērumu",
+    "sources": "Avoti",
+    "sourcesHelp": "Papildu mapes šīs personas failu augšējā līmenī. Tās norāda serverī ar komandu “sources”.",
+    "readOnlySource": "tikai lasāms"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

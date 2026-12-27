@@ -303,7 +303,10 @@
     "apiTokenCreated": "Token API creat",
     "apiTokenCreatedOnce": "Copiați acest token acum. Nu va mai fi afișat.",
     "apiTokenDeleted": "Token API revocat",
-    "apiTokenScopeRequired": "Selectați cel puțin un domeniu"
+    "apiTokenScopeRequired": "Selectați cel puțin un domeniu",
+    "sources": "Surse",
+    "sourcesHelp": "Dosare suplimentare afișate la începutul fișierelor acestei persoane. Se declară pe server cu comanda „sources”.",
+    "readOnlySource": "doar citire"
   },
   "sidebar": {
     "help": "Ajutor",

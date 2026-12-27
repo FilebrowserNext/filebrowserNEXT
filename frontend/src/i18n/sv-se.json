@@ -303,7 +303,10 @@
     "apiTokenCreated": "API-token skapad",
     "apiTokenCreatedOnce": "Kopiera denna token nu. Den visas inte igen.",
     "apiTokenDeleted": "API-token återkallad",
-    "apiTokenScopeRequired": "Välj minst ett omfång"
+    "apiTokenScopeRequired": "Välj minst ett omfång",
+    "sources": "Källor",
+    "sourcesHelp": "Extra mappar överst bland den här användarens filer. De anges på servern med kommandot ”sources”.",
+    "readOnlySource": "skrivskyddad"
   },
   "sidebar": {
     "help": "Hjälp",

@@ -35,6 +35,7 @@ filebrowser users update <id|username> [flags]
       --singleClick             use single clicks only
       --sorting.asc             sorting by ascending order
       --sorting.by string       sorting mode (name, size or modified) (default "name")
+      --sources strings         names of the sources granted to the user
   -u, --username string         new username
       --viewMode string         view mode for users (default "list")
 ```

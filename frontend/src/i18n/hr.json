@@ -308,7 +308,10 @@
     "apiTokenCreated": "API token izrađen",
     "apiTokenCreatedOnce": "Kopirajte ovaj token sada. Neće se ponovno prikazati.",
     "apiTokenDeleted": "API token opozvan",
-    "apiTokenScopeRequired": "Odaberite barem jedan opseg"
+    "apiTokenScopeRequired": "Odaberite barem jedan opseg",
+    "sources": "Izvori",
+    "sourcesHelp": "Dodatne mape na vrhu datoteka ove osobe. Zadaju se na poslužitelju naredbom „sources“.",
+    "readOnlySource": "samo za čitanje"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

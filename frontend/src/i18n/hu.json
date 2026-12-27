@@ -303,7 +303,10 @@
     "apiTokenCreated": "API-token létrehozva",
     "apiTokenCreatedOnce": "Másolja ki ezt a tokent most. Többé nem jelenik meg.",
     "apiTokenDeleted": "API-token visszavonva",
-    "apiTokenScopeRequired": "Válasszon legalább egy jogosultságot"
+    "apiTokenScopeRequired": "Válasszon legalább egy jogosultságot",
+    "sources": "Források",
+    "sourcesHelp": "További mappák a felhasználó fájljainak legfelső szintjén. A kiszolgálón a „sources” paranccsal adhatók meg.",
+    "readOnlySource": "csak olvasható"
   },
   "sidebar": {
     "help": "Súgó",

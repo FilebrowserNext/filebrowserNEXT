@@ -303,7 +303,10 @@
     "apiTokenCreated": "Testimoni API creat",
     "apiTokenCreatedOnce": "Copieu aquest testimoni ara. No es tornarà a mostrar.",
     "apiTokenDeleted": "Testimoni API revocat",
-    "apiTokenScopeRequired": "Seleccioneu almenys un abast"
+    "apiTokenScopeRequired": "Seleccioneu almenys un abast",
+    "sources": "Fonts",
+    "sourcesHelp": "Carpetes addicionals a l'arrel dels fitxers d'aquesta persona. Es declaren al servidor amb l'ordre «sources».",
+    "readOnlySource": "només lectura"
   },
   "sidebar": {
     "help": "Ajuda",

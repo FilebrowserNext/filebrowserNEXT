@@ -324,7 +324,10 @@
     "apiTokenDeleted": "Jeton API révoqué",
     "apiTokenScopeRequired": "Sélectionnez au moins une portée",
     "activity": "Activité",
-    "about": "File Browser Next est la nouvelle génération, moderne et activement maintenue : sécurité renforcée (sessions JWT révocables, exécution de commandes durcie), design moderne et suivi continu."
+    "about": "File Browser Next est la nouvelle génération, moderne et activement maintenue : sécurité renforcée (sessions JWT révocables, exécution de commandes durcie), design moderne et suivi continu.",
+    "sources": "Sources",
+    "sourcesHelp": "Dossiers supplémentaires affichés à la racine des fichiers de cette personne. Ils se déclarent sur le serveur avec la commande « sources ».",
+    "readOnlySource": "lecture seule"
   },
   "sidebar": {
     "diskUsed": "{used} sur {total} utilisés",

@@ -324,7 +324,10 @@
     "users": "Users",
     "currentPassword": "Your Current Password",
     "activity": "Activity",
-    "about": "File Browser Next is the modern, actively maintained next-generation release, with stronger security (revocable JWT sessions, hardened command execution), a modern design and ongoing support."
+    "about": "File Browser Next is the modern, actively maintained next-generation release, with stronger security (revocable JWT sessions, hardened command execution), a modern design and ongoing support.",
+    "sources": "Sources",
+    "sourcesHelp": "Extra folders shown at the top of this user's files. They are declared on the server with the \"sources\" command.",
+    "readOnlySource": "read only"
   },
   "sidebar": {
     "diskUsed": "{used} of {total} used",

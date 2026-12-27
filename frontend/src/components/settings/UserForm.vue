@@ -37,6 +37,20 @@
       {{ t("settings.createUserHomeDirectory") }}
     </p>
 
+    <div v-if="!isDefault && sources.length > 0">
+      <h3>{{ t("settings.sources") }}</h3>
+      <p class="small">{{ t("settings.sourcesHelp") }}</p>
+      <p v-for="source in sources" :key="source.name">
+        <label>
+          <input type="checkbox" :value="source.name" v-model="user.sources" />
+          {{ source.name }}
+          <span v-if="source.readOnly"
+            >({{ t("settings.readOnlySource") }})</span
+          >
+        </label>
+      </p>
+    </div>
+
     <p>
       <label for="locale">{{ t("settings.language") }}</label>
       <languages
@@ -71,12 +85,15 @@ import Languages from "./Languages.vue";
 import Rules from "./Rules.vue";
 import Permissions from "./Permissions.vue";
 import Commands from "./Commands.vue";
+import * as sourcesApi from "@/api/sources";
 import { enableExec } from "@/utils/constants";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, inject, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
 
+const $showError = inject<IToastError>("$showError")!;
+const sources = ref<sourcesApi.Source[]>([]);
 const createUserDirData = ref<boolean | null>(null);
 const originalUserScope = ref<string | null>(null);
 
@@ -88,6 +105,12 @@ const props = defineProps<{
 }>();
 
 onMounted(() => {
+  if (!props.isDefault) {
+    sourcesApi
+      .list()
+      .then((list) => (sources.value = list))
+      .catch($showError);
+  }
   if (props.user.scope) {
     originalUserScope.value = props.user.scope;
     createUserDirData.value = props.createUserDir;
@@ -110,6 +133,14 @@ watch(
     if (!props.user?.perm?.admin) return;
     props.user.lockPassword = false;
   }
+);
+
+watch(
+  () => props.user,
+  () => {
+    if (props.user && !props.user.sources) props.user.sources = [];
+  },
+  { immediate: true }
 );
 
 watch(createUserDirData, () => {

@@ -308,7 +308,10 @@
     "apiTokenCreated": "API 토큰이 생성되었습니다",
     "apiTokenCreatedOnce": "지금 이 토큰을 복사하세요. 다시 표시되지 않습니다.",
     "apiTokenDeleted": "API 토큰이 폐기되었습니다",
-    "apiTokenScopeRequired": "최소 하나의 범위를 선택하세요"
+    "apiTokenScopeRequired": "최소 하나의 범위를 선택하세요",
+    "sources": "소스",
+    "sourcesHelp": "이 사용자의 파일 최상위에 표시되는 추가 폴더입니다. 서버에서 \"sources\" 명령으로 등록합니다.",
+    "readOnlySource": "읽기 전용"
   },
   "sidebar": {
     "diskUsed": "{total} 중 {used} 사용",

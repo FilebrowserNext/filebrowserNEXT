@@ -8,9 +8,12 @@ type CreateBody struct {
 
 // Link is the information needed to build a shareable link.
 type Link struct {
-	Hash         string `json:"hash" storm:"id,index"`
-	Path         string `json:"path" storm:"index"`
-	UserID       uint   `json:"userID"`
+	Hash   string `json:"hash" storm:"id,index"`
+	Path   string `json:"path" storm:"index"`
+	UserID uint   `json:"userID"`
+	// Source is the source Path points into, "" for the user's own scope. A link
+	// whose path now leads elsewhere must not be served.
+	Source       string `json:"source,omitempty"`
 	Expire       int64  `json:"expire"`
 	PasswordHash string `json:"password_hash,omitempty"`
 	// Token is a random value that will only be set when PasswordHash is set. It is

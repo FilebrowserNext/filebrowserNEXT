@@ -303,7 +303,10 @@
     "apiTokenCreated": "API belirteci oluşturuldu",
     "apiTokenCreatedOnce": "Bu belirteci şimdi kopyalayın. Bir daha gösterilmeyecek.",
     "apiTokenDeleted": "API belirteci iptal edildi",
-    "apiTokenScopeRequired": "En az bir kapsam seçin"
+    "apiTokenScopeRequired": "En az bir kapsam seçin",
+    "sources": "Kaynaklar",
+    "sourcesHelp": "Bu kullanıcının dosyalarının en üstünde gösterilen ek klasörler. Sunucuda \"sources\" komutuyla tanımlanır.",
+    "readOnlySource": "salt okunur"
   },
   "sidebar": {
     "help": "Yardım",

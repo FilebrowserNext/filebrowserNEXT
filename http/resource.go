@@ -38,7 +38,7 @@ var resourceGetHandler = withUser(func(w http.ResponseWriter, r *http.Request, d
 
 	encoding := r.Header.Get("X-Encoding")
 	if file.IsDir {
-		if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() {
+		if d.server.CacheFolderSizes && d.searchIndex != nil && d.searchIndex.Ready() && !files.Mounted(d.user.Fs) {
 			if sz, ok := d.searchIndex.DirSize(d.user.Scope, file.Path); ok {
 				file.Size = sz
 			}
@@ -117,6 +117,10 @@ func resourceDeleteHandler(fileCache FileCache) handleFunc {
 			return errToStatus(err), err
 		}
 
+		if files.Protected(d.user.Fs, r.URL.Path) {
+			return http.StatusForbidden, nil
+		}
+
 		if err = checkDescendants(d, r.URL.Path, ""); err != nil {
 			return errToStatus(err), err
 		}
@@ -147,6 +151,10 @@ func resourceDeleteHandler(fileCache FileCache) handleFunc {
 func resourcePostHandler(fileCache FileCache) handleFunc {
 	return withUser(func(w http.ResponseWriter, r *http.Request, d *data) (int, error) {
 		if !d.user.Perm.Create || !d.Check(r.URL.Path) {
+			return http.StatusForbidden, nil
+		}
+
+		if files.Protected(d.user.Fs, r.URL.Path) {
 			return http.StatusForbidden, nil
 		}
 
@@ -209,6 +217,10 @@ var resourcePutHandler = withUser(func(w http.ResponseWriter, r *http.Request, d
 	// Only allow PUT for files.
 	if strings.HasSuffix(r.URL.Path, "/") {
 		return http.StatusMethodNotAllowed, nil
+	}
+
+	if files.Protected(d.user.Fs, r.URL.Path) {
+		return http.StatusForbidden, nil
 	}
 
 	exists, err := afero.Exists(d.user.Fs, r.URL.Path)
@@ -279,6 +291,11 @@ func resourcePatchHandler(fileCache FileCache) handleFunc {
 
 		if err = checkDescendants(d, src, dst); err != nil {
 			return errToStatus(err), err
+		}
+
+		// A move changes its source, a copy only its destination.
+		if files.Protected(d.user.Fs, dst) || (action == "rename" && files.Protected(d.user.Fs, src)) {
+			return http.StatusForbidden, nil
 		}
 
 		err = d.RunHook(func() error {

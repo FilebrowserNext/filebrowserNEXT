@@ -38,6 +38,11 @@ var withHashFile = func(fn handleFunc) handleFunc {
 
 		d.user = user
 
+		// Granting or withdrawing a source changes what a path leads to.
+		if files.SourceOf(user.Fs, slashClean(link.Path)) != link.Source {
+			return http.StatusNotFound, nil
+		}
+
 		file, err := files.NewFileInfo(&files.FileOptions{
 			Fs:         d.user.Fs,
 			Path:       link.Path,
@@ -69,7 +74,8 @@ var withHashFile = func(fn handleFunc) handleFunc {
 		// share is also symlink-confined: a link inside the shared subtree that
 		// points elsewhere in the owner's scope — outside the share — must not be
 		// followed.
-		d.user.Fs = files.NewFs(d.user.Fs, basePath, d.server.FollowExternalSymlinks)
+		d.foldCase = files.FoldCase(d.user.Fs)
+		d.user.Fs = files.Sub(d.user.Fs, basePath, d.server.FollowExternalSymlinks)
 
 		// the filesystem is now rebased onto basePath, so paths handed to the
 		// rule checker are relative to it. Resolve them back to the user's

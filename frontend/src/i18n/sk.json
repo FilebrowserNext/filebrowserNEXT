@@ -303,7 +303,10 @@
     "apiTokenCreated": "API token vytvorený",
     "apiTokenCreatedOnce": "Skopírujte tento token teraz. Znova sa už nezobrazí.",
     "apiTokenDeleted": "API token zrušený",
-    "apiTokenScopeRequired": "Vyberte aspoň jeden rozsah"
+    "apiTokenScopeRequired": "Vyberte aspoň jeden rozsah",
+    "sources": "Zdroje",
+    "sourcesHelp": "Ďalšie priečinky na najvyššej úrovni súborov tejto osoby. Nastavujú sa na serveri príkazom „sources“.",
+    "readOnlySource": "iba na čítanie"
   },
   "sidebar": {
     "help": "Pomoc",

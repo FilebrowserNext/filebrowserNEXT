@@ -19,8 +19,18 @@ const DefaultDirMode = 0750
 // AuthMethod describes an authentication method.
 type AuthMethod string
 
+// Source is a named directory outside the user scope that can be granted to
+// users. Only the command line declares sources.
+type Source struct {
+	Name            string `json:"name"`
+	Path            string `json:"path"`
+	ReadOnly        bool   `json:"readOnly"`
+	CaseInsensitive bool   `json:"caseInsensitive"`
+}
+
 // Settings contain the main settings of the application.
 type Settings struct {
+	Sources               []Source            `json:"sources"`
 	Key                   []byte              `json:"key"`
 	Signup                bool                `json:"signup"`
 	HideLoginButton       bool                `json:"hideLoginButton"`
