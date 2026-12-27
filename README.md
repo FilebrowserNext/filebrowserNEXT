@@ -299,4 +299,4 @@ This is not the definition of the FSF or the OSI, which grant the same rights to
 
 The Apache 2.0 file stays in the repository because the original code belongs to its authors, and their license requires it to be included.
 
-The source is available, but this is not a free software license in the FSF or OSI sense. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
+We consider it a free license. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
