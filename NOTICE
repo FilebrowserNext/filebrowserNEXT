@@ -1,10 +1,12 @@
-Required Notice: Copyright (c) 2026 File Browser Next Contributors (https://github.com/FilebrowserNext/filebrowserNEXT)
-
 File Browser Next is a modified version of File Browser
 (https://github.com/filebrowser/filebrowser), copyright the File Browser
 Authors, distributed under the Apache License 2.0 (see LICENSE-APACHE). Files
-of that project keep their original terms. The changes made by File Browser Next
-are offered under the PolyForm Noncommercial License 1.0.0 (see LICENSE), from
-release 3.0.9-next. Releases up to and including 3.0.8.1-next, and the copies
-of 3.0.9-next obtained from its first publication on 2026-12-27, remain under
-the Apache License 2.0.
+of that project keep their original terms.
+
+The changes made by File Browser Next are offered under the Anti-Capitalist
+Software License 1.4 (see LICENSE), from release 3.0.9-next.
+
+Releases up to and including 3.0.8.1-next remain under the Apache License 2.0.
+3.0.9-next was published on 2026-12-27 first under the Apache License 2.0, then
+under the PolyForm Noncommercial License 1.0.0, before its current license:
+copies obtained then keep the terms they came with.

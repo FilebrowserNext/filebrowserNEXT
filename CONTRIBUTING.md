@@ -126,4 +126,4 @@ By participating in this project you agree to abide by the [Code of Conduct](COD
 
 ## License of contributions
 
-By submitting a contribution, you agree that it is offered under the project's [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+By submitting a contribution, you agree that it is offered under the project's [Anti-Capitalist Software License 1.4](https://anticapitalist.software/).

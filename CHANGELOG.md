@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file. See [commit
 
 ### License
 
-* the project moves to the PolyForm Noncommercial License 1.0.0: commercial use is no longer allowed. Releases up to 3.0.8.1-next remain under the Apache License 2.0
+* the project moves to the Anti-Capitalist Software License 1.4: capitalist organizations, law enforcement and the military may no longer use it. Releases up to 3.0.8.1-next remain under the Apache License 2.0
 
 ### Features
 

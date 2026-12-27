@@ -1,27 +1,27 @@
 # License
 
-From release 3.0.9-next, File Browser Next is offered under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+From release 3.0.9-next, File Browser Next is offered under the [Anti-Capitalist Software License 1.4](https://anticapitalist.software/) (ACSL).
 
 ## Why
 
-File Browser Next is made so that people and collectives can host their own files without depending on anyone. It is not made to be sold, rented out as a service or used to accumulate capital. Work given freely should not become someone's profit, so the license forbids commercial use.
+File Browser Next is made so that people and collectives can host their own files without depending on anyone. It is not made for anyone to accumulate capital with other people's work. The license opens it to those who work for themselves or together, and closes it to capitalist organizations.
 
-## What you can do
+## Who may use it
 
-- Install, use, study, modify and share it for yourself, your household or your hobby.
-- Use it in a charity or other non-commercial organization, a school, a public research body or a public institution, as defined by the license.
-- Share your modified version under the same non-commercial terms, keeping the notices.
+Use, study, modification, sharing and even selling are allowed to:
 
-## What you cannot do
+- an individual laboring for themselves;
+- a non-profit organization;
+- an educational institution;
+- an organization that seeks shared profit for all of its members and allows non-members to set the cost of their labor.
 
-- Sell it, or sell a product that contains it.
-- Offer it as a paid or commercial hosting service.
-- Use it in the activity of a company run for profit.
+An organization with owners qualifies only if all owners are workers and all workers are owners, with equal equity or equal vote. Law enforcement and military organizations, and organizations working for or under them, are excluded.
 
-The license text is what applies; this page only summarizes it.
+Keep the license notice in every copy or modified version. The [license text](https://github.com/FilebrowserNext/filebrowserNEXT/blob/main/LICENSE) is what applies; this page only summarizes it.
 
 ## What this changes, and what it does not
 
-- This is a **source-available** license. Because it restricts commercial use, it is not "free software" or "open source" as the FSF and the OSI define them.
-- Releases up to and including 3.0.8.1-next remain under the Apache License 2.0. So do copies of 3.0.9-next obtained from its first publication on 2026-12-27, before it was republished under this license.
+- The ACSL is **not** a free software or open source license as the FSF and the OSI define them, because it does not grant the same rights to everyone. The source code is available.
+- It has not been tested in court.
+- Releases up to and including 3.0.8.1-next remain under the Apache License 2.0. 3.0.9-next was first published under Apache 2.0, then under PolyForm Noncommercial, on 2026-12-27: copies obtained then keep those terms.
 - File Browser Next is based on [File Browser](https://github.com/filebrowser/filebrowser). The original project's code stays available from its authors under the Apache License 2.0, and its notices are kept.

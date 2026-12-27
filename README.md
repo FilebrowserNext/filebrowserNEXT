@@ -16,7 +16,7 @@
   <a href="https://github.com/FilebrowserNext/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Tap-orange?logo=homebrew&logoColor=white" alt="Homebrew Tap"/></a>
   <a href="#security-resolutions"><img src="https://img.shields.io/badge/Security-Hardened-success" alt="Security Hardened"/></a>
   <a href="#modern-ui--experience"><img src="https://img.shields.io/badge/UI-Modernized-indigo" alt="UI Modernized"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm_Noncommercial-red.svg" alt="License"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Anti--Capitalist_1.4-red.svg" alt="License"/></a>
 </p>
 
 <p align="center">
@@ -287,8 +287,8 @@ Thank you to everyone who contributes to File Browser Next.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) © File Browser Next Contributors.
+[Anti-Capitalist Software License 1.4](LICENSE) © File Browser Next Contributors.
 
-**Why:** File Browser Next is made so that people and collectives can host their own files, not to be sold or used to accumulate capital. Commercial use is therefore forbidden: no resale, no paid hosting, no use in the activity of a for-profit company.
+**Why:** File Browser Next is made so that people and collectives can host their own files, not so that anyone accumulates capital with other people's work. Individuals working for themselves, non-profits, schools and worker-owned cooperatives may use, modify, share and sell it. Capitalist organizations, law enforcement and the military may not.
 
-This makes it source-available rather than free software in the FSF or OSI sense. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
+The source is available, but this is not a free software license in the FSF or OSI sense. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).

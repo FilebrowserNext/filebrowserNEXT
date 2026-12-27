@@ -6,7 +6,7 @@ site_url: 'https://filebrowsernext.github.io/filebrowserNEXT/'
 repo_name: 'FilebrowserNext/filebrowserNEXT'
 repo_url: 'https://github.com/FilebrowserNext/filebrowserNEXT'
 
-copyright: 'Copyright &copy; 2026 File Browser Next Contributors &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>, no commercial use'
+copyright: 'Copyright &copy; 2026 File Browser Next Contributors &middot; <a href="https://anticapitalist.software/">Anti-Capitalist Software License 1.4</a>'
 
 docs_dir: docs
 site_dir: site
