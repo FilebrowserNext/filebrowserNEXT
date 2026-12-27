@@ -4,10 +4,6 @@ All notable changes to this project will be documented in this file. See [commit
 
 ## File Browser Next 3.0.9-next (2026-12-27)
 
-### License
-
-* the project moves to the Anti-Capitalist Software License 1.4: capitalist organizations, law enforcement and the military may no longer use it. Releases up to 3.0.8.1-next remain under the Apache License 2.0
-
 ### Features
 
 * **sources:** show extra server directories as top-level folders of a user's files, declared with `filebrowser sources add|ls|rm`, granted per user (`users add|update --sources`, or in the user settings) and optionally read-only; access rules, shares, uploads, search and WebDAV work inside them. See `docs/sources.md`

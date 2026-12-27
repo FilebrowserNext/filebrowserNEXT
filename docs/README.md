@@ -91,6 +91,5 @@
 - [Command Line Usage](cli/filebrowser.md)
 - [Contributing](contributing.md)
 - [Security Policy](security.md)
-- [License](license.md)
 - [Changelog](changelog.md)
 

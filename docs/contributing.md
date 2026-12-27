@@ -123,7 +123,3 @@ After implementing the interface:
 
 By participating in this project you agree to abide by the [Code of Conduct](https://github.com/FilebrowserNext/filebrowserNEXT/blob/main/CODE_OF_CONDUCT.md).
 
-
-## License of contributions
-
-By submitting a contribution, you agree that it is offered under the project's [Anti-Capitalist Software License 1.4](https://anticapitalist.software/).
