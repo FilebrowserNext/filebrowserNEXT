@@ -31,5 +31,5 @@ Keep the license notice in every copy or modified version. The [license text](ht
 
 - We consider the ACSL a free license, in the sense explained above, not in the sense of the FSF or the OSI.
 - It has not been tested in court.
-- Releases up to and including 3.0.8.1-next remain under the Apache License 2.0. 3.0.9-next was first published under Apache 2.0, then under PolyForm Noncommercial, on 2026-12-27: copies obtained then keep those terms.
+- Releases up to and including 3.0.8.1-next remain under the Apache License 2.0.
 - File Browser Next is based on [File Browser](https://github.com/filebrowser/filebrowser). The original project's code stays available from its authors under the Apache License 2.0, and its notices are kept.
