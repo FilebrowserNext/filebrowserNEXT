@@ -323,17 +323,16 @@ func Mounted(fsys afero.Fs) bool {
 	return ok
 }
 
-// FoldCase reports whether a mounted source ignores case, in which case rules
-// must be matched without case.
-func FoldCase(fsys afero.Fs) bool {
+// FoldCase reports whether rules for name are matched without case: it follows
+// the source holding name, and base for the user's own scope. A source that
+// ignores case must not loosen the rules of another directory.
+func FoldCase(fsys afero.Fs, name string, base bool) bool {
 	if m, ok := fsys.(*MountFs); ok {
-		for _, mount := range m.mounts {
-			if mount.CaseInsensitive {
-				return true
-			}
+		if _, _, mount := m.route(name); mount != nil {
+			return mount.CaseInsensitive
 		}
 	}
-	return false
+	return base
 }
 
 // Sub returns the filesystem rooted at dir, as used by public shares. Rooting

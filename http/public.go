@@ -74,7 +74,8 @@ var withHashFile = func(fn handleFunc) handleFunc {
 		// share is also symlink-confined: a link inside the shared subtree that
 		// points elsewhere in the owner's scope — outside the share — must not be
 		// followed.
-		d.foldCase = files.FoldCase(d.user.Fs)
+		fold := files.FoldCase(d.user.Fs, slashClean(link.Path), d.server.CaseInsensitiveFs)
+		d.foldCase = &fold
 		d.user.Fs = files.Sub(d.user.Fs, basePath, d.server.FollowExternalSymlinks)
 
 		// the filesystem is now rebased onto basePath, so paths handed to the

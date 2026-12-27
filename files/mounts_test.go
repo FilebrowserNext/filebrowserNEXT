@@ -128,3 +128,14 @@ func TestSourceOfAndOverlap(t *testing.T) {
 		t.Fatal("wrong overlap")
 	}
 }
+
+func TestFoldCaseFollowsTheSource(t *testing.T) {
+	m := NewMountFs(afero.NewMemMapFs(), []Mount{
+		{Name: "win", Path: t.TempDir(), CaseInsensitive: true},
+		{Name: "unix", Path: t.TempDir()},
+	}, false)
+
+	if !FoldCase(m, "/win/a", false) || FoldCase(m, "/unix/a", true) || FoldCase(m, "/own", false) {
+		t.Fatal("case folding leaked from one directory to another")
+	}
+}

@@ -34,9 +34,9 @@ type data struct {
 	// original scope — are still matched against the real path instead of the
 	// rebased one. Empty for regular requests.
 	checkerPrefix string
-	// foldCase keeps a share of a case-insensitive source matching rules
-	// without case once its filesystem has been rebased.
-	foldCase bool
+	// foldCase is how a public share matches rules, once its filesystem has
+	// been rebased.
+	foldCase *bool
 
 	// meter feeds the admin activity panel. route is the handler's prefix.
 	meter *requestMeter
@@ -63,7 +63,13 @@ func (d *data) Check(path string) bool {
 func (d *data) CheckRules(path string) bool {
 	path = d.rulePath(path)
 
-	fold := d.server.CaseInsensitiveFs || d.foldCase || files.FoldCase(d.user.Fs)
+	// A share's filesystem is rebased, so its case rule is settled beforehand.
+	var fold bool
+	if d.foldCase != nil {
+		fold = *d.foldCase
+	} else {
+		fold = files.FoldCase(d.user.Fs, path, d.server.CaseInsensitiveFs)
+	}
 
 	allow := true
 	for _, rule := range d.settings.Rules {
