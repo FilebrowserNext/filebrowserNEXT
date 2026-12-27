@@ -373,8 +373,8 @@ func Overlap(a, b string) bool {
 		if abs, err := filepath.Abs(p); err == nil {
 			p = abs
 		}
-		if real, err := filepath.EvalSymlinks(p); err == nil {
-			p = real
+		if resolved, err := filepath.EvalSymlinks(p); err == nil {
+			p = resolved
 		}
 		return strings.TrimSuffix(filepath.Clean(p), string(filepath.Separator)) + string(filepath.Separator)
 	}

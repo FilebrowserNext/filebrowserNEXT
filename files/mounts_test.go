@@ -60,8 +60,8 @@ func TestMountFsListsAndReads(t *testing.T) {
 	if info, err := m.Stat("/media"); err != nil || info.Name() != "media" {
 		t.Fatalf("source is named %v, %v", info, err)
 	}
-	if real, err := m.RealPath("/media/song.txt"); err != nil || real != filepath.Join(media, "song.txt") {
-		t.Fatalf("real path %q, %v", real, err)
+	if full, err := m.RealPath("/media/song.txt"); err != nil || full != filepath.Join(media, "song.txt") {
+		t.Fatalf("real path %q, %v", full, err)
 	}
 }
 
