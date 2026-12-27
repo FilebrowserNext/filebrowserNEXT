@@ -88,11 +88,11 @@ jobs:
       - name: Package release archives and checksums
         run: |
           mkdir -p dist
-          tar -czf dist/filebrowser-linux-amd64.tar.gz -C dist-bin/linux-amd64 filebrowser
-          tar -czf dist/filebrowser-linux-arm64.tar.gz -C dist-bin/linux-arm64 filebrowser
-          tar -czf dist/filebrowser-darwin-amd64.tar.gz -C dist-bin/darwin-amd64 filebrowser
-          tar -czf dist/filebrowser-darwin-arm64.tar.gz -C dist-bin/darwin-arm64 filebrowser
-          (cd dist-bin/windows-amd64 && zip ../../dist/filebrowser-windows-amd64.zip filebrowser.exe)
+          tar -czf dist/filebrowser-linux-amd64.tar.gz -C dist-bin/linux-amd64 filebrowser -C "$GITHUB_WORKSPACE" LICENSE LICENSE-APACHE NOTICE
+          tar -czf dist/filebrowser-linux-arm64.tar.gz -C dist-bin/linux-arm64 filebrowser -C "$GITHUB_WORKSPACE" LICENSE LICENSE-APACHE NOTICE
+          tar -czf dist/filebrowser-darwin-amd64.tar.gz -C dist-bin/darwin-amd64 filebrowser -C "$GITHUB_WORKSPACE" LICENSE LICENSE-APACHE NOTICE
+          tar -czf dist/filebrowser-darwin-arm64.tar.gz -C dist-bin/darwin-arm64 filebrowser -C "$GITHUB_WORKSPACE" LICENSE LICENSE-APACHE NOTICE
+          (cd dist-bin/windows-amd64 && zip ../../dist/filebrowser-windows-amd64.zip filebrowser.exe && zip -j ../../dist/filebrowser-windows-amd64.zip ../../LICENSE ../../LICENSE-APACHE ../../NOTICE)
 
           (cd dist && sha256sum filebrowser-linux-amd64.tar.gz filebrowser-linux-arm64.tar.gz filebrowser-darwin-amd64.tar.gz filebrowser-darwin-arm64.tar.gz filebrowser-windows-amd64.zip > checksums.txt)
           cat dist/checksums.txt

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## Unreleased
+
+### License
+
+* the project moves to the PolyForm Noncommercial License 1.0.0: commercial use is no longer allowed. Releases up to 3.0.9-next remain under the Apache License 2.0
+
+### Bug Fixes
+
+* **sources:** access rules follow the case sensitivity of each source, and moving to another source requires the create permission
+
 ## File Browser Next 3.0.9-next (2026-12-27)
 
 ### Features

@@ -1,6 +1,6 @@
 # Code of Conduct — File Browser Next
 
-File Browser Next is a community-driven open source project. Everyone who contributes, reports issues, reviews code, or participates in discussions is part of this project.
+File Browser Next is a community-driven, source-available project. Everyone who contributes, reports issues, reviews code, or participates in discussions is part of this project.
 
 This code of conduct applies to all project spaces: GitHub issues, pull requests, discussions, commit messages, and any other channel tied to File Browser Next.
 
