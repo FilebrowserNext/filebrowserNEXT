@@ -6,6 +6,14 @@ From release 3.0.9-next, File Browser Next is offered under the [Anti-Capitalist
 
 File Browser Next is made so that people and collectives can host their own files without depending on anyone. It is not made for anyone to accumulate capital with other people's work. The license opens it to those who work for themselves or together, and closes it to capitalist organizations.
 
+## Free, as we understand it
+
+A capitalist company lives from exploitation. Granting it the freedom to appropriate this work would strengthen what takes ours away. File Browser Next is therefore free for individuals, non-profits, education and worker-owned cooperatives, and closed to capitalist companies, law enforcement and the military.
+
+This is not the definition of the FSF or the OSI, which grant the same rights to everyone: we take that disagreement on openly.
+
+The Apache 2.0 file stays in the repository because the original code belongs to its authors, and their license requires it to be included.
+
 ## Who may use it
 
 Use, study, modification, sharing and even selling are allowed to:
