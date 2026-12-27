@@ -1,6 +1,6 @@
 # License
 
-From the release following 3.0.9-next, File Browser Next is offered under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+From release 3.0.9-next, File Browser Next is offered under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
 
 ## Why
 
@@ -23,5 +23,5 @@ The license text is what applies; this page only summarizes it.
 ## What this changes, and what it does not
 
 - This is a **source-available** license. Because it restricts commercial use, it is not "free software" or "open source" as the FSF and the OSI define them.
-- Releases up to and including 3.0.9-next remain under the Apache License 2.0.
+- Releases up to and including 3.0.8.1-next remain under the Apache License 2.0. So do copies of 3.0.9-next obtained from its first publication on 2026-12-27, before it was republished under this license.
 - File Browser Next is based on [File Browser](https://github.com/filebrowser/filebrowser). The original project's code stays available from its authors under the Apache License 2.0, and its notices are kept.

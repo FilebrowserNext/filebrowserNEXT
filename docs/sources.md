@@ -26,6 +26,7 @@ filebrowser users update alice --sources Media,Archive
 - A source hides a folder of the same name at the top of the user's scope.
 - A source folder itself cannot be renamed or deleted, and nothing can be changed inside a read-only source.
 - Sharing the top of your files never includes the sources. Share a source, or a folder inside it, explicitly.
+- Moving a file from one source to another needs the rename, create and delete permissions.
 - Shell commands cannot be run inside a source.
 - A source cannot overlap another source. One that overlaps a user's scope is not mounted for that user (the server log says so).
 - A share link stops working if the source it pointed into is withdrawn, or if a source now hides the shared folder.

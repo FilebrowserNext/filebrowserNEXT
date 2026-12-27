@@ -276,8 +276,8 @@ func (s *scopedWebDAVFS) Rename(_ context.Context, oldName, newName string) erro
 		return os.ErrPermission
 	}
 	err = s.d.user.Fs.Rename(oldP, newP)
-	// Moving between two sources takes a copy, which needs the create right.
-	if errors.Is(err, fberrors.ErrCrossSource) && s.d.user.Perm.Create {
+	// Moving between two sources copies then deletes, and needs both rights.
+	if errors.Is(err, fberrors.ErrCrossSource) && s.d.user.Perm.Create && s.d.user.Perm.Delete {
 		return fileutils.MoveFile(s.d.user.Fs, oldP, newP, s.d.settings.FileMode, s.d.settings.DirMode)
 	}
 	return err

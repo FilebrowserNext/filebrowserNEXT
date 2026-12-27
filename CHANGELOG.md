@@ -2,17 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
-## Unreleased
+## File Browser Next 3.0.9-next (2026-12-27)
 
 ### License
 
-* the project moves to the PolyForm Noncommercial License 1.0.0: commercial use is no longer allowed. Releases up to 3.0.9-next remain under the Apache License 2.0
-
-### Bug Fixes
-
-* **sources:** access rules follow the case sensitivity of each source, and moving to another source requires the create permission
-
-## File Browser Next 3.0.9-next (2026-12-27)
+* the project moves to the PolyForm Noncommercial License 1.0.0: commercial use is no longer allowed. Releases up to 3.0.8.1-next remain under the Apache License 2.0
 
 ### Features
 
@@ -23,6 +17,7 @@ All notable changes to this project will be documented in this file. See [commit
 
 * **auth:** hook authentication no longer drops a user's access rules when it updates the account
 * **files:** moving a folder into itself is refused
+* **sources:** access rules follow the case sensitivity of each source, and moving to another source requires the create and delete permissions
 
 ## File Browser Next 3.0.8.1-next (2026-12-25)
 

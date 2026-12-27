@@ -433,8 +433,9 @@ func patchAction(ctx context.Context, action, src, dst string, d *data, fileCach
 		src = path.Clean("/" + src)
 		dst = path.Clean("/" + dst)
 
-		// Moving to another source writes a new copy there.
-		if files.SourceOf(d.user.Fs, src) != files.SourceOf(d.user.Fs, dst) && !d.user.Perm.Create {
+		// Moving to another source writes a new copy there and deletes the
+		// original from its source.
+		if files.SourceOf(d.user.Fs, src) != files.SourceOf(d.user.Fs, dst) && (!d.user.Perm.Create || !d.user.Perm.Delete) {
 			return fberrors.ErrPermissionDenied
 		}
 

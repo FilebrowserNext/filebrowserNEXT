@@ -291,4 +291,4 @@ Thank you to everyone who contributes to File Browser Next.
 
 **Why:** File Browser Next is made so that people and collectives can host their own files, not to be sold or used to accumulate capital. Commercial use is therefore forbidden: no resale, no paid hosting, no use in the activity of a for-profit company.
 
-This makes it source-available rather than free software in the FSF or OSI sense. Releases up to 3.0.9-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
+This makes it source-available rather than free software in the FSF or OSI sense. Releases up to 3.0.8.1-next remain under the Apache License 2.0, and the code of the original [File Browser](https://github.com/filebrowser/filebrowser) keeps its [Apache 2.0 terms](LICENSE-APACHE). Details: [docs/license.md](docs/license.md) and [NOTICE](NOTICE).
